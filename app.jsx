@@ -110,7 +110,7 @@ const { useState, useEffect, useRef, useLayoutEffect, useMemo } = React;
               <p style={{ color: '#86868b', fontSize: '14px', wordBreak: 'break-word' }}>
                 {String(this.state.error && this.state.error.message ? this.state.error.message : this.state.error)}
               </p>
-              <p style={{ fontSize: '13px', color: '#86868b' }}>
+              <p style={{ fontSize: '14px', color: '#86868b' }}>
                 你的資料仍然存在瀏覽器的 localStorage 中。建議先匯出原始備份，再重新載入。
               </p>
               <div style={{ display: 'flex', gap: '10px', marginTop: '16px' }}>
@@ -168,7 +168,7 @@ const { useState, useEffect, useRef, useLayoutEffect, useMemo } = React;
     );
 
     function BadmintonCoachApp() {
-      const APP_VERSION = "v5.1.0";
+      const APP_VERSION = "v5.2.0";
       const LAST_UPDATED = "2026-12-23";
 
       const getRealTodayString = () => {
@@ -198,8 +198,8 @@ const { useState, useEffect, useRef, useLayoutEffect, useMemo } = React;
         bg: isDarkMode ? '#121212' : '#f5f5f7',
         cardBg: isDarkMode ? '#1e1e1e' : '#ffffff',
         textPrimary: isDarkMode ? '#e0e0e0' : '#1d1d1f',
-        textSecondary: isDarkMode ? '#a0a0a0' : '#86868b',
-        textMuted: isDarkMode ? '#777777' : '#aeaeb2',
+        textSecondary: isDarkMode ? '#b0b0b5' : '#6e6e73',
+        textMuted: isDarkMode ? '#98989f' : '#86868b',
         border: isDarkMode ? '#2c2c2c' : '#e5e5ea',
         inputBg: isDarkMode ? '#2d2d2d' : '#f2f2f7',
         inputText: isDarkMode ? '#e0e0e0' : '#1d1d1f',
@@ -1273,7 +1273,7 @@ const { useState, useEffect, useRef, useLayoutEffect, useMemo } = React;
         WebkitAppearance: 'none', 
         appearance: 'none',
         padding: '10px 12px', 
-        borderRadius: '10px', 
+        borderRadius: '12px', 
         border: `1px solid ${theme.inputBorder}`, 
         backgroundColor: theme.inputBg, 
         color: theme.inputText, 
@@ -1282,7 +1282,7 @@ const { useState, useEffect, useRef, useLayoutEffect, useMemo } = React;
         outline: 'none' 
       };
       
-      const cardStyle = { backgroundColor: theme.cardBg, color: theme.textPrimary, padding: '16px', borderRadius: '24px', marginBottom: '16px', boxSizing: 'border-box', width: '100%', boxShadow: theme.shadow, border: `1px solid ${theme.border}` };
+      const cardStyle = { backgroundColor: theme.cardBg, color: theme.textPrimary, padding: '16px', borderRadius: '28px', marginBottom: '16px', boxSizing: 'border-box', width: '100%', boxShadow: theme.shadow, border: `1px solid ${theme.border}` };
       const weekLabels = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
 
       const icons = {
@@ -1374,8 +1374,8 @@ const { useState, useEffect, useRef, useLayoutEffect, useMemo } = React;
                     transition: 'all 0.25s cubic-bezier(0.25, 1, 0.5, 1)',
                     position: 'relative', userSelect: 'none'
                   }}>
-                  <span style={{ fontSize: '11px', fontWeight: '600', color: subColor, textTransform: 'uppercase' }}>{weekName}</span>
-                  <span style={{ fontSize: '18px', fontWeight: '700', marginTop: '2px' }}>{dayNum}</span>
+                  <span style={{ fontSize: '12px', fontWeight: '700', color: subColor, textTransform: 'uppercase' }}>{weekName}</span>
+                  <span style={{ fontSize: '20px', fontWeight: '700', marginTop: '2px' }}>{dayNum}</span>
                   {hasLesson && (
                     <div style={{
                       width: '5px', height: '5px', borderRadius: '50%',
@@ -1396,10 +1396,10 @@ const { useState, useEffect, useRef, useLayoutEffect, useMemo } = React;
             onTouchStart={handleMonthTouchStart}
             onTouchEnd={handleMonthTouchEnd}
             style={{
-              backgroundColor: theme.cardBg, borderRadius: '24px', padding: '14px',
+              backgroundColor: theme.cardBg, borderRadius: '28px', padding: '14px',
               boxShadow: theme.shadow, border: `1px solid ${theme.border}`, touchAction: 'pan-y'
             }}>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', textAlign: 'center', fontSize: '11px', fontWeight: '700', color: theme.textSecondary, marginBottom: '8px' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', textAlign: 'center', fontSize: '12px', fontWeight: '700', color: theme.textSecondary, marginBottom: '8px' }}>
               {weekLabels.map((w, idx) => <div key={idx}>{w}</div>)}
             </div>
             <div
@@ -1436,9 +1436,9 @@ const { useState, useEffect, useRef, useLayoutEffect, useMemo } = React;
                       height: '36px',
                       display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
                       backgroundColor: bgColor, color: textColor,
-                      fontSize: '13px',
+                      fontSize: '14px',
                       fontWeight: isSelected || isToday || isWithin7Days ? '700' : '500',
-                      borderRadius: '10px', cursor: 'pointer', position: 'relative',
+                      borderRadius: '12px', cursor: 'pointer', position: 'relative',
                       opacity: isCurrentMonth || isWithin7Days ? 1 : 0.35,
                       border: `1.5px solid ${borderColor}`,
                       boxShadow: isSelected ? '0 4px 12px rgba(0, 113, 227, 0.3)' : 'none',
@@ -1468,12 +1468,12 @@ const { useState, useEffect, useRef, useLayoutEffect, useMemo } = React;
           <div className="apple-fade-in">
             <button
               onClick={handleOpenAddModal}
-              style={{ width: '100%', padding: '14px', backgroundColor: '#34c759', color: '#fff', border: 'none', borderRadius: '16px', fontSize: '15px', fontWeight: '700', cursor: 'pointer', marginBottom: '16px', boxShadow: '0 4px 16px rgba(52, 199, 89, 0.3)', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}>
+              style={{ width: '100%', padding: '14px', backgroundColor: '#34c759', color: '#fff', border: 'none', borderRadius: '16px', fontSize: '14px', fontWeight: '700', cursor: 'pointer', marginBottom: '16px', boxShadow: '0 4px 16px rgba(52, 199, 89, 0.3)', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}>
               {icons.plus} 新增課堂
             </button>
 
             <div style={{ marginBottom: '10px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <span style={{ fontSize: '15px', fontWeight: '700', color: theme.textPrimary, letterSpacing: '-0.3px', display: 'flex', alignItems: 'center', gap: '6px' }}>
+              <span style={{ fontSize: '14px', fontWeight: '700', color: theme.textPrimary, letterSpacing: '-0.3px', display: 'flex', alignItems: 'center', gap: '6px' }}>
                 {icons.calendar} {formattedTitle}
               </span>
               
@@ -1524,22 +1524,22 @@ const { useState, useEffect, useRef, useLayoutEffect, useMemo } = React;
                       </strong>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
                         {overlapped && (
-                          <span style={{ fontSize: '11px', backgroundColor: '#ff3b30', color: '#fff', padding: '2px 6px', borderRadius: '4px', fontWeight: 'bold', display: 'flex', alignItems: 'center', gap: '3px' }}>
+                          <span style={{ fontSize: '12px', backgroundColor: '#ff3b30', color: '#fff', padding: '2px 6px', borderRadius: '8px', fontWeight: 'bold', display: 'flex', alignItems: 'center', gap: '3px' }}>
                             {icons.warning} 時間重疊
                           </span>
                         )}
-                        <span style={{ fontSize: '13px', fontWeight: '700', color: isDarkMode ? '#30d158' : '#34c759' }}>
+                        <span style={{ fontSize: '14px', fontWeight: '700', color: isDarkMode ? '#30d158' : '#34c759' }}>
                           {showScheduleAmount ? `HK$ ${totalFee}` : 'HK$ ****'}
                         </span>
                       </div>
                     </div>
 
-                    <div style={{ fontSize: '13px', color: theme.textSecondary, margin: '8px 0', lineHeight: '1.5' }}>
+                    <div style={{ fontSize: '14px', color: theme.textSecondary, margin: '8px 0', lineHeight: '1.5' }}>
                       <div>{icons.calendar} <strong>{item.startTime || item.time}{item.endTime ? ` - ${item.endTime}` : ''}</strong></div>
                       <div>{icons.location} {item.court || '體育館'}</div>
                     </div>
 
-                    <div style={{ fontSize: '13px', color: theme.textPrimary, marginTop: '10px', paddingTop: '8px', borderTop: `1px solid ${theme.border}` }}>
+                    <div style={{ fontSize: '14px', color: theme.textPrimary, marginTop: '10px', paddingTop: '8px', borderTop: `1px solid ${theme.border}` }}>
                       <strong>學員：</strong> {studentsList.length > 0 ? studentsList.map(s => (
                         <span key={s.name} style={{ marginRight: '10px', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
                           <span style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: s.isPaid ? '#34c759' : '#ff3b30', display: 'inline-block' }}></span>
@@ -1551,12 +1551,12 @@ const { useState, useEffect, useRef, useLayoutEffect, useMemo } = React;
                     <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '8px', marginTop: '12px' }}>
                       <button
                         onClick={(e) => { e.stopPropagation(); syncToIOSShortcut(item, true); }}
-                        style={{ display: 'flex', alignItems: 'center', gap: '4px', padding: '6px 12px', backgroundColor: '#e0f2fe', color: '#0284c7', border: 'none', borderRadius: '12px', fontSize: '12px', fontWeight: '600', cursor: 'pointer' }}>
+                        style={{ display: 'flex', alignItems: 'center', gap: '4px', padding: '6px 12px', backgroundColor: '#e0f2fe', color: '#0284c7', border: 'none', borderRadius: '12px', fontSize: '12px', fontWeight: '700', cursor: 'pointer' }}>
                         {icons.calendarPlus} 同步日曆
                       </button>
                       <button
                         onClick={(e) => { e.stopPropagation(); handleCancelLesson(item.id); }}
-                        style={{ display: 'flex', alignItems: 'center', gap: '4px', padding: '6px 12px', backgroundColor: '#fee2e2', color: '#dc2626', border: 'none', borderRadius: '12px', fontSize: '12px', fontWeight: '600', cursor: 'pointer' }}>
+                        style={{ display: 'flex', alignItems: 'center', gap: '4px', padding: '6px 12px', backgroundColor: '#fee2e2', color: '#dc2626', border: 'none', borderRadius: '12px', fontSize: '12px', fontWeight: '700', cursor: 'pointer' }}>
                         {icons.xCircle} 取消
                       </button>
                     </div>
@@ -1600,7 +1600,7 @@ const { useState, useEffect, useRef, useLayoutEffect, useMemo } = React;
 
           <header style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: '16px', position: 'relative', zIndex: 1100, minHeight: '38px' }}>
             <h1 style={{
-              margin: 0, fontSize: '32px', fontWeight: '800', color: theme.textPrimary, letterSpacing: '-0.8px',
+              margin: 0, fontSize: '28px', fontWeight: '700', color: theme.textPrimary, letterSpacing: '-0.8px',
               opacity: scrolled ? 0 : 1,
               transform: scrolled ? 'translateY(-6px)' : 'translateY(0)',
               transition: 'opacity 0.2s ease-out, transform 0.2s ease-out',
@@ -1626,15 +1626,15 @@ const { useState, useEffect, useRef, useLayoutEffect, useMemo } = React;
                   <div style={{
                     position: 'absolute', right: 0, top: '42px', width: '300px',
                     backgroundColor: theme.modalBg, color: theme.textPrimary,
-                    border: `1px solid ${theme.border}`, borderRadius: '20px',
+                    border: `1px solid ${theme.border}`, borderRadius: '16px',
                     boxShadow: '0 10px 30px rgba(0,0,0,0.15)', padding: '16px', zIndex: 1600
                   }}>
                     <div style={{ fontWeight: '700', fontSize: '14px', color: '#ff9500', marginBottom: '12px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: `1px solid ${theme.border}`, paddingBottom: '8px' }}>
                       <span style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>{icons.bell} 課堂與訂場提醒</span>
-                      <span style={{ fontSize: '11px', color: theme.textMuted }}>{realTodayStr}</span>
+                      <span style={{ fontSize: '12px', color: theme.textMuted }}>{realTodayStr}</span>
                     </div>
 
-                    <div style={{ fontSize: '13px', color: theme.textPrimary, marginBottom: '12px' }}>
+                    <div style={{ fontSize: '14px', color: theme.textPrimary, marginBottom: '12px' }}>
                       <div style={{ fontWeight: '700', marginBottom: '6px', display: 'flex', alignItems: 'center', gap: '4px' }}>
                         {icons.location} 明天上課通知 ({tomorrowStr})：
                       </div>
@@ -1645,7 +1645,7 @@ const { useState, useEffect, useRef, useLayoutEffect, useMemo } = React;
                           const studentsList = item.enrolledStudents || [];
                           return (
                             <div key={item.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '6px', padding: '6px 8px', backgroundColor: theme.cardBg, borderRadius: '8px', border: `1px solid ${theme.border}` }}>
-                              <span style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '12px', fontWeight: '600' }}>
+                              <span style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '12px', fontWeight: '700' }}>
                                 {icons.shuttlecock} {item.courseName} ({item.startTime})
                               </span>
                               <button
@@ -1655,7 +1655,7 @@ const { useState, useEffect, useRef, useLayoutEffect, useMemo } = React;
                                   const match = students.find(s => s.name === firstSt.name);
                                   openWhatsApp(match ? match.phone : '');
                                 }}
-                                style={{ display: 'flex', alignItems: 'center', gap: '3px', padding: '4px 8px', backgroundColor: '#25D366', color: '#fff', border: 'none', borderRadius: '6px', fontSize: '11px', fontWeight: 'bold', cursor: 'pointer' }}>
+                                style={{ display: 'flex', alignItems: 'center', gap: '3px', padding: '4px 8px', backgroundColor: '#25D366', color: '#fff', border: 'none', borderRadius: '8px', fontSize: '12px', fontWeight: 'bold', cursor: 'pointer' }}>
                                 {icons.whatsapp} WhatsApp
                               </button>
                             </div>
@@ -1664,7 +1664,7 @@ const { useState, useEffect, useRef, useLayoutEffect, useMemo } = React;
                       )}
                     </div>
 
-                    <div style={{ fontSize: '13px', color: theme.textPrimary }}>
+                    <div style={{ fontSize: '14px', color: theme.textPrimary }}>
                       <div style={{ fontWeight: '700', marginBottom: '6px', display: 'flex', alignItems: 'center', gap: '4px' }}>
                         {icons.calendar} 7 天後課堂 / Book場 ({day7Str})：
                       </div>
@@ -1675,7 +1675,7 @@ const { useState, useEffect, useRef, useLayoutEffect, useMemo } = React;
                           const studentsList = item.enrolledStudents || [];
                           return (
                             <div key={item.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '6px', padding: '6px 8px', backgroundColor: theme.cardBg, borderRadius: '8px', border: `1px solid ${theme.border}` }}>
-                              <span style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '12px', fontWeight: '600' }}>
+                              <span style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '12px', fontWeight: '700' }}>
                                 {icons.shuttlecock} {item.courseName} ({item.startTime})
                               </span>
                               <button
@@ -1685,7 +1685,7 @@ const { useState, useEffect, useRef, useLayoutEffect, useMemo } = React;
                                   const match = students.find(s => s.name === firstSt.name);
                                   openWhatsApp(match ? match.phone : '');
                                 }}
-                                style={{ display: 'flex', alignItems: 'center', gap: '3px', padding: '4px 8px', backgroundColor: '#25D366', color: '#fff', border: 'none', borderRadius: '6px', fontSize: '11px', fontWeight: 'bold', cursor: 'pointer' }}>
+                                style={{ display: 'flex', alignItems: 'center', gap: '3px', padding: '4px 8px', backgroundColor: '#25D366', color: '#fff', border: 'none', borderRadius: '8px', fontSize: '12px', fontWeight: 'bold', cursor: 'pointer' }}>
                                 {icons.whatsapp} WhatsApp
                               </button>
                             </div>
@@ -1715,14 +1715,14 @@ const { useState, useEffect, useRef, useLayoutEffect, useMemo } = React;
               <div>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
                   <div style={{ display: 'flex', alignItems: 'baseline', gap: '6px' }}>
-                    <span style={{ fontSize: '18px', fontWeight: '800', color: theme.textPrimary, textTransform: 'uppercase', letterSpacing: '-0.3px' }}>
+                    <span style={{ fontSize: '20px', fontWeight: '700', color: theme.textPrimary, textTransform: 'uppercase', letterSpacing: '-0.3px' }}>
                       {(() => {
                         const [, m] = scheduleMonth.split('-');
                         const monthNames = ['', 'January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
                         return monthNames[Number(m)] || m;
                       })()}
                     </span>
-                    <span style={{ fontSize: '13px', fontWeight: '600', color: theme.textSecondary }}>
+                    <span style={{ fontSize: '14px', fontWeight: '700', color: theme.textSecondary }}>
                       {scheduleMonth.split('-')[0]}
                     </span>
                   </div>
@@ -1749,18 +1749,18 @@ const { useState, useEffect, useRef, useLayoutEffect, useMemo } = React;
                         position: 'absolute', top: '2px', bottom: '2px',
                         left: calendarViewMode === 'week' ? '2px' : 'calc(50% + 1px)',
                         width: 'calc(50% - 3px)',
-                        backgroundColor: theme.cardBg, borderRadius: '10px',
+                        backgroundColor: theme.cardBg, borderRadius: '12px',
                         boxShadow: '0 2px 6px rgba(0,0,0,0.1)',
                         transition: 'left 0.25s cubic-bezier(0.25, 1, 0.5, 1)'
                       }} />
                       <button
                         onClick={() => switchView('week')}
-                        style={{ flex: 1, border: 'none', background: 'transparent', color: calendarViewMode === 'week' ? theme.textPrimary : theme.textSecondary, fontSize: '12px', fontWeight: '600', padding: '0', cursor: 'pointer', zIndex: 1, textAlign: 'center' }}>
+                        style={{ flex: 1, border: 'none', background: 'transparent', color: calendarViewMode === 'week' ? theme.textPrimary : theme.textSecondary, fontSize: '12px', fontWeight: '700', padding: '0', cursor: 'pointer', zIndex: 1, textAlign: 'center' }}>
                         周
                       </button>
                       <button
                         onClick={() => switchView('month')}
-                        style={{ flex: 1, border: 'none', background: 'transparent', color: calendarViewMode === 'month' ? theme.textPrimary : theme.textSecondary, fontSize: '12px', fontWeight: '600', padding: '0', cursor: 'pointer', zIndex: 1, textAlign: 'center' }}>
+                        style={{ flex: 1, border: 'none', background: 'transparent', color: calendarViewMode === 'month' ? theme.textPrimary : theme.textSecondary, fontSize: '12px', fontWeight: '700', padding: '0', cursor: 'pointer', zIndex: 1, textAlign: 'center' }}>
                         月
                       </button>
                     </div>
@@ -1783,7 +1783,7 @@ const { useState, useEffect, useRef, useLayoutEffect, useMemo } = React;
                       type="month"
                       value={revenueMonth}
                       onChange={e => setRevenueMonth(e.target.value)}
-                      style={{ padding: '6px 10px', fontSize: '14px', borderRadius: '10px', border: `1px solid ${theme.inputBorder}`, backgroundColor: theme.inputBg, color: theme.inputText }}
+                      style={{ padding: '6px 10px', fontSize: '14px', borderRadius: '12px', border: `1px solid ${theme.inputBorder}`, backgroundColor: theme.inputBg, color: theme.inputText }}
                     />
                   ) : (
                     <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
@@ -1791,7 +1791,7 @@ const { useState, useEffect, useRef, useLayoutEffect, useMemo } = React;
                       <select
                         value={selectedYear}
                         onChange={e => setSelectedYear(e.target.value)}
-                        style={{ padding: '6px 12px', fontSize: '14px', borderRadius: '10px', border: `1px solid ${theme.inputBorder}`, backgroundColor: theme.inputBg, color: theme.inputText, fontWeight: '700' }}>
+                        style={{ padding: '6px 12px', fontSize: '14px', borderRadius: '12px', border: `1px solid ${theme.inputBorder}`, backgroundColor: theme.inputBg, color: theme.inputText, fontWeight: '700' }}>
                         {[2024, 2025, 2026, 2027, 2028].map(y => (
                           <option key={y} value={String(y)} style={{ backgroundColor: theme.cardBg, color: theme.textPrimary }}>{y} 年</option>
                         ))}
@@ -1808,25 +1808,25 @@ const { useState, useEffect, useRef, useLayoutEffect, useMemo } = React;
                         position: 'absolute', top: '2px', bottom: '2px',
                         left: revenueViewMode === 'month' ? '2px' : 'calc(50% + 1px)',
                         width: 'calc(50% - 3px)',
-                        backgroundColor: theme.cardBg, borderRadius: '10px',
+                        backgroundColor: theme.cardBg, borderRadius: '12px',
                         boxShadow: '0 2px 6px rgba(0,0,0,0.1)',
                         transition: 'left 0.25s cubic-bezier(0.25, 1, 0.5, 1)'
                       }} />
                       <button
                         onClick={() => setRevenueViewMode('month')}
-                        style={{ flex: 1, border: 'none', background: 'transparent', color: revenueViewMode === 'month' ? theme.textPrimary : theme.textSecondary, fontSize: '12px', fontWeight: '600', padding: '0', cursor: 'pointer', zIndex: 1, textAlign: 'center' }}>
+                        style={{ flex: 1, border: 'none', background: 'transparent', color: revenueViewMode === 'month' ? theme.textPrimary : theme.textSecondary, fontSize: '12px', fontWeight: '700', padding: '0', cursor: 'pointer', zIndex: 1, textAlign: 'center' }}>
                         月
                       </button>
                       <button
                         onClick={() => setRevenueViewMode('year')}
-                        style={{ flex: 1, border: 'none', background: 'transparent', color: revenueViewMode === 'year' ? theme.textPrimary : theme.textSecondary, fontSize: '12px', fontWeight: '600', padding: '0', cursor: 'pointer', zIndex: 1, textAlign: 'center' }}>
+                        style={{ flex: 1, border: 'none', background: 'transparent', color: revenueViewMode === 'year' ? theme.textPrimary : theme.textSecondary, fontSize: '12px', fontWeight: '700', padding: '0', cursor: 'pointer', zIndex: 1, textAlign: 'center' }}>
                         年
                       </button>
                     </div>
 
                     <button
                       onClick={() => setShowAmount(!showAmount)}
-                      style={{ display: 'flex', alignItems: 'center', gap: '4px', padding: '6px 10px', backgroundColor: showAmount ? theme.inputBg : '#0071e3', color: showAmount ? theme.textPrimary : '#fff', border: 'none', borderRadius: '10px', fontSize: '12px', fontWeight: '600', cursor: 'pointer', height: '28px' }}
+                      style={{ display: 'flex', alignItems: 'center', gap: '4px', padding: '6px 10px', backgroundColor: showAmount ? theme.inputBg : '#0071e3', color: showAmount ? theme.textPrimary : '#fff', border: 'none', borderRadius: '12px', fontSize: '12px', fontWeight: '700', cursor: 'pointer', height: '28px' }}
                       title={showAmount ? '隱藏金額' : '顯示金額'}>
                       {showAmount ? icons.eyeOff : icons.eye}
                     </button>
@@ -1837,19 +1837,19 @@ const { useState, useEffect, useRef, useLayoutEffect, useMemo } = React;
                   <div>
                     <div style={{ ...cardStyle, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px', textAlign: 'center', padding: '14px' }}>
                       <div style={{ backgroundColor: isDarkMode ? '#1b3320' : '#f2f9f4', padding: '12px', borderRadius: '16px' }}>
-                        <div style={{ fontSize: '11px', color: '#34c759', marginBottom: '4px', fontWeight: '700' }}>預計收入 (全月已排課)</div>
+                        <div style={{ fontSize: '12px', color: '#34c759', marginBottom: '4px', fontWeight: '700' }}>預計收入 (全月已排課)</div>
                         <div style={{ fontSize: '16px', fontWeight: '700', color: '#34c759' }}>{formatAmount(estimatedIncome)}</div>
                       </div>
                       <div style={{ backgroundColor: isDarkMode ? '#1a2936' : '#f0f6ff', padding: '12px', borderRadius: '16px' }}>
-                        <div style={{ fontSize: '11px', color: '#0071e3', marginBottom: '4px', fontWeight: '700' }}>實收收入 (已上堂已繳費)</div>
+                        <div style={{ fontSize: '12px', color: '#0071e3', marginBottom: '4px', fontWeight: '700' }}>實收收入 (已上堂已繳費)</div>
                         <div style={{ fontSize: '16px', fontWeight: '700', color: '#0071e3' }}>{formatAmount(totalIncome)}</div>
                       </div>
                       <div style={{ backgroundColor: isDarkMode ? '#3a1c1c' : '#fff5f5', padding: '12px', borderRadius: '16px' }}>
-                        <div style={{ fontSize: '11px', color: '#ff3b30', marginBottom: '4px', fontWeight: '700' }}>總支出 (場地)</div>
+                        <div style={{ fontSize: '12px', color: '#ff3b30', marginBottom: '4px', fontWeight: '700' }}>總支出 (場地)</div>
                         <div style={{ fontSize: '16px', fontWeight: '700', color: '#ff3b30' }}>{formatAmount(totalExpense)}</div>
                       </div>
                       <div style={{ backgroundColor: isDarkMode ? '#1a2936' : '#f0f6ff', padding: '12px', borderRadius: '16px' }}>
-                        <div style={{ fontSize: '11px', color: '#0071e3', marginBottom: '4px', fontWeight: '700' }}>純利潤 (實收 - 支出)</div>
+                        <div style={{ fontSize: '12px', color: '#0071e3', marginBottom: '4px', fontWeight: '700' }}>純利潤 (實收 - 支出)</div>
                         <div style={{ fontSize: '16px', fontWeight: '700', color: netProfit >= 0 ? '#34c759' : '#ff3b30' }}>{formatAmount(netProfit)}</div>
                       </div>
                     </div>
@@ -1860,8 +1860,8 @@ const { useState, useEffect, useRef, useLayoutEffect, useMemo } = React;
                       </div>
                       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '6px', textAlign: 'center' }}>
                         {['FPS', 'PayMe', '現金', '銀行轉帳'].map(m => (
-                          <div key={m} style={{ backgroundColor: theme.inputBg, padding: '6px 4px', borderRadius: '10px' }}>
-                            <div style={{ fontSize: '10px', color: theme.textMuted }}>{m}</div>
+                          <div key={m} style={{ backgroundColor: theme.inputBg, padding: '6px 4px', borderRadius: '12px' }}>
+                            <div style={{ fontSize: '12px', color: theme.textMuted }}>{m}</div>
                             <div style={{ fontSize: '12px', fontWeight: '700', color: theme.textPrimary, marginTop: '2px' }}>
                               {formatAmount(paymentMethodStats[m] || 0)}
                             </div>
@@ -1870,14 +1870,14 @@ const { useState, useEffect, useRef, useLayoutEffect, useMemo } = React;
                       </div>
                     </div>
 
-                    <div style={{ marginBottom: '10px', fontWeight: '700', fontSize: '15px', color: theme.textSecondary, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                    <div style={{ marginBottom: '10px', fontWeight: '700', fontSize: '14px', color: theme.textSecondary, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                       <span>支出明細 (按場地墊支人)：</span>
                       <span style={{ fontSize: '12px', color: theme.textMuted, fontWeight: 'normal', display: 'flex', alignItems: 'center', gap: '4px' }}>{icons.lightbulb} 點擊展開/折疊</span>
                     </div>
 
                     <div style={{ marginBottom: '20px' }}>
                       {sortedPayerGroups.length === 0 ? (
-                        <div style={{ ...cardStyle, color: theme.textMuted, fontSize: '13px', textAlign: 'center', padding: '20px' }}>本月份無場地費支出紀錄</div>
+                        <div style={{ ...cardStyle, color: theme.textMuted, fontSize: '14px', textAlign: 'center', padding: '20px' }}>本月份無場地費支出紀錄</div>
                       ) : (
                         sortedPayerGroups.map(group => {
                           const isPending = group.payerName === '待定';
@@ -1894,7 +1894,7 @@ const { useState, useEffect, useRef, useLayoutEffect, useMemo } = React;
                                   userSelect: 'none'
                                 }}>
                                 <div>
-                                  <span style={{ fontWeight: '700', fontSize: '15px', color: isPending ? '#ff9500' : theme.textPrimary, display: 'flex', alignItems: 'center', gap: '6px' }}>
+                                  <span style={{ fontWeight: '700', fontSize: '14px', color: isPending ? '#ff9500' : theme.textPrimary, display: 'flex', alignItems: 'center', gap: '6px' }}>
                                     {icons.user} 墊支人：{group.payerName}
                                   </span>
                                   <div style={{ fontSize: '12px', color: theme.textSecondary, marginTop: '2px' }}>
@@ -1903,7 +1903,7 @@ const { useState, useEffect, useRef, useLayoutEffect, useMemo } = React;
                                 </div>
 
                                 <div style={{ textAlign: 'right', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                                  <span style={{ fontSize: '15px', fontWeight: '700', color: '#ff3b30' }}>
+                                  <span style={{ fontSize: '14px', fontWeight: '700', color: '#ff3b30' }}>
                                     {formatAmount(group.total)}
                                   </span>
                                   <span style={{ fontSize: '12px', color: theme.textMuted, transition: 'transform 0.2s', transform: isExpanded ? 'rotate(180deg)' : 'rotate(0deg)' }}>
@@ -1914,7 +1914,7 @@ const { useState, useEffect, useRef, useLayoutEffect, useMemo } = React;
 
                               {isExpanded && (
                                 <div style={{ borderTop: `1px solid ${theme.border}`, backgroundColor: isDarkMode ? '#151515' : '#fafafc', padding: '12px' }}>
-                                  <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px', textAlign: 'left', color: theme.textPrimary }}>
+                                  <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '14px', textAlign: 'left', color: theme.textPrimary }}>
                                     <thead>
                                       <tr style={{ borderBottom: `1px solid ${theme.border}`, color: theme.textSecondary, fontSize: '12px' }}>
                                         <th style={{ padding: '8px 6px' }}>日期</th>
@@ -1934,7 +1934,7 @@ const { useState, useEffect, useRef, useLayoutEffect, useMemo } = React;
                                           <td style={{ padding: '8px 6px', color: theme.textSecondary }}>{item.startTime || item.time || ''}</td>
                                           <td style={{ padding: '8px 6px' }}>
                                             <strong style={{ color: '#0071e3' }}>{item.court || '體育館'}</strong>
-                                            <div style={{ fontSize: '11px', color: theme.textMuted }}>{item.courseName}</div>
+                                            <div style={{ fontSize: '12px', color: theme.textMuted }}>{item.courseName}</div>
                                           </td>
                                           <td style={{ padding: '8px 6px', textAlign: 'right', fontWeight: '700', color: '#ff3b30' }}>
                                             {formatAmount(item.courtFee)}
@@ -1952,7 +1952,7 @@ const { useState, useEffect, useRef, useLayoutEffect, useMemo } = React;
                     </div>
 
                     <div style={{ marginBottom: '10px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                      <span style={{ fontWeight: '700', fontSize: '15px', color: theme.textSecondary }}>收入明細：</span>
+                      <span style={{ fontWeight: '700', fontSize: '14px', color: theme.textSecondary }}>收入明細：</span>
                       <div style={{ display: 'flex', gap: '4px' }}>
                         {[
                           { id: 'all', label: '全部' },
@@ -1963,7 +1963,7 @@ const { useState, useEffect, useRef, useLayoutEffect, useMemo } = React;
                             key={f.id}
                             onClick={() => setRevenueStatusFilter(f.id)}
                             style={{
-                              border: 'none', padding: '4px 8px', borderRadius: '8px', fontSize: '11px', fontWeight: '700', cursor: 'pointer',
+                              border: 'none', padding: '4px 8px', borderRadius: '8px', fontSize: '12px', fontWeight: '700', cursor: 'pointer',
                               backgroundColor: revenueStatusFilter === f.id ? '#0071e3' : theme.inputBg,
                               color: revenueStatusFilter === f.id ? '#fff' : theme.textSecondary
                             }}>
@@ -1986,7 +1986,7 @@ const { useState, useEffect, useRef, useLayoutEffect, useMemo } = React;
 
                         if (filteredLessons.length === 0) {
                           return (
-                            <div style={{ textAlign: 'center', color: theme.textMuted, padding: '24px', fontSize: '13px' }}>
+                            <div style={{ textAlign: 'center', color: theme.textMuted, padding: '24px', fontSize: '14px' }}>
                               沒有符合條件的課堂收費紀錄
                             </div>
                           );
@@ -1996,7 +1996,7 @@ const { useState, useEffect, useRef, useLayoutEffect, useMemo } = React;
                           <div style={{ overflowX: 'auto' }}>
                             <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '12px', textAlign: 'left', color: theme.textPrimary, tableLayout: 'fixed' }}>
                               <thead>
-                                <tr style={{ backgroundColor: theme.tableHeader, borderBottom: `1px solid ${theme.border}`, color: theme.textSecondary, fontSize: '11px' }}>
+                                <tr style={{ backgroundColor: theme.tableHeader, borderBottom: `1px solid ${theme.border}`, color: theme.textSecondary, fontSize: '12px' }}>
                                   <th style={{ padding: '10px 6px', width: '22%' }}>日期 / 時間</th>
                                   <th style={{ padding: '10px 6px', width: '28%' }}>課程</th>
                                   <th style={{ padding: '10px 6px', width: '32%' }}>學員及收款狀態</th>
@@ -2016,14 +2016,14 @@ const { useState, useEffect, useRef, useLayoutEffect, useMemo } = React;
                                       title="點擊查看詳情">
                                       <td style={{ padding: '10px 6px', verticalAlign: 'middle', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                                         <div style={{ fontWeight: '700', color: theme.textPrimary }}>{(item.date || '').substring(5)}</div>
-                                        <div style={{ fontSize: '11px', color: theme.textMuted }}>{item.startTime || item.time || ''}</div>
+                                        <div style={{ fontSize: '12px', color: theme.textMuted }}>{item.startTime || item.time || ''}</div>
                                       </td>
                                       <td style={{ padding: '10px 6px', verticalAlign: 'middle', minWidth: '96px', overflow: 'hidden' }}>
                                         <div style={{ fontSize: '12px', fontWeight: '700', color: theme.textPrimary, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                                           {item.courseName}
                                         </div>
                                         {item.court && (
-                                          <div style={{ fontSize: '10px', color: theme.textMuted, marginTop: '2px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }} title={item.court}>
+                                          <div style={{ fontSize: '12px', color: theme.textMuted, marginTop: '2px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }} title={item.court}>
                                             {item.court}
                                           </div>
                                         )}
@@ -2032,19 +2032,19 @@ const { useState, useEffect, useRef, useLayoutEffect, useMemo } = React;
                                         {studentsList.length > 0 ? (
                                           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px' }}>
                                             {studentsList.map((st, sIdx) => (
-                                              <span key={sIdx} style={{ display: 'inline-flex', alignItems: 'center', gap: '3px', backgroundColor: theme.inputBg, padding: '2px 5px', borderRadius: '6px', fontSize: '10.5px' }}>
+                                              <span key={sIdx} style={{ display: 'inline-flex', alignItems: 'center', gap: '3px', backgroundColor: theme.inputBg, padding: '2px 5px', borderRadius: '8px', fontSize: '12px' }}>
                                                 <span style={{ width: '6px', height: '6px', borderRadius: '50%', backgroundColor: st.isPaid ? '#34c759' : '#ff3b30', flexShrink: 0 }}></span>
-                                                <span style={{ color: theme.textPrimary, fontWeight: '600', whiteSpace: 'nowrap' }}>{st.name}</span>
-                                                <span style={{ color: theme.textMuted, fontSize: '9px', whiteSpace: 'nowrap' }}>({st.payMethod || 'FPS'})</span>
+                                                <span style={{ color: theme.textPrimary, fontWeight: '700', whiteSpace: 'nowrap' }}>{st.name}</span>
+                                                <span style={{ color: theme.textMuted, fontSize: '12px', whiteSpace: 'nowrap' }}>({st.payMethod || 'FPS'})</span>
                                               </span>
                                             ))}
                                           </div>
                                         ) : (
-                                          <span style={{ color: theme.textMuted, fontSize: '11px' }}>尚無學員</span>
+                                          <span style={{ color: theme.textMuted, fontSize: '12px' }}>尚無學員</span>
                                         )}
                                       </td>
                                       <td style={{ padding: '10px 8px', textAlign: 'right', verticalAlign: 'middle', whiteSpace: 'nowrap' }}>
-                                        <div style={{ fontWeight: '800', fontSize: '13px', color: '#34c759' }}>
+                                        <div style={{ fontWeight: '700', fontSize: '14px', color: '#34c759' }}>
                                           {formatAmount(totalFee)}
                                         </div>
                                       </td>
@@ -2061,12 +2061,12 @@ const { useState, useEffect, useRef, useLayoutEffect, useMemo } = React;
                     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px', marginBottom: '20px' }}>
                       <button
                         onClick={handleCopyWhatsAppSummary}
-                        style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', padding: '12px', backgroundColor: '#25D366', color: '#fff', border: 'none', borderRadius: '14px', fontSize: '13px', fontWeight: '700', cursor: 'pointer' }}>
+                        style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', padding: '12px', backgroundColor: '#25D366', color: '#fff', border: 'none', borderRadius: '16px', fontSize: '14px', fontWeight: '700', cursor: 'pointer' }}>
                         {icons.whatsapp} WhatsApp 摘要
                       </button>
                       <button
                         onClick={handleExportCSVReport}
-                        style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', padding: '12px', backgroundColor: theme.inputBg, color: theme.textPrimary, border: `1px solid ${theme.border}`, borderRadius: '14px', fontSize: '13px', fontWeight: '700', cursor: 'pointer' }}>
+                        style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', padding: '12px', backgroundColor: theme.inputBg, color: theme.textPrimary, border: `1px solid ${theme.border}`, borderRadius: '16px', fontSize: '14px', fontWeight: '700', cursor: 'pointer' }}>
                         {icons.fileText} 匯出 CSV 報表
                       </button>
                     </div>
@@ -2077,24 +2077,24 @@ const { useState, useEffect, useRef, useLayoutEffect, useMemo } = React;
                   <div className="apple-fade-in">
                     <div style={{ ...cardStyle, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px', textAlign: 'center', padding: '14px' }}>
                       <div style={{ backgroundColor: isDarkMode ? '#1b3320' : '#f2f9f4', padding: '12px', borderRadius: '16px' }}>
-                        <div style={{ fontSize: '11px', color: '#34c759', marginBottom: '4px', fontWeight: '700' }}>全年預計總收入</div>
+                        <div style={{ fontSize: '12px', color: '#34c759', marginBottom: '4px', fontWeight: '700' }}>全年預計總收入</div>
                         <div style={{ fontSize: '16px', fontWeight: '700', color: '#34c759' }}>{formatAmount(yearlyExpectedIncome)}</div>
                       </div>
                       <div style={{ backgroundColor: isDarkMode ? '#1a2936' : '#f0f6ff', padding: '12px', borderRadius: '16px' }}>
-                        <div style={{ fontSize: '11px', color: '#0071e3', marginBottom: '4px', fontWeight: '700' }}>全年實收總收入</div>
+                        <div style={{ fontSize: '12px', color: '#0071e3', marginBottom: '4px', fontWeight: '700' }}>全年實收總收入</div>
                         <div style={{ fontSize: '16px', fontWeight: '700', color: '#0071e3' }}>{formatAmount(yearlyTotalIncome)}</div>
                       </div>
                       <div style={{ backgroundColor: isDarkMode ? '#3a1c1c' : '#fff5f5', padding: '12px', borderRadius: '16px' }}>
-                        <div style={{ fontSize: '11px', color: '#ff3b30', marginBottom: '4px', fontWeight: '700' }}>全年場地總支出</div>
+                        <div style={{ fontSize: '12px', color: '#ff3b30', marginBottom: '4px', fontWeight: '700' }}>全年場地總支出</div>
                         <div style={{ fontSize: '16px', fontWeight: '700', color: '#ff3b30' }}>{formatAmount(yearlyTotalExpense)}</div>
                       </div>
                       <div style={{ backgroundColor: isDarkMode ? '#1a2936' : '#f0f6ff', padding: '12px', borderRadius: '16px' }}>
-                        <div style={{ fontSize: '11px', color: '#0071e3', marginBottom: '4px', fontWeight: '700' }}>全年純利潤 (實收 - 支出)</div>
+                        <div style={{ fontSize: '12px', color: '#0071e3', marginBottom: '4px', fontWeight: '700' }}>全年純利潤 (實收 - 支出)</div>
                         <div style={{ fontSize: '16px', fontWeight: '700', color: yearlyNetProfit >= 0 ? '#34c759' : '#ff3b30' }}>{formatAmount(yearlyNetProfit)}</div>
                       </div>
                     </div>
 
-                    <div style={{ marginBottom: '10px', fontWeight: '700', fontSize: '15px', color: theme.textSecondary, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                    <div style={{ marginBottom: '10px', fontWeight: '700', fontSize: '14px', color: theme.textSecondary, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                       <span>{selectedYear} 年各月份收支一覽：</span>
                       <span style={{ fontSize: '12px', color: theme.textMuted }}>{icons.lightbulb} 點擊月份直接跳轉</span>
                     </div>
@@ -2115,10 +2115,10 @@ const { useState, useEffect, useRef, useLayoutEffect, useMemo } = React;
                             borderLeft: m.monthStr === getMonthString(realTodayStr) ? '5px solid #0071e3' : `1px solid ${theme.border}`
                           }}>
                           <div>
-                            <div style={{ fontSize: '15px', fontWeight: '800', color: theme.textPrimary, display: 'flex', alignItems: 'center', gap: '6px' }}>
+                            <div style={{ fontSize: '14px', fontWeight: '700', color: theme.textPrimary, display: 'flex', alignItems: 'center', gap: '6px' }}>
                               {m.monthNum} 月
                               {m.monthStr === getMonthString(realTodayStr) && (
-                                <span style={{ fontSize: '10px', backgroundColor: '#0071e3', color: '#fff', padding: '1px 5px', borderRadius: '4px' }}>本月</span>
+                                <span style={{ fontSize: '12px', backgroundColor: '#0071e3', color: '#fff', padding: '1px 5px', borderRadius: '8px' }}>本月</span>
                               )}
                             </div>
                             <div style={{ fontSize: '12px', color: theme.textSecondary, marginTop: '2px' }}>
@@ -2128,18 +2128,18 @@ const { useState, useEffect, useRef, useLayoutEffect, useMemo } = React;
 
                           <div style={{ textAlign: 'right', display: 'flex', alignItems: 'center', gap: '12px' }}>
                             <div>
-                              <div style={{ fontSize: '13px', fontWeight: '700', color: '#34c759' }}>
+                              <div style={{ fontSize: '14px', fontWeight: '700', color: '#34c759' }}>
                                 實收 {formatAmount(m.totalIncome)}
                               </div>
-                              <div style={{ fontSize: '11px', color: '#ff3b30' }}>
+                              <div style={{ fontSize: '12px', color: '#ff3b30' }}>
                                 支出 {formatAmount(m.totalExpense)}
                               </div>
                             </div>
                             <div style={{ minWidth: '60px', textAlign: 'right' }}>
-                              <div style={{ fontSize: '14px', fontWeight: '800', color: m.net >= 0 ? '#0071e3' : '#ff3b30' }}>
+                              <div style={{ fontSize: '14px', fontWeight: '700', color: m.net >= 0 ? '#0071e3' : '#ff3b30' }}>
                                 {formatAmount(m.net)}
                               </div>
-                              <div style={{ fontSize: '10px', color: theme.textMuted }}>純利</div>
+                              <div style={{ fontSize: '12px', color: theme.textMuted }}>純利</div>
                             </div>
                             <span style={{ color: theme.textMuted, fontSize: '14px' }}>❯</span>
                           </div>
@@ -2161,7 +2161,7 @@ const { useState, useEffect, useRef, useLayoutEffect, useMemo } = React;
                           setActiveStudentDetail(null);
                           setIsEditingDetail(false);
                         }}
-                        style={{ background: 'none', border: 'none', color: '#0071e3', fontSize: '15px', fontWeight: '700', cursor: 'pointer', padding: '8px 0', display: 'flex', alignItems: 'center', zIndex: 2 }}>
+                        style={{ background: 'none', border: 'none', color: '#0071e3', fontSize: '14px', fontWeight: '700', cursor: 'pointer', padding: '8px 0', display: 'flex', alignItems: 'center', zIndex: 2 }}>
                         ❮ 返回
                       </button>
                       <h2 style={{ position: 'absolute', width: '100%', textAlign: 'center', margin: 0, fontSize: '16px', fontWeight: '700', color: theme.textPrimary, pointerEvents: 'none' }}>
@@ -2173,19 +2173,19 @@ const { useState, useEffect, useRef, useLayoutEffect, useMemo } = React;
                       <div style={{ ...cardStyle, marginBottom: '16px' }}>
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
                           <div>
-                            <h3 style={{ margin: '0 0 6px 0', fontSize: '20px', fontWeight: '800', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                            <h3 style={{ margin: '0 0 6px 0', fontSize: '20px', fontWeight: '700', display: 'flex', alignItems: 'center', gap: '6px' }}>
                               {icons.user} {activeStudentDetail.name}
                               {!activeStudentDetail.isActive && (
                                 <span style={{ fontSize: '12px', backgroundColor: isDarkMode ? '#2c2c2e' : '#f2f2f7', color: isDarkMode ? '#aeaeb2' : '#86868b', padding: '3px 8px', borderRadius: '8px', fontWeight: '700' }}>已停課</span>
                               )}
                             </h3>
-                            <span style={{ backgroundColor: theme.inputBg, padding: '3px 8px', borderRadius: '8px', fontSize: '12px', color: theme.textSecondary, fontWeight: '600' }}>
+                            <span style={{ backgroundColor: theme.inputBg, padding: '3px 8px', borderRadius: '8px', fontSize: '12px', color: theme.textSecondary, fontWeight: '700' }}>
                               {activeStudentDetail.level || '新手'}
                             </span>
                           </div>
                           <button
                             onClick={() => openWhatsApp(activeStudentDetail.phone)}
-                            style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '8px 12px', backgroundColor: '#25D366', color: '#fff', border: 'none', borderRadius: '12px', fontSize: '13px', fontWeight: '700', cursor: 'pointer' }}>
+                            style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '8px 12px', backgroundColor: '#25D366', color: '#fff', border: 'none', borderRadius: '12px', fontSize: '14px', fontWeight: '700', cursor: 'pointer' }}>
                             {icons.whatsapp} 聯絡
                           </button>
                         </div>
@@ -2198,7 +2198,7 @@ const { useState, useEffect, useRef, useLayoutEffect, useMemo } = React;
                               {getStudentCompletedLessonCount(activeStudentDetail.name)} 堂
                             </span>
                           </div>
-                          <div style={{ marginTop: '8px', backgroundColor: theme.inputBg, padding: '10px 12px', borderRadius: '12px', color: theme.textSecondary, fontSize: '13px' }}>
+                          <div style={{ marginTop: '8px', backgroundColor: theme.inputBg, padding: '10px 12px', borderRadius: '12px', color: theme.textSecondary, fontSize: '14px' }}>
                             <strong>備註：</strong><br />{activeStudentDetail.notes || '無備註'}
                           </div>
                         </div>
@@ -2209,12 +2209,12 @@ const { useState, useEffect, useRef, useLayoutEffect, useMemo } = React;
                               setStudentForm({ ...activeStudentDetail });
                               setIsEditingDetail(true);
                             }}
-                            style={{ flex: 1, padding: '10px', backgroundColor: theme.inputBg, color: theme.textPrimary, border: `1px solid ${theme.border}`, borderRadius: '12px', fontSize: '13px', fontWeight: '700', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '4px' }}>
+                            style={{ flex: 1, padding: '10px', backgroundColor: theme.inputBg, color: theme.textPrimary, border: `1px solid ${theme.border}`, borderRadius: '12px', fontSize: '14px', fontWeight: '700', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '4px' }}>
                             {icons.edit} 修改資料
                           </button>
                           <button
                             onClick={() => handleDeleteStudent(activeStudentDetail.id, activeStudentDetail.name)}
-                            style={{ flex: 1, padding: '10px', backgroundColor: '#ff3b30', color: '#fff', border: `1px solid #ff3b30`, borderRadius: '12px', fontSize: '13px', fontWeight: '700', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '4px' }}>
+                            style={{ flex: 1, padding: '10px', backgroundColor: '#ff3b30', color: '#fff', border: `1px solid #ff3b30`, borderRadius: '12px', fontSize: '14px', fontWeight: '700', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '4px' }}>
                             {icons.trash} 刪除學員
                           </button>
                         </div>
@@ -2222,20 +2222,20 @@ const { useState, useEffect, useRef, useLayoutEffect, useMemo } = React;
                     ) : (
                       <div style={{ ...cardStyle, marginBottom: '16px' }}>
                         <form onSubmit={handleInlineSaveStudent} style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-                          <h3 style={{ margin: '0 0 6px 0', fontSize: '18px', fontWeight: '700' }}>修改學員資料</h3>
+                          <h3 style={{ margin: '0 0 6px 0', fontSize: '20px', fontWeight: '700' }}>修改學員資料</h3>
                           
                           <div>
-                            <label style={{ fontSize: '12px', color: theme.textSecondary, fontWeight: '600' }}>姓名</label>
+                            <label style={{ fontSize: '12px', color: theme.textSecondary, fontWeight: '700' }}>姓名</label>
                             <input placeholder="學員姓名" value={studentForm.name} onChange={e => setStudentForm({ ...studentForm, name: e.target.value })} required style={{ ...inputStyle, marginTop: '4px' }} />
                           </div>
 
                           <div style={{ display: 'flex', gap: '8px' }}>
                             <div style={{ flex: 1, minWidth: 0 }}>
-                              <label style={{ fontSize: '12px', color: theme.textSecondary, fontWeight: '600' }}>電話</label>
+                              <label style={{ fontSize: '12px', color: theme.textSecondary, fontWeight: '700' }}>電話</label>
                               <input placeholder="電話" value={studentForm.phone} onChange={e => setStudentForm({ ...studentForm, phone: e.target.value })} style={{ ...inputStyle, marginTop: '4px' }} />
                             </div>
                             <div style={{ flex: 1, minWidth: 0 }}>
-                              <label style={{ fontSize: '12px', color: theme.textSecondary, fontWeight: '600' }}>程度</label>
+                              <label style={{ fontSize: '12px', color: theme.textSecondary, fontWeight: '700' }}>程度</label>
                               <select value={studentForm.level} onChange={e => setStudentForm({ ...studentForm, level: e.target.value })} style={{ ...inputStyle, marginTop: '4px' }}>
                                 <option value="新手" style={{ backgroundColor: theme.cardBg, color: theme.textPrimary }}>新手</option>
                                 <option value="近初" style={{ backgroundColor: theme.cardBg, color: theme.textPrimary }}>近初</option>
@@ -2247,14 +2247,14 @@ const { useState, useEffect, useRef, useLayoutEffect, useMemo } = React;
                           </div>
 
                           <div>
-                            <label style={{ fontSize: '12px', color: theme.textSecondary, fontWeight: '600' }}>備註</label>
+                            <label style={{ fontSize: '12px', color: theme.textSecondary, fontWeight: '700' }}>備註</label>
                             <textarea placeholder="備註" value={studentForm.notes} onChange={e => setStudentForm({ ...studentForm, notes: e.target.value })} style={{ ...inputStyle, height: '80px', marginTop: '4px' }} />
                           </div>
 
                           <div
                             onClick={() => setStudentForm({ ...studentForm, isActive: !studentForm.isActive })}
                             style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', backgroundColor: theme.inputBg, padding: '10px 12px', borderRadius: '12px', cursor: 'pointer', userSelect: 'none' }}>
-                            <span style={{ fontSize: '13px', color: theme.textSecondary, fontWeight: '600' }}>
+                            <span style={{ fontSize: '14px', color: theme.textSecondary, fontWeight: '700' }}>
                               標記為「不再上課 / 已停課」
                             </span>
                             <IOSToggle
@@ -2265,10 +2265,10 @@ const { useState, useEffect, useRef, useLayoutEffect, useMemo } = React;
                           </div>
 
                           <div style={{ display: 'flex', gap: '10px', marginTop: '12px' }}>
-                            <button type="submit" style={{ flex: 1, padding: '12px', backgroundColor: '#34c759', color: '#fff', border: 'none', borderRadius: '14px', fontWeight: '700', fontSize: '14px', cursor: 'pointer' }}>
+                            <button type="submit" style={{ flex: 1, padding: '12px', backgroundColor: '#34c759', color: '#fff', border: 'none', borderRadius: '16px', fontWeight: '700', fontSize: '14px', cursor: 'pointer' }}>
                               保存修改
                             </button>
-                            <button type="button" onClick={() => setIsEditingDetail(false)} style={{ padding: '12px 20px', backgroundColor: '#86868b', color: '#fff', border: 'none', borderRadius: '14px', fontWeight: '600', fontSize: '14px', cursor: 'pointer' }}>
+                            <button type="button" onClick={() => setIsEditingDetail(false)} style={{ padding: '12px 20px', backgroundColor: '#86868b', color: '#fff', border: 'none', borderRadius: '16px', fontWeight: '700', fontSize: '14px', cursor: 'pointer' }}>
                               取消
                             </button>
                           </div>
@@ -2278,7 +2278,7 @@ const { useState, useEffect, useRef, useLayoutEffect, useMemo } = React;
 
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
                       <h3 style={{ fontSize: '16px', fontWeight: '700', margin: 0, color: theme.textPrimary }}>歷史上堂紀錄</h3>
-                      <span style={{ fontSize: '11px', color: theme.textMuted }}>{icons.lightbulb} 點擊課堂即可修改</span>
+                      <span style={{ fontSize: '12px', color: theme.textMuted }}>{icons.lightbulb} 點擊課堂即可修改</span>
                     </div>
 
                     <div style={{ ...cardStyle, padding: 0, overflow: 'hidden' }}>
@@ -2288,14 +2288,14 @@ const { useState, useEffect, useRef, useLayoutEffect, useMemo } = React;
                           .sort((a, b) => new Date(b.date || 0) - new Date(a.date || 0) || timeToMinutes(b.startTime || b.time) - timeToMinutes(a.startTime || a.time));
 
                         if (studentLessons.length === 0) {
-                          return <div style={{ textAlign: 'center', color: theme.textMuted, padding: '24px', fontSize: '13px' }}>尚無上課紀錄</div>;
+                          return <div style={{ textAlign: 'center', color: theme.textMuted, padding: '24px', fontSize: '14px' }}>尚無上課紀錄</div>;
                         }
 
                         return (
                           <div style={{ overflowX: 'auto' }}>
                             <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '12px', textAlign: 'left', color: theme.textPrimary }}>
                               <thead>
-                                <tr style={{ backgroundColor: theme.tableHeader, borderBottom: `1px solid ${theme.border}`, color: theme.textSecondary, fontSize: '11px' }}>
+                                <tr style={{ backgroundColor: theme.tableHeader, borderBottom: `1px solid ${theme.border}`, color: theme.textSecondary, fontSize: '12px' }}>
                                   <th style={{ padding: '10px 8px' }}>日期 / 時間</th>
                                   <th style={{ padding: '10px 8px' }}>課程 / 地點</th>
                                   <th style={{ padding: '10px 8px', textAlign: 'right' }}>付款狀態</th>
@@ -2312,15 +2312,15 @@ const { useState, useEffect, useRef, useLayoutEffect, useMemo } = React;
                                       style={{ borderBottom: `1px solid ${theme.border}`, cursor: 'pointer' }}>
                                       <td style={{ padding: '10px 8px', verticalAlign: 'top' }}>
                                         <div style={{ fontWeight: '700' }}>{(lesson.date || '').substring(5)}</div>
-                                        <div style={{ fontSize: '11px', color: theme.textMuted }}>{lesson.startTime || lesson.time || ''}</div>
+                                        <div style={{ fontSize: '12px', color: theme.textMuted }}>{lesson.startTime || lesson.time || ''}</div>
                                       </td>
                                       <td style={{ padding: '10px 8px', verticalAlign: 'top' }}>
-                                        <div style={{ fontWeight: '600', color: '#0071e3' }}>{lesson.courseName}</div>
-                                        <div style={{ fontSize: '10px', color: theme.textMuted }}>{lesson.court}</div>
+                                        <div style={{ fontWeight: '700', color: '#0071e3' }}>{lesson.courseName}</div>
+                                        <div style={{ fontSize: '12px', color: theme.textMuted }}>{lesson.court}</div>
                                       </td>
                                       <td style={{ padding: '10px 8px', textAlign: 'right', verticalAlign: 'top' }}>
                                         <span style={{
-                                          fontSize: '10px', fontWeight: '700', padding: '3px 8px', borderRadius: '6px', display: 'inline-block',
+                                          fontSize: '12px', fontWeight: '700', padding: '3px 8px', borderRadius: '8px', display: 'inline-block',
                                           backgroundColor: isPaid ? (isDarkMode ? '#1b3320' : '#eaf8ec') : (isDarkMode ? '#3b2511' : '#fef3e5'),
                                           color: isPaid ? '#34c759' : '#ff9500'
                                         }}>
@@ -2344,7 +2344,7 @@ const { useState, useEffect, useRef, useLayoutEffect, useMemo } = React;
                         setStudentForm({ id: null, name: '', phone: '', level: '新手', notes: '', isActive: true });
                         setShowAddStudentModal(true);
                       }}
-                      style={{ width: '100%', padding: '14px', backgroundColor: '#34c759', color: '#fff', border: 'none', borderRadius: '16px', fontSize: '15px', fontWeight: '700', cursor: 'pointer', marginBottom: '14px', boxShadow: '0 4px 16px rgba(52, 199, 89, 0.3)', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}>
+                      style={{ width: '100%', padding: '14px', backgroundColor: '#34c759', color: '#fff', border: 'none', borderRadius: '16px', fontSize: '14px', fontWeight: '700', cursor: 'pointer', marginBottom: '14px', boxShadow: '0 4px 16px rgba(52, 199, 89, 0.3)', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}>
                       {icons.plus} 新增學員
                     </button>
 
@@ -2370,7 +2370,7 @@ const { useState, useEffect, useRef, useLayoutEffect, useMemo } = React;
                             key={f.id}
                             onClick={() => setStudentStatusFilter(f.id)}
                             style={{
-                              border: 'none', padding: '6px 10px', borderRadius: '10px', fontSize: '12px', fontWeight: '700', cursor: 'pointer',
+                              border: 'none', padding: '6px 10px', borderRadius: '12px', fontSize: '12px', fontWeight: '700', cursor: 'pointer',
                               backgroundColor: studentStatusFilter === f.id ? (f.id === 'no_schedule' ? '#ff3b30' : '#0071e3') : theme.inputBg,
                               color: studentStatusFilter === f.id ? '#fff' : theme.textSecondary
                             }}>
@@ -2382,7 +2382,7 @@ const { useState, useEffect, useRef, useLayoutEffect, useMemo } = React;
                       <select
                         value={studentSort}
                         onChange={(e) => setStudentSort(e.target.value)}
-                        style={{ padding: '6px 12px', fontSize: '13px', borderRadius: '10px', border: `1px solid ${theme.inputBorder}`, backgroundColor: theme.inputBg, color: theme.inputText, fontWeight: '600', outline: 'none' }}
+                        style={{ padding: '6px 12px', fontSize: '14px', borderRadius: '12px', border: `1px solid ${theme.inputBorder}`, backgroundColor: theme.inputBg, color: theme.inputText, fontWeight: '700', outline: 'none' }}
                       >
                         <option value="name" style={{ backgroundColor: theme.cardBg, color: theme.textPrimary }}>按名稱排序</option>
                         <option value="unpaid_first" style={{ backgroundColor: theme.cardBg, color: theme.textPrimary }}>欠款學員優先</option>
@@ -2391,7 +2391,7 @@ const { useState, useEffect, useRef, useLayoutEffect, useMemo } = React;
                       </select>
                     </div>
 
-                    <div style={{ fontSize: '13px', color: theme.textMuted, marginBottom: '10px', paddingLeft: '4px', display: 'flex', alignItems: 'center', gap: '4px' }}>
+                    <div style={{ fontSize: '14px', color: theme.textMuted, marginBottom: '10px', paddingLeft: '4px', display: 'flex', alignItems: 'center', gap: '4px' }}>
                       {icons.lightbulb} 按一下卡片即可進入學員檔案詳情
                     </div>
 
@@ -2484,28 +2484,28 @@ const { useState, useEffect, useRef, useLayoutEffect, useMemo } = React;
                                 {icons.user} {s.name}
                               </strong>
                               <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap', marginTop: '8px' }}>
-                                <span style={{ fontSize: '11px', color: theme.textSecondary, backgroundColor: theme.inputBg, padding: '3px 8px', borderRadius: '8px' }}>
+                                <span style={{ fontSize: '12px', color: theme.textSecondary, backgroundColor: theme.inputBg, padding: '3px 8px', borderRadius: '8px' }}>
                                   {s.level || '新手'}
                                 </span>
-                                <span style={{ fontSize: '11px', color: '#34c759', backgroundColor: isDarkMode ? '#1b3320' : '#eaf8ec', padding: '3px 8px', borderRadius: '8px', fontWeight: '700' }}>
+                                <span style={{ fontSize: '12px', color: '#34c759', backgroundColor: isDarkMode ? '#1b3320' : '#eaf8ec', padding: '3px 8px', borderRadius: '8px', fontWeight: '700' }}>
                                   已上: {s.count} 堂
                                 </span>
-                                <span style={{ fontSize: '11px', color: theme.textSecondary, backgroundColor: theme.inputBg, padding: '3px 8px', borderRadius: '8px' }}>
+                                <span style={{ fontSize: '12px', color: theme.textSecondary, backgroundColor: theme.inputBg, padding: '3px 8px', borderRadius: '8px' }}>
                                   {daysLabel}
                                 </span>
 
                                 {!s.isActive && (
-                                  <span style={{ fontSize: '11px', color: isDarkMode ? '#aeaeb2' : '#86868b', backgroundColor: isDarkMode ? '#2c2c2e' : '#f2f2f7', padding: '3px 8px', borderRadius: '8px', fontWeight: '700' }}>
+                                  <span style={{ fontSize: '12px', color: isDarkMode ? '#aeaeb2' : '#86868b', backgroundColor: isDarkMode ? '#2c2c2e' : '#f2f2f7', padding: '3px 8px', borderRadius: '8px', fontWeight: '700' }}>
                                     已停課
                                   </span>
                                 )}
                                 {s.isUnscheduled && (
-                                  <span style={{ fontSize: '11px', color: '#ff3b30', backgroundColor: isDarkMode ? '#3a1c1c' : '#fff0f0', padding: '3px 8px', borderRadius: '8px', fontWeight: '700' }}>
+                                  <span style={{ fontSize: '12px', color: '#ff3b30', backgroundColor: isDarkMode ? '#3a1c1c' : '#fff0f0', padding: '3px 8px', borderRadius: '8px', fontWeight: '700' }}>
                                     沒排課
                                   </span>
                                 )}
                                 {s.hasUnpaid && (
-                                  <span style={{ fontSize: '11px', color: '#ff9500', backgroundColor: isDarkMode ? '#3b2511' : '#fef3e5', padding: '3px 8px', borderRadius: '8px', fontWeight: '700' }}>
+                                  <span style={{ fontSize: '12px', color: '#ff9500', backgroundColor: isDarkMode ? '#3b2511' : '#fef3e5', padding: '3px 8px', borderRadius: '8px', fontWeight: '700' }}>
                                     有欠款
                                   </span>
                                 )}
@@ -2531,7 +2531,7 @@ const { useState, useEffect, useRef, useLayoutEffect, useMemo } = React;
 
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginBottom: '14px' }}>
                     {courtPayers.map(payer => (
-                      <div key={payer} style={{ display: 'flex', alignItems: 'center', gap: '6px', backgroundColor: payer === '待定' ? (isDarkMode ? '#3b2811' : '#fff8e1') : theme.inputBg, color: payer === '待定' ? '#ff9500' : theme.textPrimary, padding: '6px 12px', borderRadius: '16px', fontSize: '13px', fontWeight: '600' }}>
+                      <div key={payer} style={{ display: 'flex', alignItems: 'center', gap: '6px', backgroundColor: payer === '待定' ? (isDarkMode ? '#3b2811' : '#fff8e1') : theme.inputBg, color: payer === '待定' ? '#ff9500' : theme.textPrimary, padding: '6px 12px', borderRadius: '16px', fontSize: '14px', fontWeight: '700' }}>
                         <span style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>{icons.user} {payer}</span>
                         {payer !== '待定' && (
                           <button onClick={() => handleDeleteCourtPayer(payer)} style={{ border: 'none', background: 'transparent', color: '#ff3b30', fontSize: '14px', cursor: 'pointer', padding: '0 2px' }}>{icons.xCircle}</button>
@@ -2549,7 +2549,7 @@ const { useState, useEffect, useRef, useLayoutEffect, useMemo } = React;
                     />
                     <button
                       onClick={handleAddCourtPayer}
-                      style={{ padding: '0 16px', backgroundColor: '#0071e3', color: '#fff', border: 'none', borderRadius: '10px', fontWeight: '600', fontSize: '14px', cursor: 'pointer' }}>
+                      style={{ padding: '0 16px', backgroundColor: '#0071e3', color: '#fff', border: 'none', borderRadius: '12px', fontWeight: '700', fontSize: '14px', cursor: 'pointer' }}>
                       新增
                     </button>
                   </div>
@@ -2562,7 +2562,7 @@ const { useState, useEffect, useRef, useLayoutEffect, useMemo } = React;
                   </div>
 
                   {courseTypes.map(c => (
-                    <div key={c.id} style={{ padding: '12px 0', borderBottom: `1px solid ${theme.border}`, fontSize: '13px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '10px' }}>
+                    <div key={c.id} style={{ padding: '12px 0', borderBottom: `1px solid ${theme.border}`, fontSize: '14px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '10px' }}>
                       <div style={{ flex: 1, minWidth: 0 }}>
                         <strong style={{ fontSize: '14px' }}>{c.name}</strong> (上限 {c.maxCapacity} 人)
                         <div style={{ fontSize: '12px', color: theme.textSecondary, marginTop: '2px' }}>
@@ -2580,8 +2580,8 @@ const { useState, useEffect, useRef, useLayoutEffect, useMemo } = React;
                             defaultCoachFee: c.defaultCoachFee,
                             defaultCourtFee: c.defaultCourtFee
                           });
-                        }} style={{ padding: '6px 12px', backgroundColor: theme.inputBg, color: theme.textPrimary, border: 'none', borderRadius: '8px', fontSize: '12px', fontWeight: '600', cursor: 'pointer' }}>編輯</button>
-                        <button onClick={() => setCourseTypes(courseTypes.filter(ct => ct.id !== c.id))} style={{ padding: '6px 12px', backgroundColor: '#ff3b30', color: '#fff', border: 'none', borderRadius: '8px', fontSize: '12px', fontWeight: '600', cursor: 'pointer' }}>刪除</button>
+                        }} style={{ padding: '6px 12px', backgroundColor: theme.inputBg, color: theme.textPrimary, border: 'none', borderRadius: '8px', fontSize: '12px', fontWeight: '700', cursor: 'pointer' }}>編輯</button>
+                        <button onClick={() => setCourseTypes(courseTypes.filter(ct => ct.id !== c.id))} style={{ padding: '6px 12px', backgroundColor: '#ff3b30', color: '#fff', border: 'none', borderRadius: '8px', fontSize: '12px', fontWeight: '700', cursor: 'pointer' }}>刪除</button>
                       </div>
                     </div>
                   ))}
@@ -2595,25 +2595,25 @@ const { useState, useEffect, useRef, useLayoutEffect, useMemo } = React;
 
                     <div style={{ display: 'flex', gap: '8px' }}>
                       <div style={{ flex: 1.2, minWidth: 0 }}>
-                        <label style={{ fontSize: '11px', color: theme.textSecondary }}>計費模式</label>
+                        <label style={{ fontSize: '12px', color: theme.textSecondary }}>計費模式</label>
                         <select value={courseTypeForm.feeMode} onChange={e => setCourseTypeForm({ ...courseTypeForm, feeMode: e.target.value })} style={inputStyle}>
                           <option value="per_person" style={{ backgroundColor: theme.cardBg, color: theme.textPrimary }}>按每人收費</option>
                           <option value="per_lesson" style={{ backgroundColor: theme.cardBg, color: theme.textPrimary }}>按整堂收費</option>
                         </select>
                       </div>
                       <div style={{ flex: 1, minWidth: 0 }}>
-                        <label style={{ fontSize: '11px', color: theme.textSecondary }}>人數上限</label>
+                        <label style={{ fontSize: '12px', color: theme.textSecondary }}>人數上限</label>
                         <input type="number" min="1" placeholder="人數" value={courseTypeForm.maxCapacity} onChange={e => setCourseTypeForm({ ...courseTypeForm, maxCapacity: e.target.value })} required style={inputStyle} />
                       </div>
                     </div>
 
                     <div style={{ display: 'flex', gap: '8px' }}>
                       <div style={{ flex: 1, minWidth: 0 }}>
-                        <label style={{ fontSize: '11px', color: theme.textSecondary }}>預設課堂費(HK$)</label>
+                        <label style={{ fontSize: '12px', color: theme.textSecondary }}>預設課堂費(HK$)</label>
                         <input type="number" placeholder="課堂費" value={courseTypeForm.defaultCoachFee} onChange={e => setCourseTypeForm({ ...courseTypeForm, defaultCoachFee: e.target.value })} required style={inputStyle} />
                       </div>
                       <div style={{ flex: 1, minWidth: 0 }}>
-                        <label style={{ fontSize: '11px', color: theme.textSecondary }}>預設場地費(HK$)</label>
+                        <label style={{ fontSize: '12px', color: theme.textSecondary }}>預設場地費(HK$)</label>
                         <input type="number" placeholder="場地費" value={courseTypeForm.defaultCourtFee} onChange={e => setCourseTypeForm({ ...courseTypeForm, defaultCourtFee: e.target.value })} style={inputStyle} />
                       </div>
                     </div>
@@ -2635,7 +2635,7 @@ const { useState, useEffect, useRef, useLayoutEffect, useMemo } = React;
                   <div
                     onClick={() => setAutoSyncIOS(!autoSyncIOS)}
                     style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', backgroundColor: theme.inputBg, padding: '10px 12px', borderRadius: '12px', marginBottom: '12px', cursor: 'pointer', userSelect: 'none' }}>
-                    <span style={{ fontSize: '13px', fontWeight: '600', color: theme.textPrimary }}>新增 / 修改 / 刪除時自動同步日曆</span>
+                    <span style={{ fontSize: '14px', fontWeight: '700', color: theme.textPrimary }}>新增 / 修改 / 刪除時自動同步日曆</span>
                     <IOSToggle
                       checked={autoSyncIOS}
                       onChange={(val) => setAutoSyncIOS(val)}
@@ -2644,7 +2644,7 @@ const { useState, useEffect, useRef, useLayoutEffect, useMemo } = React;
                   </div>
 
                   <div style={{ marginBottom: '12px' }}>
-                    <label style={{ fontSize: '12px', color: theme.textSecondary, fontWeight: '600' }}>iOS 捷徑名稱</label>
+                    <label style={{ fontSize: '12px', color: theme.textSecondary, fontWeight: '700' }}>iOS 捷徑名稱</label>
                     <input
                       value={iosShortcutName}
                       onChange={e => setIosShortcutName(e.target.value)}
@@ -2670,7 +2670,7 @@ const { useState, useEffect, useRef, useLayoutEffect, useMemo } = React;
                           enrolledStudents: [{ name: '測試學員', isPaid: false }]
                         }, true, 'save');
                       }}
-                      style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', padding: '11px', backgroundColor: '#0071e3', color: '#fff', border: 'none', borderRadius: '12px', fontWeight: '700', fontSize: '13px', cursor: 'pointer' }}>
+                      style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', padding: '11px', backgroundColor: '#0071e3', color: '#fff', border: 'none', borderRadius: '12px', fontWeight: '700', fontSize: '14px', cursor: 'pointer' }}>
                       {icons.calendarPlus} 測試新增/更新
                     </button>
                     <button
@@ -2683,7 +2683,7 @@ const { useState, useEffect, useRef, useLayoutEffect, useMemo } = React;
                           endTime: '20:00'
                         }, false, 'delete');
                       }}
-                      style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', padding: '11px', backgroundColor: '#ff3b30', color: '#fff', border: 'none', borderRadius: '12px', fontWeight: '700', fontSize: '13px', cursor: 'pointer' }}>
+                      style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', padding: '11px', backgroundColor: '#ff3b30', color: '#fff', border: 'none', borderRadius: '12px', fontWeight: '700', fontSize: '14px', cursor: 'pointer' }}>
                       {icons.trash} 測試刪除
                     </button>
                   </div>
@@ -2716,23 +2716,23 @@ const { useState, useEffect, useRef, useLayoutEffect, useMemo } = React;
             <div role="dialog" aria-modal="true" style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: 'rgba(0,0,0,0.5)', backdropFilter: 'blur(5px)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 2000, padding: '16px' }}>
               <div style={{ backgroundColor: theme.modalBg, color: theme.textPrimary, padding: '24px', borderRadius: '28px', width: '100%', maxWidth: '400px', maxHeight: '90vh', overflowY: 'auto', border: `1px solid ${theme.border}`, boxShadow: '0 20px 40px rgba(0,0,0,0.2)' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px', borderBottom: `1px solid ${theme.border}`, paddingBottom: '10px' }}>
-                  <h3 style={{ margin: 0, fontSize: '18px', fontWeight: '700' }}>新增學員</h3>
+                  <h3 style={{ margin: 0, fontSize: '20px', fontWeight: '700' }}>新增學員</h3>
                   <button onClick={() => setShowAddStudentModal(false)} style={closeButtonStyle} aria-label="關閉">{icons.close}</button>
                 </div>
 
                 <form onSubmit={handleSaveStudent} style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
                   <div>
-                    <label style={{ fontSize: '12px', color: theme.textSecondary, fontWeight: '600' }}>姓名</label>
+                    <label style={{ fontSize: '12px', color: theme.textSecondary, fontWeight: '700' }}>姓名</label>
                     <input placeholder="輸入學員姓名" value={studentForm.name} onChange={e => setStudentForm({ ...studentForm, name: e.target.value })} required style={{ ...inputStyle, marginTop: '4px' }} />
                   </div>
 
                   <div style={{ display: 'flex', gap: '8px' }}>
                     <div style={{ flex: 1, minWidth: 0 }}>
-                      <label style={{ fontSize: '12px', color: theme.textSecondary, fontWeight: '600' }}>電話</label>
+                      <label style={{ fontSize: '12px', color: theme.textSecondary, fontWeight: '700' }}>電話</label>
                       <input placeholder="例: 91234567" value={studentForm.phone} onChange={e => setStudentForm({ ...studentForm, phone: e.target.value })} style={{ ...inputStyle, marginTop: '4px' }} />
                     </div>
                     <div style={{ flex: 1, minWidth: 0 }}>
-                      <label style={{ fontSize: '12px', color: theme.textSecondary, fontWeight: '600' }}>程度</label>
+                      <label style={{ fontSize: '12px', color: theme.textSecondary, fontWeight: '700' }}>程度</label>
                       <select value={studentForm.level} onChange={e => setStudentForm({ ...studentForm, level: e.target.value })} style={{ ...inputStyle, marginTop: '4px' }}>
                         <option value="新手" style={{ backgroundColor: theme.cardBg, color: theme.textPrimary }}>新手</option>
                         <option value="近初" style={{ backgroundColor: theme.cardBg, color: theme.textPrimary }}>近初</option>
@@ -2744,7 +2744,7 @@ const { useState, useEffect, useRef, useLayoutEffect, useMemo } = React;
                   </div>
 
                   <div>
-                    <label style={{ fontSize: '12px', color: theme.textSecondary, fontWeight: '600' }}>備註</label>
+                    <label style={{ fontSize: '12px', color: theme.textSecondary, fontWeight: '700' }}>備註</label>
                     <textarea
                       placeholder="備註..."
                       value={studentForm.notes}
@@ -2756,7 +2756,7 @@ const { useState, useEffect, useRef, useLayoutEffect, useMemo } = React;
                   <div
                     onClick={() => setStudentForm({ ...studentForm, isActive: !studentForm.isActive })}
                     style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', backgroundColor: theme.inputBg, padding: '10px 12px', borderRadius: '12px', cursor: 'pointer', userSelect: 'none' }}>
-                    <span style={{ fontSize: '13px', color: theme.textSecondary, fontWeight: '600' }}>
+                    <span style={{ fontSize: '14px', color: theme.textSecondary, fontWeight: '700' }}>
                       標記為「不再上課 / 已停課」
                     </span>
                     <IOSToggle
@@ -2767,10 +2767,10 @@ const { useState, useEffect, useRef, useLayoutEffect, useMemo } = React;
                   </div>
 
                   <div style={{ display: 'flex', gap: '10px', marginTop: '12px' }}>
-                    <button type="submit" style={{ flex: 1, padding: '12px', backgroundColor: '#0071e3', color: '#fff', border: 'none', borderRadius: '14px', fontWeight: '700', fontSize: '14px', cursor: 'pointer' }}>
+                    <button type="submit" style={{ flex: 1, padding: '12px', backgroundColor: '#0071e3', color: '#fff', border: 'none', borderRadius: '16px', fontWeight: '700', fontSize: '14px', cursor: 'pointer' }}>
                       確認新增
                     </button>
-                    <button type="button" onClick={() => setShowAddStudentModal(false)} style={{ padding: '12px 20px', backgroundColor: '#86868b', color: '#fff', border: 'none', borderRadius: '14px', fontWeight: '600', fontSize: '14px', cursor: 'pointer' }}>
+                    <button type="button" onClick={() => setShowAddStudentModal(false)} style={{ padding: '12px 20px', backgroundColor: '#86868b', color: '#fff', border: 'none', borderRadius: '16px', fontWeight: '700', fontSize: '14px', cursor: 'pointer' }}>
                       取消
                     </button>
                   </div>
@@ -2783,13 +2783,13 @@ const { useState, useEffect, useRef, useLayoutEffect, useMemo } = React;
             <div role="dialog" aria-modal="true" style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: 'rgba(0,0,0,0.5)', backdropFilter: 'blur(5px)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 2000, padding: '16px' }}>
               <div style={{ backgroundColor: theme.modalBg, color: theme.textPrimary, padding: '24px', borderRadius: '28px', width: '100%', maxWidth: '400px', maxHeight: '90vh', overflowY: 'auto', border: `1px solid ${theme.border}`, boxShadow: '0 20px 40px rgba(0,0,0,0.2)' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px', borderBottom: `1px solid ${theme.border}`, paddingBottom: '10px' }}>
-                  <h3 style={{ margin: 0, fontSize: '18px', fontWeight: '700' }}>新增課堂</h3>
+                  <h3 style={{ margin: 0, fontSize: '20px', fontWeight: '700' }}>新增課堂</h3>
                   <button onClick={() => setShowAddModal(false)} style={closeButtonStyle} aria-label="關閉">{icons.close}</button>
                 </div>
 
                 <form onSubmit={handleSaveLesson} style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
                   <div>
-                    <label style={{ fontSize: '12px', color: theme.textSecondary, fontWeight: '600' }}>選擇預設課程</label>
+                    <label style={{ fontSize: '12px', color: theme.textSecondary, fontWeight: '700' }}>選擇預設課程</label>
                     <select
                       value={lessonForm.courseTypeId}
                       onChange={e => {
@@ -2817,18 +2817,18 @@ const { useState, useEffect, useRef, useLayoutEffect, useMemo } = React;
 
                   <div style={{ display: 'flex', gap: '8px' }}>
                     <div style={{ flex: 1.5, minWidth: 0 }}>
-                      <label style={{ fontSize: '12px', color: theme.textSecondary, fontWeight: '600' }}>課程名稱</label>
+                      <label style={{ fontSize: '12px', color: theme.textSecondary, fontWeight: '700' }}>課程名稱</label>
                       <input type="text" value={lessonForm.courseName} onChange={e => setLessonForm({ ...lessonForm, courseName: e.target.value })} style={{ ...inputStyle, marginTop: '4px' }} required />
                     </div>
                     <div style={{ flex: 1, minWidth: 0 }}>
-                      <label style={{ fontSize: '12px', color: theme.textSecondary, fontWeight: '600' }}>人數上限</label>
+                      <label style={{ fontSize: '12px', color: theme.textSecondary, fontWeight: '700' }}>人數上限</label>
                       <input type="number" min="1" value={lessonForm.maxCapacity} onChange={e => setLessonForm({ ...lessonForm, maxCapacity: e.target.value })} style={{ ...inputStyle, marginTop: '4px' }} required />
                     </div>
                   </div>
 
                   <div style={{ display: 'flex', gap: '8px' }}>
                     <div style={{ flex: 1.2, minWidth: 0 }}>
-                      <label style={{ fontSize: '12px', color: theme.textSecondary, fontWeight: '600' }}>計費模式</label>
+                      <label style={{ fontSize: '12px', color: theme.textSecondary, fontWeight: '700' }}>計費模式</label>
                       <select
                         value={lessonForm.feeMode}
                         onChange={e => setLessonForm({ ...lessonForm, feeMode: e.target.value })}
@@ -2838,14 +2838,14 @@ const { useState, useEffect, useRef, useLayoutEffect, useMemo } = React;
                       </select>
                     </div>
                     <div style={{ flex: 1, minWidth: 0 }}>
-                      <label style={{ fontSize: '12px', color: theme.textSecondary, fontWeight: '600' }}>課堂費 (HK$)</label>
+                      <label style={{ fontSize: '12px', color: theme.textSecondary, fontWeight: '700' }}>課堂費 (HK$)</label>
                       <input type="number" value={lessonForm.coachFee} onChange={e => setLessonForm({ ...lessonForm, coachFee: e.target.value })} style={{ ...inputStyle, marginTop: '4px' }} required />
                     </div>
                   </div>
 
                   <div style={{ display: 'flex', gap: '8px' }}>
                     <div style={{ flex: 1.2, minWidth: 0 }}>
-                      <label style={{ fontSize: '12px', color: theme.textSecondary, fontWeight: '600' }}>場地費墊支人</label>
+                      <label style={{ fontSize: '12px', color: theme.textSecondary, fontWeight: '700' }}>場地費墊支人</label>
                       <select
                         value={lessonForm.courtPayer}
                         onChange={e => setLessonForm({ ...lessonForm, courtPayer: e.target.value })}
@@ -2857,7 +2857,7 @@ const { useState, useEffect, useRef, useLayoutEffect, useMemo } = React;
                       </select>
                     </div>
                     <div style={{ flex: 1, minWidth: 0 }}>
-                      <label style={{ fontSize: '12px', color: theme.textSecondary, fontWeight: '600' }}>場地費 (HK$)</label>
+                      <label style={{ fontSize: '12px', color: theme.textSecondary, fontWeight: '700' }}>場地費 (HK$)</label>
                       <input type="number" value={lessonForm.courtFee} onChange={e => setLessonForm({ ...lessonForm, courtFee: e.target.value })} style={{ ...inputStyle, marginTop: '4px' }} required />
                     </div>
                   </div>
@@ -2873,7 +2873,7 @@ const { useState, useEffect, useRef, useLayoutEffect, useMemo } = React;
                   )}
 
                   <div>
-                    <label style={{ fontSize: '12px', color: theme.textSecondary, fontWeight: '600' }}>日期</label>
+                    <label style={{ fontSize: '12px', color: theme.textSecondary, fontWeight: '700' }}>日期</label>
                     <input type="date" value={lessonForm.date} onChange={e => {
                       setLessonForm({ ...lessonForm, date: e.target.value });
                       selectDate(e.target.value);
@@ -2882,24 +2882,24 @@ const { useState, useEffect, useRef, useLayoutEffect, useMemo } = React;
 
                   <div style={{ display: 'flex', gap: '8px' }}>
                     <div style={{ flex: 1, minWidth: 0 }}>
-                      <label style={{ fontSize: '12px', color: theme.textSecondary, fontWeight: '600' }}>開始時間</label>
+                      <label style={{ fontSize: '12px', color: theme.textSecondary, fontWeight: '700' }}>開始時間</label>
                       <input type="time" value={lessonForm.startTime} onChange={e => handleStartTimeChange(e.target.value)} required style={{ ...inputStyle, width: '100%', maxWidth: '100%', marginTop: '4px' }} />
                     </div>
                     <div style={{ flex: 1, minWidth: 0 }}>
-                      <label style={{ fontSize: '12px', color: theme.textSecondary, fontWeight: '600' }}>結束時間</label>
+                      <label style={{ fontSize: '12px', color: theme.textSecondary, fontWeight: '700' }}>結束時間</label>
                       <input type="time" value={lessonForm.endTime} onChange={e => setLessonForm({ ...lessonForm, endTime: e.target.value })} required style={{ ...inputStyle, width: '100%', maxWidth: '100%', marginTop: '4px' }} />
                     </div>
                   </div>
 
                   <div>
-                    <label style={{ fontSize: '12px', color: theme.textSecondary, fontWeight: '600' }}>球場地點</label>
+                    <label style={{ fontSize: '12px', color: theme.textSecondary, fontWeight: '700' }}>球場地點</label>
                     <input placeholder="球場地點" value={lessonForm.court} onChange={e => setLessonForm({ ...lessonForm, court: e.target.value })} style={{ ...inputStyle, marginTop: '4px' }} />
                   </div>
 
                   <div
                     onClick={() => setSyncNewLessonToIOS(!syncNewLessonToIOS)}
                     style={{ backgroundColor: theme.inputBg, padding: '10px 12px', borderRadius: '12px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', cursor: 'pointer', userSelect: 'none', marginTop: '4px' }}>
-                    <span style={{ fontSize: '13px', color: theme.textPrimary, fontWeight: '600' }}>
+                    <span style={{ fontSize: '14px', color: theme.textPrimary, fontWeight: '700' }}>
                       同時同步至 iOS 日曆 (透過捷徑)
                     </span>
                     <IOSToggle
@@ -2910,10 +2910,10 @@ const { useState, useEffect, useRef, useLayoutEffect, useMemo } = React;
                   </div>
 
                   <div style={{ display: 'flex', gap: '10px', marginTop: '12px' }}>
-                    <button type="submit" style={{ flex: 1, padding: '12px', backgroundColor: '#34c759', color: '#fff', border: 'none', borderRadius: '14px', fontWeight: '700', fontSize: '14px', cursor: 'pointer' }}>
+                    <button type="submit" style={{ flex: 1, padding: '12px', backgroundColor: '#34c759', color: '#fff', border: 'none', borderRadius: '16px', fontWeight: '700', fontSize: '14px', cursor: 'pointer' }}>
                       確認新增
                     </button>
-                    <button type="button" onClick={() => setShowAddModal(false)} style={{ padding: '12px 20px', backgroundColor: '#86868b', color: '#fff', border: 'none', borderRadius: '14px', fontWeight: '600', fontSize: '14px', cursor: 'pointer' }}>
+                    <button type="button" onClick={() => setShowAddModal(false)} style={{ padding: '12px 20px', backgroundColor: '#86868b', color: '#fff', border: 'none', borderRadius: '16px', fontWeight: '700', fontSize: '14px', cursor: 'pointer' }}>
                       取消
                     </button>
                   </div>
@@ -2926,25 +2926,25 @@ const { useState, useEffect, useRef, useLayoutEffect, useMemo } = React;
             <div role="dialog" aria-modal="true" style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: 'rgba(0,0,0,0.5)', backdropFilter: 'blur(5px)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 2100, padding: '16px' }}>
               <div style={{ backgroundColor: theme.modalBg, color: theme.textPrimary, padding: '24px', borderRadius: '28px', width: '100%', maxWidth: '400px', maxHeight: '90vh', overflowY: 'auto', border: `1px solid ${theme.border}`, boxShadow: '0 20px 40px rgba(0,0,0,0.2)' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px', borderBottom: `1px solid ${theme.border}`, paddingBottom: '10px' }}>
-                  <h3 style={{ margin: 0, fontSize: '18px', fontWeight: '700' }}>修改課堂</h3>
+                  <h3 style={{ margin: 0, fontSize: '20px', fontWeight: '700' }}>修改課堂</h3>
                   <button onClick={() => setShowEditModal(false)} style={closeButtonStyle} aria-label="關閉">{icons.close}</button>
                 </div>
 
                 <form onSubmit={handleSaveLesson} style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
                   <div style={{ display: 'flex', gap: '8px' }}>
                     <div style={{ flex: 1.5, minWidth: 0 }}>
-                      <label style={{ fontSize: '12px', color: theme.textSecondary, fontWeight: '600' }}>課程名稱</label>
+                      <label style={{ fontSize: '12px', color: theme.textSecondary, fontWeight: '700' }}>課程名稱</label>
                       <input type="text" value={lessonForm.courseName} onChange={e => setLessonForm({ ...lessonForm, courseName: e.target.value })} style={{ ...inputStyle, marginTop: '4px' }} required />
                     </div>
                     <div style={{ flex: 1, minWidth: 0 }}>
-                      <label style={{ fontSize: '12px', color: theme.textSecondary, fontWeight: '600' }}>人數上限</label>
+                      <label style={{ fontSize: '12px', color: theme.textSecondary, fontWeight: '700' }}>人數上限</label>
                       <input type="number" min="1" value={lessonForm.maxCapacity} onChange={e => setLessonForm({ ...lessonForm, maxCapacity: e.target.value })} style={{ ...inputStyle, marginTop: '4px' }} required />
                     </div>
                   </div>
 
                   <div style={{ display: 'flex', gap: '8px' }}>
                     <div style={{ flex: 1.2, minWidth: 0 }}>
-                      <label style={{ fontSize: '12px', color: theme.textSecondary, fontWeight: '600' }}>計費模式</label>
+                      <label style={{ fontSize: '12px', color: theme.textSecondary, fontWeight: '700' }}>計費模式</label>
                       <select
                         value={lessonForm.feeMode}
                         onChange={e => setLessonForm({ ...lessonForm, feeMode: e.target.value })}
@@ -2954,14 +2954,14 @@ const { useState, useEffect, useRef, useLayoutEffect, useMemo } = React;
                       </select>
                     </div>
                     <div style={{ flex: 1, minWidth: 0 }}>
-                      <label style={{ fontSize: '12px', color: theme.textSecondary, fontWeight: '600' }}>課堂費 (HK$)</label>
+                      <label style={{ fontSize: '12px', color: theme.textSecondary, fontWeight: '700' }}>課堂費 (HK$)</label>
                       <input type="number" value={lessonForm.coachFee} onChange={e => setLessonForm({ ...lessonForm, coachFee: e.target.value })} style={{ ...inputStyle, marginTop: '4px' }} required />
                     </div>
                   </div>
 
                   <div style={{ display: 'flex', gap: '8px' }}>
                     <div style={{ flex: 1.2, minWidth: 0 }}>
-                      <label style={{ fontSize: '12px', color: theme.textSecondary, fontWeight: '600' }}>場地費墊支人</label>
+                      <label style={{ fontSize: '12px', color: theme.textSecondary, fontWeight: '700' }}>場地費墊支人</label>
                       <select
                         value={courtPayers.includes(lessonForm.courtPayer) ? lessonForm.courtPayer : '__CUSTOM__'}
                         onChange={e => {
@@ -2980,7 +2980,7 @@ const { useState, useEffect, useRef, useLayoutEffect, useMemo } = React;
                       </select>
                     </div>
                     <div style={{ flex: 1, minWidth: 0 }}>
-                      <label style={{ fontSize: '12px', color: theme.textSecondary, fontWeight: '600' }}>場地費 (HK$)</label>
+                      <label style={{ fontSize: '12px', color: theme.textSecondary, fontWeight: '700' }}>場地費 (HK$)</label>
                       <input type="number" value={lessonForm.courtFee} onChange={e => setLessonForm({ ...lessonForm, courtFee: e.target.value })} style={{ ...inputStyle, marginTop: '4px' }} required />
                     </div>
                   </div>
@@ -2996,30 +2996,30 @@ const { useState, useEffect, useRef, useLayoutEffect, useMemo } = React;
                   )}
 
                   <div>
-                    <label style={{ fontSize: '12px', color: theme.textSecondary, fontWeight: '600' }}>日期</label>
+                    <label style={{ fontSize: '12px', color: theme.textSecondary, fontWeight: '700' }}>日期</label>
                     <input type="date" value={lessonForm.date} onChange={e => setLessonForm({ ...lessonForm, date: e.target.value })} required style={{ ...inputStyle, width: '100%', maxWidth: '100%', marginTop: '4px' }} />
                   </div>
 
                   <div style={{ display: 'flex', gap: '8px' }}>
                     <div style={{ flex: 1, minWidth: 0 }}>
-                      <label style={{ fontSize: '12px', color: theme.textSecondary, fontWeight: '600' }}>開始時間</label>
+                      <label style={{ fontSize: '12px', color: theme.textSecondary, fontWeight: '700' }}>開始時間</label>
                       <input type="time" value={lessonForm.startTime} onChange={e => handleStartTimeChange(e.target.value)} required style={{ ...inputStyle, width: '100%', maxWidth: '100%', marginTop: '4px' }} />
                     </div>
                     <div style={{ flex: 1, minWidth: 0 }}>
-                      <label style={{ fontSize: '12px', color: theme.textSecondary, fontWeight: '600' }}>結束時間</label>
+                      <label style={{ fontSize: '12px', color: theme.textSecondary, fontWeight: '700' }}>結束時間</label>
                       <input type="time" value={lessonForm.endTime} onChange={e => setLessonForm({ ...lessonForm, endTime: e.target.value })} required style={{ ...inputStyle, width: '100%', maxWidth: '100%', marginTop: '4px' }} />
                     </div>
                   </div>
 
                   <div>
-                    <label style={{ fontSize: '12px', color: theme.textSecondary, fontWeight: '600' }}>球場地點</label>
+                    <label style={{ fontSize: '12px', color: theme.textSecondary, fontWeight: '700' }}>球場地點</label>
                     <input placeholder="球場地點" value={lessonForm.court} onChange={e => setLessonForm({ ...lessonForm, court: e.target.value })} style={{ ...inputStyle, marginTop: '4px' }} />
                   </div>
 
                   <div
                     onClick={() => setSyncEditLessonToIOS(!syncEditLessonToIOS)}
                     style={{ backgroundColor: theme.inputBg, padding: '10px 12px', borderRadius: '12px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', cursor: 'pointer', userSelect: 'none', marginTop: '4px' }}>
-                    <span style={{ fontSize: '13px', color: theme.textPrimary, fontWeight: '600' }}>
+                    <span style={{ fontSize: '14px', color: theme.textPrimary, fontWeight: '700' }}>
                       同時更新 iOS 日曆 (透過捷徑)
                     </span>
                     <IOSToggle
@@ -3030,10 +3030,10 @@ const { useState, useEffect, useRef, useLayoutEffect, useMemo } = React;
                   </div>
 
                   <div style={{ display: 'flex', gap: '10px', marginTop: '12px' }}>
-                    <button type="submit" style={{ flex: 1, padding: '12px', backgroundColor: '#ff9500', color: '#fff', border: 'none', borderRadius: '14px', fontWeight: '700', fontSize: '14px', cursor: 'pointer' }}>
+                    <button type="submit" style={{ flex: 1, padding: '12px', backgroundColor: '#ff9500', color: '#fff', border: 'none', borderRadius: '16px', fontWeight: '700', fontSize: '14px', cursor: 'pointer' }}>
                       保存變更
                     </button>
-                    <button type="button" onClick={() => setShowEditModal(false)} style={{ padding: '12px 20px', backgroundColor: '#86868b', color: '#fff', border: 'none', borderRadius: '14px', fontWeight: '600', fontSize: '14px', cursor: 'pointer' }}>
+                    <button type="button" onClick={() => setShowEditModal(false)} style={{ padding: '12px 20px', backgroundColor: '#86868b', color: '#fff', border: 'none', borderRadius: '16px', fontWeight: '700', fontSize: '14px', cursor: 'pointer' }}>
                       取消
                     </button>
                   </div>
@@ -3046,31 +3046,31 @@ const { useState, useEffect, useRef, useLayoutEffect, useMemo } = React;
             <div role="dialog" aria-modal="true" style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: 'rgba(0,0,0,0.5)', backdropFilter: 'blur(5px)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 2000, padding: '16px' }}>
               <div style={{ backgroundColor: theme.modalBg, color: theme.textPrimary, padding: '24px', borderRadius: '28px', width: '100%', maxWidth: '400px', maxHeight: '90vh', overflowY: 'auto', border: `1px solid ${theme.border}`, boxShadow: '0 20px 40px rgba(0,0,0,0.2)' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '14px', borderBottom: `1px solid ${theme.border}`, paddingBottom: '10px' }}>
-                  <h3 style={{ margin: 0, fontSize: '18px', fontWeight: '700', display: 'flex', alignItems: 'center', gap: '6px' }}>{icons.shuttlecock} {selectedLessonModal.courseName} 詳情</h3>
+                  <h3 style={{ margin: 0, fontSize: '20px', fontWeight: '700', display: 'flex', alignItems: 'center', gap: '6px' }}>{icons.shuttlecock} {selectedLessonModal.courseName} 詳情</h3>
                   <button onClick={() => setSelectedLessonModal(null)} style={closeButtonStyle} aria-label="關閉">{icons.close}</button>
                 </div>
 
-                <div style={{ fontSize: '13px', color: theme.textSecondary, lineHeight: '1.6', marginBottom: '14px' }}>
+                <div style={{ fontSize: '14px', color: theme.textSecondary, lineHeight: '1.6', marginBottom: '14px' }}>
                   <div><strong>時間：</strong>{selectedLessonModal.date} {selectedLessonModal.startTime || selectedLessonModal.time}{selectedLessonModal.endTime ? ` - ${selectedLessonModal.endTime}` : ''}</div>
                   <div><strong>地點：</strong>{selectedLessonModal.court}</div>
                   <div><strong>計費模式：</strong>{selectedLessonModal.feeMode === 'per_person' ? '按每人收費' : '按整堂收費'}</div>
                   <div><strong>課堂費：</strong>HK${selectedLessonModal.coachFee} /{selectedLessonModal.feeMode === 'per_person' ? '人' : '堂'}</div>
                   <div><strong>場地費：</strong>HK${selectedLessonModal.courtFee} ({selectedLessonModal.courtPayer || '待定'})</div>
-                  <div style={{ fontSize: '15px', fontWeight: '700', color: '#34c759', marginTop: '6px' }}>
+                  <div style={{ fontSize: '14px', fontWeight: '700', color: '#34c759', marginTop: '6px' }}>
                     預計總學費：HK${calculateTotalFee(selectedLessonModal)}
                   </div>
                 </div>
 
-                <div style={{ backgroundColor: theme.inputBg, padding: '14px', borderRadius: '18px', marginBottom: '14px' }}>
+                <div style={{ backgroundColor: theme.inputBg, padding: '14px', borderRadius: '16px', marginBottom: '14px' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
                     <h4 style={{ margin: 0, fontSize: '14px', fontWeight: '700', color: theme.textPrimary }}>
                       學員名單 ({(selectedLessonModal.enrolledStudents || []).length} / {selectedLessonModal.maxCapacity}人)
                     </h4>
-                    <span style={{ fontSize: '11px', color: theme.textMuted, display: 'flex', alignItems: 'center', gap: '4px' }}>{icons.lightbulb} 點擊學員列直接查看檔案</span>
+                    <span style={{ fontSize: '12px', color: theme.textMuted, display: 'flex', alignItems: 'center', gap: '4px' }}>{icons.lightbulb} 點擊學員列直接查看檔案</span>
                   </div>
 
                   {(selectedLessonModal.enrolledStudents || []).length === 0 ? (
-                    <div style={{ fontSize: '13px', color: theme.textMuted, marginBottom: '8px' }}>尚無學員報名</div>
+                    <div style={{ fontSize: '14px', color: theme.textMuted, marginBottom: '8px' }}>尚無學員報名</div>
                   ) : (
                     (selectedLessonModal.enrolledStudents || []).map((st, idx) => (
                       <div
@@ -3087,7 +3087,7 @@ const { useState, useEffect, useRef, useLayoutEffect, useMemo } = React;
                         style={{
                           display: 'flex', flexDirection: 'column', gap: '6px',
                           backgroundColor: theme.cardBg, padding: '10px 12px', borderRadius: '12px',
-                          marginBottom: '8px', fontSize: '13px', border: `1px solid ${theme.border}`,
+                          marginBottom: '8px', fontSize: '14px', border: `1px solid ${theme.border}`,
                           cursor: 'pointer', userSelect: 'none', color: theme.textPrimary
                         }}>
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
@@ -3103,12 +3103,12 @@ const { useState, useEffect, useRef, useLayoutEffect, useMemo } = React;
                           <div style={{ display: 'flex', gap: '6px' }}>
                             <button
                               onClick={(e) => { e.stopPropagation(); handleTogglePaidStatus(st.name); }}
-                              style={{ padding: '4px 8px', fontSize: '11px', borderRadius: '8px', border: 'none', backgroundColor: st.isPaid ? '#ff9500' : '#34c759', color: '#fff', fontWeight: '700', cursor: 'pointer' }}>
+                              style={{ padding: '4px 8px', fontSize: '12px', borderRadius: '8px', border: 'none', backgroundColor: st.isPaid ? '#ff9500' : '#34c759', color: '#fff', fontWeight: '700', cursor: 'pointer' }}>
                               {st.isPaid ? '設未付' : '設已付'}
                             </button>
                             <button
                               onClick={(e) => { e.stopPropagation(); handleRemoveStudentFromLesson(st.name); }}
-                              style={{ padding: '4px 8px', fontSize: '11px', borderRadius: '8px', border: 'none', backgroundColor: '#ff3b30', color: '#fff', fontWeight: '700', cursor: 'pointer' }}>
+                              style={{ padding: '4px 8px', fontSize: '12px', borderRadius: '8px', border: 'none', backgroundColor: '#ff3b30', color: '#fff', fontWeight: '700', cursor: 'pointer' }}>
                               移除
                             </button>
                           </div>
@@ -3120,7 +3120,7 @@ const { useState, useEffect, useRef, useLayoutEffect, useMemo } = React;
                             value={st.payMethod || 'FPS'}
                             onClick={e => e.stopPropagation()}
                             onChange={e => handleUpdatePayMethod(st.name, e.target.value)}
-                            style={{ padding: '3px 6px', fontSize: '12px', borderRadius: '6px', border: `1px solid ${theme.inputBorder}`, backgroundColor: theme.inputBg, color: theme.inputText }}>
+                            style={{ padding: '3px 6px', fontSize: '12px', borderRadius: '8px', border: `1px solid ${theme.inputBorder}`, backgroundColor: theme.inputBg, color: theme.inputText }}>
                             <option value="FPS" style={{ backgroundColor: theme.cardBg, color: theme.textPrimary }}>FPS (轉數快)</option>
                             <option value="PayMe" style={{ backgroundColor: theme.cardBg, color: theme.textPrimary }}>PayMe</option>
                             <option value="現金" style={{ backgroundColor: theme.cardBg, color: theme.textPrimary }}>現金</option>
@@ -3133,14 +3133,14 @@ const { useState, useEffect, useRef, useLayoutEffect, useMemo } = React;
 
                   {(selectedLessonModal.enrolledStudents || []).length < selectedLessonModal.maxCapacity ? (
                     <div style={{ marginTop: '12px', borderTop: `1px dashed ${theme.border}`, paddingTop: '10px' }}>
-                      <div style={{ fontSize: '13px', fontWeight: '700', marginBottom: '6px', color: theme.textPrimary }}>加入學員至此班課：</div>
+                      <div style={{ fontSize: '14px', fontWeight: '700', marginBottom: '6px', color: theme.textPrimary }}>加入學員至此班課：</div>
                       <select
                         value={addStudentSelect}
                         onChange={e => {
                           setAddStudentSelect(e.target.value);
                           if (e.target.value !== '__CUSTOM__') setAddStudentCustom('');
                         }}
-                        style={{ ...inputStyle, fontSize: '13px', marginBottom: addStudentSelect === '__CUSTOM__' ? '8px' : '0' }}>
+                        style={{ ...inputStyle, fontSize: '14px', marginBottom: addStudentSelect === '__CUSTOM__' ? '8px' : '0' }}>
                         <option value="" style={{ backgroundColor: theme.cardBg, color: theme.textPrimary }}>-- 從已登記學員中選擇 --</option>
                         {students.map(s => <option key={s.id} value={s.name} style={{ backgroundColor: theme.cardBg, color: theme.textPrimary }}>{s.name}</option>)}
                         <option value="__CUSTOM__" style={{ backgroundColor: theme.cardBg, color: theme.textPrimary }}>輸入新學員...</option>
@@ -3151,31 +3151,31 @@ const { useState, useEffect, useRef, useLayoutEffect, useMemo } = React;
                           placeholder="請輸入新學員姓名..."
                           value={addStudentCustom}
                           onChange={e => setAddStudentCustom(e.target.value)}
-                          style={{ ...inputStyle, fontSize: '13px', marginBottom: '8px' }}
+                          style={{ ...inputStyle, fontSize: '14px', marginBottom: '8px' }}
                           required
                         />
                       )}
 
                       <button
                         onClick={handleAddStudentToLesson}
-                        style={{ width: '100%', padding: '10px', marginTop: '8px', backgroundColor: '#0071e3', color: '#fff', border: 'none', borderRadius: '12px', fontSize: '13px', fontWeight: '700', cursor: 'pointer' }}>
+                        style={{ width: '100%', padding: '10px', marginTop: '8px', backgroundColor: '#0071e3', color: '#fff', border: 'none', borderRadius: '12px', fontSize: '14px', fontWeight: '700', cursor: 'pointer' }}>
                         加入此課堂
                       </button>
                     </div>
                   ) : (
-                    <div style={{ fontSize: '13px', color: '#ff3b30', marginTop: '8px', textAlign: 'center', fontWeight: '700' }}>人數已滿（上限 {selectedLessonModal.maxCapacity} 人）</div>
+                    <div style={{ fontSize: '14px', color: '#ff3b30', marginTop: '8px', textAlign: 'center', fontWeight: '700' }}>人數已滿（上限 {selectedLessonModal.maxCapacity} 人）</div>
                   )}
                 </div>
 
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                   <button
                     onClick={() => syncToIOSShortcut(selectedLessonModal, true)}
-                    style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', padding: '12px', backgroundColor: '#0071e3', color: '#fff', border: 'none', borderRadius: '14px', fontSize: '14px', fontWeight: '700', cursor: 'pointer' }}>
+                    style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', padding: '12px', backgroundColor: '#0071e3', color: '#fff', border: 'none', borderRadius: '16px', fontSize: '14px', fontWeight: '700', cursor: 'pointer' }}>
                     {icons.calendarPlus} 同步至 iOS 日曆
                   </button>
                   <button
                     onClick={() => handleOpenRenewModal(selectedLessonModal)}
-                    style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', padding: '12px', backgroundColor: '#ff9500', color: '#fff', border: 'none', borderRadius: '14px', fontSize: '14px', fontWeight: '700', cursor: 'pointer' }}>
+                    style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', padding: '12px', backgroundColor: '#ff9500', color: '#fff', border: 'none', borderRadius: '16px', fontSize: '14px', fontWeight: '700', cursor: 'pointer' }}>
                     {icons.refresh} 續堂 (可選時間)
                   </button>
                   <button
@@ -3198,7 +3198,7 @@ const { useState, useEffect, useRef, useLayoutEffect, useMemo } = React;
                       setSyncEditLessonToIOS(autoSyncIOS);
                       setShowEditModal(true);
                     }}
-                    style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', padding: '12px', backgroundColor: theme.inputBg, color: theme.textPrimary, border: 'none', borderRadius: '14px', fontSize: '14px', fontWeight: '700', cursor: 'pointer' }}>
+                    style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', padding: '12px', backgroundColor: theme.inputBg, color: theme.textPrimary, border: 'none', borderRadius: '16px', fontSize: '14px', fontWeight: '700', cursor: 'pointer' }}>
                     {icons.edit} 修改課堂
                   </button>
                 </div>
@@ -3210,7 +3210,7 @@ const { useState, useEffect, useRef, useLayoutEffect, useMemo } = React;
             <div role="dialog" aria-modal="true" style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: 'rgba(0,0,0,0.5)', backdropFilter: 'blur(5px)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 2150, padding: '16px' }}>
               <div style={{ backgroundColor: theme.modalBg, color: theme.textPrimary, padding: '24px', borderRadius: '28px', width: '100%', maxWidth: '400px', maxHeight: '90vh', overflowY: 'auto', border: `1px solid ${theme.border}`, boxShadow: '0 20px 40px rgba(0,0,0,0.2)' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px', borderBottom: `1px solid ${theme.border}`, paddingBottom: '10px' }}>
-                  <h3 style={{ margin: 0, fontSize: '18px', fontWeight: '700', display: 'flex', alignItems: 'center', gap: '6px' }}>{icons.refresh} 續堂安排</h3>
+                  <h3 style={{ margin: 0, fontSize: '20px', fontWeight: '700', display: 'flex', alignItems: 'center', gap: '6px' }}>{icons.refresh} 續堂安排</h3>
                   <button onClick={() => setShowRenewModal(false)} style={closeButtonStyle} aria-label="關閉">{icons.close}</button>
                 </div>
 
@@ -3274,7 +3274,7 @@ const { useState, useEffect, useRef, useLayoutEffect, useMemo } = React;
                   <div
                     onClick={() => setRenewForm({ ...renewForm, keepStudents: !renewForm.keepStudents })}
                     style={{ backgroundColor: theme.inputBg, padding: '10px 12px', borderRadius: '12px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', cursor: 'pointer', userSelect: 'none' }}>
-                    <span style={{ fontSize: '13px', color: theme.textPrimary, fontWeight: '600' }}>
+                    <span style={{ fontSize: '14px', color: theme.textPrimary, fontWeight: '700' }}>
                       帶入原學員名單 (付款狀態重置)
                     </span>
                     <IOSToggle
@@ -3287,7 +3287,7 @@ const { useState, useEffect, useRef, useLayoutEffect, useMemo } = React;
                   <div
                     onClick={() => setRenewForm({ ...renewForm, syncToIOS: !renewForm.syncToIOS })}
                     style={{ backgroundColor: theme.inputBg, padding: '10px 12px', borderRadius: '12px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', cursor: 'pointer', userSelect: 'none' }}>
-                    <span style={{ fontSize: '13px', color: theme.textPrimary, fontWeight: '600' }}>
+                    <span style={{ fontSize: '14px', color: theme.textPrimary, fontWeight: '700' }}>
                       同時同步至 iOS 日曆 (透過捷徑)
                     </span>
                     <IOSToggle
@@ -3298,10 +3298,10 @@ const { useState, useEffect, useRef, useLayoutEffect, useMemo } = React;
                   </div>
 
                   <div style={{ display: 'flex', gap: '10px', marginTop: '12px' }}>
-                    <button type="submit" style={{ flex: 1, padding: '12px', backgroundColor: '#ff9500', color: '#fff', border: 'none', borderRadius: '14px', fontWeight: '700', fontSize: '14px', cursor: 'pointer' }}>
+                    <button type="submit" style={{ flex: 1, padding: '12px', backgroundColor: '#ff9500', color: '#fff', border: 'none', borderRadius: '16px', fontWeight: '700', fontSize: '14px', cursor: 'pointer' }}>
                       確認續堂
                     </button>
-                    <button type="button" onClick={() => setShowRenewModal(false)} style={{ padding: '12px 20px', backgroundColor: '#86868b', color: '#fff', border: 'none', borderRadius: '14px', fontWeight: '600', fontSize: '14px', cursor: 'pointer' }}>
+                    <button type="button" onClick={() => setShowRenewModal(false)} style={{ padding: '12px 20px', backgroundColor: '#86868b', color: '#fff', border: 'none', borderRadius: '16px', fontWeight: '700', fontSize: '14px', cursor: 'pointer' }}>
                       取消
                     </button>
                   </div>
@@ -3346,7 +3346,7 @@ const { useState, useEffect, useRef, useLayoutEffect, useMemo } = React;
                     flex: 1,
                     border: 'none', backgroundColor: 'transparent',
                     color: isActive ? '#0071e3' : theme.textMuted,
-                    fontSize: '11px', fontWeight: isActive ? '700' : '500',
+                    fontSize: '12px', fontWeight: isActive ? '700' : '500',
                     cursor: 'pointer', display: 'flex', flexDirection: 'column',
                     alignItems: 'center', gap: '3px', position: 'relative', zIndex: 2,
                     padding: '6px 0',

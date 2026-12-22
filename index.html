@@ -50,6 +50,13 @@
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     
+
+    button { transition: transform 0.15s cubic-bezier(0.25, 1, 0.5, 1); }
+    button:active { transform: scale(0.96); }
+    input:focus, select:focus, textarea:focus { outline: 2px solid #0071e3; outline-offset: 1px; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
     html, body { 
       -webkit-tap-highlight-color: transparent; 
       touch-action: manipulation;
@@ -208,7 +215,7 @@ class ErrorBoundary extends React.Component {
         }
       }, String(this.state.error && this.state.error.message ? this.state.error.message : this.state.error)), /*#__PURE__*/React.createElement("p", {
         style: {
-          fontSize: '13px',
+          fontSize: '14px',
           color: '#86868b'
         }
       }, "你的資料仍然存在瀏覽器的 localStorage 中。建議先匯出原始備份，再重新載入。"), /*#__PURE__*/React.createElement("div", {
@@ -291,7 +298,7 @@ const IOSToggle = ({
   }
 }));
 function BadmintonCoachApp() {
-  const APP_VERSION = "v5.1.0";
+  const APP_VERSION = "v5.2.0";
   const LAST_UPDATED = "2026-12-23";
   const getRealTodayString = () => {
     const now = new Date();
@@ -316,8 +323,8 @@ function BadmintonCoachApp() {
     bg: isDarkMode ? '#121212' : '#f5f5f7',
     cardBg: isDarkMode ? '#1e1e1e' : '#ffffff',
     textPrimary: isDarkMode ? '#e0e0e0' : '#1d1d1f',
-    textSecondary: isDarkMode ? '#a0a0a0' : '#86868b',
-    textMuted: isDarkMode ? '#777777' : '#aeaeb2',
+    textSecondary: isDarkMode ? '#b0b0b5' : '#6e6e73',
+    textMuted: isDarkMode ? '#98989f' : '#86868b',
     border: isDarkMode ? '#2c2c2c' : '#e5e5ea',
     inputBg: isDarkMode ? '#2d2d2d' : '#f2f2f7',
     inputText: isDarkMode ? '#e0e0e0' : '#1d1d1f',
@@ -1404,7 +1411,7 @@ function BadmintonCoachApp() {
     WebkitAppearance: 'none',
     appearance: 'none',
     padding: '10px 12px',
-    borderRadius: '10px',
+    borderRadius: '12px',
     border: `1px solid ${theme.inputBorder}`,
     backgroundColor: theme.inputBg,
     color: theme.inputText,
@@ -1416,7 +1423,7 @@ function BadmintonCoachApp() {
     backgroundColor: theme.cardBg,
     color: theme.textPrimary,
     padding: '16px',
-    borderRadius: '24px',
+    borderRadius: '28px',
     marginBottom: '16px',
     boxSizing: 'border-box',
     width: '100%',
@@ -2033,14 +2040,14 @@ function BadmintonCoachApp() {
         }
       }, /*#__PURE__*/React.createElement("span", {
         style: {
-          fontSize: '11px',
-          fontWeight: '600',
+          fontSize: '12px',
+          fontWeight: '700',
           color: subColor,
           textTransform: 'uppercase'
         }
       }, weekName), /*#__PURE__*/React.createElement("span", {
         style: {
-          fontSize: '18px',
+          fontSize: '20px',
           fontWeight: '700',
           marginTop: '2px'
         }
@@ -2062,7 +2069,7 @@ function BadmintonCoachApp() {
       onTouchEnd: handleMonthTouchEnd,
       style: {
         backgroundColor: theme.cardBg,
-        borderRadius: '24px',
+        borderRadius: '28px',
         padding: '14px',
         boxShadow: theme.shadow,
         border: `1px solid ${theme.border}`,
@@ -2073,7 +2080,7 @@ function BadmintonCoachApp() {
         display: 'grid',
         gridTemplateColumns: 'repeat(7, 1fr)',
         textAlign: 'center',
-        fontSize: '11px',
+        fontSize: '12px',
         fontWeight: '700',
         color: theme.textSecondary,
         marginBottom: '8px'
@@ -2130,9 +2137,9 @@ function BadmintonCoachApp() {
           justifyContent: 'center',
           backgroundColor: bgColor,
           color: textColor,
-          fontSize: '13px',
+          fontSize: '14px',
           fontWeight: isSelected || isToday || isWithin7Days ? '700' : '500',
-          borderRadius: '10px',
+          borderRadius: '12px',
           cursor: 'pointer',
           position: 'relative',
           opacity: isCurrentMonth || isWithin7Days ? 1 : 0.35,
@@ -2166,7 +2173,7 @@ function BadmintonCoachApp() {
         color: '#fff',
         border: 'none',
         borderRadius: '16px',
-        fontSize: '15px',
+        fontSize: '14px',
         fontWeight: '700',
         cursor: 'pointer',
         marginBottom: '16px',
@@ -2185,7 +2192,7 @@ function BadmintonCoachApp() {
       }
     }, /*#__PURE__*/React.createElement("span", {
       style: {
-        fontSize: '15px',
+        fontSize: '14px',
         fontWeight: '700',
         color: theme.textPrimary,
         letterSpacing: '-0.3px',
@@ -2271,11 +2278,11 @@ function BadmintonCoachApp() {
         }
       }, overlapped && /*#__PURE__*/React.createElement("span", {
         style: {
-          fontSize: '11px',
+          fontSize: '12px',
           backgroundColor: '#ff3b30',
           color: '#fff',
           padding: '2px 6px',
-          borderRadius: '4px',
+          borderRadius: '8px',
           fontWeight: 'bold',
           display: 'flex',
           alignItems: 'center',
@@ -2283,20 +2290,20 @@ function BadmintonCoachApp() {
         }
       }, icons.warning, " 時間重疊"), /*#__PURE__*/React.createElement("span", {
         style: {
-          fontSize: '13px',
+          fontSize: '14px',
           fontWeight: '700',
           color: isDarkMode ? '#30d158' : '#34c759'
         }
       }, showScheduleAmount ? `HK$ ${totalFee}` : 'HK$ ****'))), /*#__PURE__*/React.createElement("div", {
         style: {
-          fontSize: '13px',
+          fontSize: '14px',
           color: theme.textSecondary,
           margin: '8px 0',
           lineHeight: '1.5'
         }
       }, /*#__PURE__*/React.createElement("div", null, icons.calendar, " ", /*#__PURE__*/React.createElement("strong", null, item.startTime || item.time, item.endTime ? ` - ${item.endTime}` : '')), /*#__PURE__*/React.createElement("div", null, icons.location, " ", item.court || '體育館')), /*#__PURE__*/React.createElement("div", {
         style: {
-          fontSize: '13px',
+          fontSize: '14px',
           color: theme.textPrimary,
           marginTop: '10px',
           paddingTop: '8px',
@@ -2340,7 +2347,7 @@ function BadmintonCoachApp() {
           border: 'none',
           borderRadius: '12px',
           fontSize: '12px',
-          fontWeight: '600',
+          fontWeight: '700',
           cursor: 'pointer'
         }
       }, icons.calendarPlus, " 同步日曆"), /*#__PURE__*/React.createElement("button", {
@@ -2358,7 +2365,7 @@ function BadmintonCoachApp() {
           border: 'none',
           borderRadius: '12px',
           fontSize: '12px',
-          fontWeight: '600',
+          fontWeight: '700',
           cursor: 'pointer'
         }
       }, icons.xCircle, " 取消")));
@@ -2423,8 +2430,8 @@ function BadmintonCoachApp() {
   }, /*#__PURE__*/React.createElement("h1", {
     style: {
       margin: 0,
-      fontSize: '32px',
-      fontWeight: '800',
+      fontSize: '28px',
+      fontWeight: '700',
       color: theme.textPrimary,
       letterSpacing: '-0.8px',
       opacity: scrolled ? 0 : 1,
@@ -2468,7 +2475,7 @@ function BadmintonCoachApp() {
       backgroundColor: theme.modalBg,
       color: theme.textPrimary,
       border: `1px solid ${theme.border}`,
-      borderRadius: '20px',
+      borderRadius: '16px',
       boxShadow: '0 10px 30px rgba(0,0,0,0.15)',
       padding: '16px',
       zIndex: 1600
@@ -2493,12 +2500,12 @@ function BadmintonCoachApp() {
     }
   }, icons.bell, " 課堂與訂場提醒"), /*#__PURE__*/React.createElement("span", {
     style: {
-      fontSize: '11px',
+      fontSize: '12px',
       color: theme.textMuted
     }
   }, realTodayStr)), /*#__PURE__*/React.createElement("div", {
     style: {
-      fontSize: '13px',
+      fontSize: '14px',
       color: theme.textPrimary,
       marginBottom: '12px'
     }
@@ -2536,7 +2543,7 @@ function BadmintonCoachApp() {
         alignItems: 'center',
         gap: '6px',
         fontSize: '12px',
-        fontWeight: '600'
+        fontWeight: '700'
       }
     }, icons.shuttlecock, " ", item.courseName, " (", item.startTime, ")"), /*#__PURE__*/React.createElement("button", {
       onClick: () => {
@@ -2556,15 +2563,15 @@ function BadmintonCoachApp() {
         backgroundColor: '#25D366',
         color: '#fff',
         border: 'none',
-        borderRadius: '6px',
-        fontSize: '11px',
+        borderRadius: '8px',
+        fontSize: '12px',
         fontWeight: 'bold',
         cursor: 'pointer'
       }
     }, icons.whatsapp, " WhatsApp"));
   })), /*#__PURE__*/React.createElement("div", {
     style: {
-      fontSize: '13px',
+      fontSize: '14px',
       color: theme.textPrimary
     }
   }, /*#__PURE__*/React.createElement("div", {
@@ -2601,7 +2608,7 @@ function BadmintonCoachApp() {
         alignItems: 'center',
         gap: '6px',
         fontSize: '12px',
-        fontWeight: '600'
+        fontWeight: '700'
       }
     }, icons.shuttlecock, " ", item.courseName, " (", item.startTime, ")"), /*#__PURE__*/React.createElement("button", {
       onClick: () => {
@@ -2621,8 +2628,8 @@ function BadmintonCoachApp() {
         backgroundColor: '#25D366',
         color: '#fff',
         border: 'none',
-        borderRadius: '6px',
-        fontSize: '11px',
+        borderRadius: '8px',
+        fontSize: '12px',
         fontWeight: 'bold',
         cursor: 'pointer'
       }
@@ -2661,8 +2668,8 @@ function BadmintonCoachApp() {
     }
   }, /*#__PURE__*/React.createElement("span", {
     style: {
-      fontSize: '18px',
-      fontWeight: '800',
+      fontSize: '20px',
+      fontWeight: '700',
       color: theme.textPrimary,
       textTransform: 'uppercase',
       letterSpacing: '-0.3px'
@@ -2673,8 +2680,8 @@ function BadmintonCoachApp() {
     return monthNames[Number(m)] || m;
   })()), /*#__PURE__*/React.createElement("span", {
     style: {
-      fontSize: '13px',
-      fontWeight: '600',
+      fontSize: '14px',
+      fontWeight: '700',
       color: theme.textSecondary
     }
   }, scheduleMonth.split('-')[0])), /*#__PURE__*/React.createElement("div", {
@@ -2719,7 +2726,7 @@ function BadmintonCoachApp() {
       left: calendarViewMode === 'week' ? '2px' : 'calc(50% + 1px)',
       width: 'calc(50% - 3px)',
       backgroundColor: theme.cardBg,
-      borderRadius: '10px',
+      borderRadius: '12px',
       boxShadow: '0 2px 6px rgba(0,0,0,0.1)',
       transition: 'left 0.25s cubic-bezier(0.25, 1, 0.5, 1)'
     }
@@ -2731,7 +2738,7 @@ function BadmintonCoachApp() {
       background: 'transparent',
       color: calendarViewMode === 'week' ? theme.textPrimary : theme.textSecondary,
       fontSize: '12px',
-      fontWeight: '600',
+      fontWeight: '700',
       padding: '0',
       cursor: 'pointer',
       zIndex: 1,
@@ -2745,7 +2752,7 @@ function BadmintonCoachApp() {
       background: 'transparent',
       color: calendarViewMode === 'month' ? theme.textPrimary : theme.textSecondary,
       fontSize: '12px',
-      fontWeight: '600',
+      fontWeight: '700',
       padding: '0',
       cursor: 'pointer',
       zIndex: 1,
@@ -2771,7 +2778,7 @@ function BadmintonCoachApp() {
     style: {
       padding: '6px 10px',
       fontSize: '14px',
-      borderRadius: '10px',
+      borderRadius: '12px',
       border: `1px solid ${theme.inputBorder}`,
       backgroundColor: theme.inputBg,
       color: theme.inputText
@@ -2794,7 +2801,7 @@ function BadmintonCoachApp() {
     style: {
       padding: '6px 12px',
       fontSize: '14px',
-      borderRadius: '10px',
+      borderRadius: '12px',
       border: `1px solid ${theme.inputBorder}`,
       backgroundColor: theme.inputBg,
       color: theme.inputText,
@@ -2832,7 +2839,7 @@ function BadmintonCoachApp() {
       left: revenueViewMode === 'month' ? '2px' : 'calc(50% + 1px)',
       width: 'calc(50% - 3px)',
       backgroundColor: theme.cardBg,
-      borderRadius: '10px',
+      borderRadius: '12px',
       boxShadow: '0 2px 6px rgba(0,0,0,0.1)',
       transition: 'left 0.25s cubic-bezier(0.25, 1, 0.5, 1)'
     }
@@ -2844,7 +2851,7 @@ function BadmintonCoachApp() {
       background: 'transparent',
       color: revenueViewMode === 'month' ? theme.textPrimary : theme.textSecondary,
       fontSize: '12px',
-      fontWeight: '600',
+      fontWeight: '700',
       padding: '0',
       cursor: 'pointer',
       zIndex: 1,
@@ -2858,7 +2865,7 @@ function BadmintonCoachApp() {
       background: 'transparent',
       color: revenueViewMode === 'year' ? theme.textPrimary : theme.textSecondary,
       fontSize: '12px',
-      fontWeight: '600',
+      fontWeight: '700',
       padding: '0',
       cursor: 'pointer',
       zIndex: 1,
@@ -2874,9 +2881,9 @@ function BadmintonCoachApp() {
       backgroundColor: showAmount ? theme.inputBg : '#0071e3',
       color: showAmount ? theme.textPrimary : '#fff',
       border: 'none',
-      borderRadius: '10px',
+      borderRadius: '12px',
       fontSize: '12px',
-      fontWeight: '600',
+      fontWeight: '700',
       cursor: 'pointer',
       height: '28px'
     },
@@ -2898,7 +2905,7 @@ function BadmintonCoachApp() {
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontSize: '11px',
+      fontSize: '12px',
       color: '#34c759',
       marginBottom: '4px',
       fontWeight: '700'
@@ -2917,7 +2924,7 @@ function BadmintonCoachApp() {
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontSize: '11px',
+      fontSize: '12px',
       color: '#0071e3',
       marginBottom: '4px',
       fontWeight: '700'
@@ -2936,7 +2943,7 @@ function BadmintonCoachApp() {
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontSize: '11px',
+      fontSize: '12px',
       color: '#ff3b30',
       marginBottom: '4px',
       fontWeight: '700'
@@ -2955,7 +2962,7 @@ function BadmintonCoachApp() {
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontSize: '11px',
+      fontSize: '12px',
       color: '#0071e3',
       marginBottom: '4px',
       fontWeight: '700'
@@ -2994,11 +3001,11 @@ function BadmintonCoachApp() {
     style: {
       backgroundColor: theme.inputBg,
       padding: '6px 4px',
-      borderRadius: '10px'
+      borderRadius: '12px'
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontSize: '10px',
+      fontSize: '12px',
       color: theme.textMuted
     }
   }, m), /*#__PURE__*/React.createElement("div", {
@@ -3012,7 +3019,7 @@ function BadmintonCoachApp() {
     style: {
       marginBottom: '10px',
       fontWeight: '700',
-      fontSize: '15px',
+      fontSize: '14px',
       color: theme.textSecondary,
       display: 'flex',
       justifyContent: 'space-between',
@@ -3035,7 +3042,7 @@ function BadmintonCoachApp() {
     style: {
       ...cardStyle,
       color: theme.textMuted,
-      fontSize: '13px',
+      fontSize: '14px',
       textAlign: 'center',
       padding: '20px'
     }
@@ -3065,7 +3072,7 @@ function BadmintonCoachApp() {
     }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", {
       style: {
         fontWeight: '700',
-        fontSize: '15px',
+        fontSize: '14px',
         color: isPending ? '#ff9500' : theme.textPrimary,
         display: 'flex',
         alignItems: 'center',
@@ -3086,7 +3093,7 @@ function BadmintonCoachApp() {
       }
     }, /*#__PURE__*/React.createElement("span", {
       style: {
-        fontSize: '15px',
+        fontSize: '14px',
         fontWeight: '700',
         color: '#ff3b30'
       }
@@ -3107,7 +3114,7 @@ function BadmintonCoachApp() {
       style: {
         width: '100%',
         borderCollapse: 'collapse',
-        fontSize: '13px',
+        fontSize: '14px',
         textAlign: 'left',
         color: theme.textPrimary
       }
@@ -3162,7 +3169,7 @@ function BadmintonCoachApp() {
       }
     }, item.court || '體育館'), /*#__PURE__*/React.createElement("div", {
       style: {
-        fontSize: '11px',
+        fontSize: '12px',
         color: theme.textMuted
       }
     }, item.courseName)), /*#__PURE__*/React.createElement("td", {
@@ -3183,7 +3190,7 @@ function BadmintonCoachApp() {
   }, /*#__PURE__*/React.createElement("span", {
     style: {
       fontWeight: '700',
-      fontSize: '15px',
+      fontSize: '14px',
       color: theme.textSecondary
     }
   }, "收入明細："), /*#__PURE__*/React.createElement("div", {
@@ -3207,7 +3214,7 @@ function BadmintonCoachApp() {
       border: 'none',
       padding: '4px 8px',
       borderRadius: '8px',
-      fontSize: '11px',
+      fontSize: '12px',
       fontWeight: '700',
       cursor: 'pointer',
       backgroundColor: revenueStatusFilter === f.id ? '#0071e3' : theme.inputBg,
@@ -3235,7 +3242,7 @@ function BadmintonCoachApp() {
           textAlign: 'center',
           color: theme.textMuted,
           padding: '24px',
-          fontSize: '13px'
+          fontSize: '14px'
         }
       }, "沒有符合條件的課堂收費紀錄");
     }
@@ -3257,7 +3264,7 @@ function BadmintonCoachApp() {
         backgroundColor: theme.tableHeader,
         borderBottom: `1px solid ${theme.border}`,
         color: theme.textSecondary,
-        fontSize: '11px'
+        fontSize: '12px'
       }
     }, /*#__PURE__*/React.createElement("th", {
       style: {
@@ -3307,7 +3314,7 @@ function BadmintonCoachApp() {
         }
       }, (item.date || '').substring(5)), /*#__PURE__*/React.createElement("div", {
         style: {
-          fontSize: '11px',
+          fontSize: '12px',
           color: theme.textMuted
         }
       }, item.startTime || item.time || '')), /*#__PURE__*/React.createElement("td", {
@@ -3328,7 +3335,7 @@ function BadmintonCoachApp() {
         }
       }, item.courseName), item.court && /*#__PURE__*/React.createElement("div", {
         style: {
-          fontSize: '10px',
+          fontSize: '12px',
           color: theme.textMuted,
           marginTop: '2px',
           whiteSpace: 'nowrap',
@@ -3355,8 +3362,8 @@ function BadmintonCoachApp() {
           gap: '3px',
           backgroundColor: theme.inputBg,
           padding: '2px 5px',
-          borderRadius: '6px',
-          fontSize: '10.5px'
+          borderRadius: '8px',
+          fontSize: '12px'
         }
       }, /*#__PURE__*/React.createElement("span", {
         style: {
@@ -3369,19 +3376,19 @@ function BadmintonCoachApp() {
       }), /*#__PURE__*/React.createElement("span", {
         style: {
           color: theme.textPrimary,
-          fontWeight: '600',
+          fontWeight: '700',
           whiteSpace: 'nowrap'
         }
       }, st.name), /*#__PURE__*/React.createElement("span", {
         style: {
           color: theme.textMuted,
-          fontSize: '9px',
+          fontSize: '12px',
           whiteSpace: 'nowrap'
         }
       }, "(", st.payMethod || 'FPS', ")")))) : /*#__PURE__*/React.createElement("span", {
         style: {
           color: theme.textMuted,
-          fontSize: '11px'
+          fontSize: '12px'
         }
       }, "尚無學員")), /*#__PURE__*/React.createElement("td", {
         style: {
@@ -3392,8 +3399,8 @@ function BadmintonCoachApp() {
         }
       }, /*#__PURE__*/React.createElement("div", {
         style: {
-          fontWeight: '800',
-          fontSize: '13px',
+          fontWeight: '700',
+          fontSize: '14px',
           color: '#34c759'
         }
       }, formatAmount(totalFee))));
@@ -3416,8 +3423,8 @@ function BadmintonCoachApp() {
       backgroundColor: '#25D366',
       color: '#fff',
       border: 'none',
-      borderRadius: '14px',
-      fontSize: '13px',
+      borderRadius: '16px',
+      fontSize: '14px',
       fontWeight: '700',
       cursor: 'pointer'
     }
@@ -3432,8 +3439,8 @@ function BadmintonCoachApp() {
       backgroundColor: theme.inputBg,
       color: theme.textPrimary,
       border: `1px solid ${theme.border}`,
-      borderRadius: '14px',
-      fontSize: '13px',
+      borderRadius: '16px',
+      fontSize: '14px',
       fontWeight: '700',
       cursor: 'pointer'
     }
@@ -3456,7 +3463,7 @@ function BadmintonCoachApp() {
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontSize: '11px',
+      fontSize: '12px',
       color: '#34c759',
       marginBottom: '4px',
       fontWeight: '700'
@@ -3475,7 +3482,7 @@ function BadmintonCoachApp() {
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontSize: '11px',
+      fontSize: '12px',
       color: '#0071e3',
       marginBottom: '4px',
       fontWeight: '700'
@@ -3494,7 +3501,7 @@ function BadmintonCoachApp() {
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontSize: '11px',
+      fontSize: '12px',
       color: '#ff3b30',
       marginBottom: '4px',
       fontWeight: '700'
@@ -3513,7 +3520,7 @@ function BadmintonCoachApp() {
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontSize: '11px',
+      fontSize: '12px',
       color: '#0071e3',
       marginBottom: '4px',
       fontWeight: '700'
@@ -3528,7 +3535,7 @@ function BadmintonCoachApp() {
     style: {
       marginBottom: '10px',
       fontWeight: '700',
-      fontSize: '15px',
+      fontSize: '14px',
       color: theme.textSecondary,
       display: 'flex',
       justifyContent: 'space-between',
@@ -3565,8 +3572,8 @@ function BadmintonCoachApp() {
     }
   }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontSize: '15px',
-      fontWeight: '800',
+      fontSize: '14px',
+      fontWeight: '700',
       color: theme.textPrimary,
       display: 'flex',
       alignItems: 'center',
@@ -3574,11 +3581,11 @@ function BadmintonCoachApp() {
     }
   }, m.monthNum, " 月", m.monthStr === getMonthString(realTodayStr) && /*#__PURE__*/React.createElement("span", {
     style: {
-      fontSize: '10px',
+      fontSize: '12px',
       backgroundColor: '#0071e3',
       color: '#fff',
       padding: '1px 5px',
-      borderRadius: '4px'
+      borderRadius: '8px'
     }
   }, "本月")), /*#__PURE__*/React.createElement("div", {
     style: {
@@ -3595,13 +3602,13 @@ function BadmintonCoachApp() {
     }
   }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontSize: '13px',
+      fontSize: '14px',
       fontWeight: '700',
       color: '#34c759'
     }
   }, "實收 ", formatAmount(m.totalIncome)), /*#__PURE__*/React.createElement("div", {
     style: {
-      fontSize: '11px',
+      fontSize: '12px',
       color: '#ff3b30'
     }
   }, "支出 ", formatAmount(m.totalExpense))), /*#__PURE__*/React.createElement("div", {
@@ -3612,12 +3619,12 @@ function BadmintonCoachApp() {
   }, /*#__PURE__*/React.createElement("div", {
     style: {
       fontSize: '14px',
-      fontWeight: '800',
+      fontWeight: '700',
       color: m.net >= 0 ? '#0071e3' : '#ff3b30'
     }
   }, formatAmount(m.net)), /*#__PURE__*/React.createElement("div", {
     style: {
-      fontSize: '10px',
+      fontSize: '12px',
       color: theme.textMuted
     }
   }, "純利")), /*#__PURE__*/React.createElement("span", {
@@ -3643,7 +3650,7 @@ function BadmintonCoachApp() {
       background: 'none',
       border: 'none',
       color: '#0071e3',
-      fontSize: '15px',
+      fontSize: '14px',
       fontWeight: '700',
       cursor: 'pointer',
       padding: '8px 0',
@@ -3677,7 +3684,7 @@ function BadmintonCoachApp() {
     style: {
       margin: '0 0 6px 0',
       fontSize: '20px',
-      fontWeight: '800',
+      fontWeight: '700',
       display: 'flex',
       alignItems: 'center',
       gap: '6px'
@@ -3698,7 +3705,7 @@ function BadmintonCoachApp() {
       borderRadius: '8px',
       fontSize: '12px',
       color: theme.textSecondary,
-      fontWeight: '600'
+      fontWeight: '700'
     }
   }, activeStudentDetail.level || '新手')), /*#__PURE__*/React.createElement("button", {
     onClick: () => openWhatsApp(activeStudentDetail.phone),
@@ -3711,7 +3718,7 @@ function BadmintonCoachApp() {
       color: '#fff',
       border: 'none',
       borderRadius: '12px',
-      fontSize: '13px',
+      fontSize: '14px',
       fontWeight: '700',
       cursor: 'pointer'
     }
@@ -3734,7 +3741,7 @@ function BadmintonCoachApp() {
       padding: '10px 12px',
       borderRadius: '12px',
       color: theme.textSecondary,
-      fontSize: '13px'
+      fontSize: '14px'
     }
   }, /*#__PURE__*/React.createElement("strong", null, "備註："), /*#__PURE__*/React.createElement("br", null), activeStudentDetail.notes || '無備註')), /*#__PURE__*/React.createElement("div", {
     style: {
@@ -3756,7 +3763,7 @@ function BadmintonCoachApp() {
       color: theme.textPrimary,
       border: `1px solid ${theme.border}`,
       borderRadius: '12px',
-      fontSize: '13px',
+      fontSize: '14px',
       fontWeight: '700',
       cursor: 'pointer',
       display: 'flex',
@@ -3773,7 +3780,7 @@ function BadmintonCoachApp() {
       color: '#fff',
       border: `1px solid #ff3b30`,
       borderRadius: '12px',
-      fontSize: '13px',
+      fontSize: '14px',
       fontWeight: '700',
       cursor: 'pointer',
       display: 'flex',
@@ -3796,14 +3803,14 @@ function BadmintonCoachApp() {
   }, /*#__PURE__*/React.createElement("h3", {
     style: {
       margin: '0 0 6px 0',
-      fontSize: '18px',
+      fontSize: '20px',
       fontWeight: '700'
     }
   }, "修改學員資料"), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("label", {
     style: {
       fontSize: '12px',
       color: theme.textSecondary,
-      fontWeight: '600'
+      fontWeight: '700'
     }
   }, "姓名"), /*#__PURE__*/React.createElement("input", {
     placeholder: "學員姓名",
@@ -3831,7 +3838,7 @@ function BadmintonCoachApp() {
     style: {
       fontSize: '12px',
       color: theme.textSecondary,
-      fontWeight: '600'
+      fontWeight: '700'
     }
   }, "電話"), /*#__PURE__*/React.createElement("input", {
     placeholder: "電話",
@@ -3853,7 +3860,7 @@ function BadmintonCoachApp() {
     style: {
       fontSize: '12px',
       color: theme.textSecondary,
-      fontWeight: '600'
+      fontWeight: '700'
     }
   }, "程度"), /*#__PURE__*/React.createElement("select", {
     value: studentForm.level,
@@ -3899,7 +3906,7 @@ function BadmintonCoachApp() {
     style: {
       fontSize: '12px',
       color: theme.textSecondary,
-      fontWeight: '600'
+      fontWeight: '700'
     }
   }, "備註"), /*#__PURE__*/React.createElement("textarea", {
     placeholder: "備註",
@@ -3931,9 +3938,9 @@ function BadmintonCoachApp() {
     }
   }, /*#__PURE__*/React.createElement("span", {
     style: {
-      fontSize: '13px',
+      fontSize: '14px',
       color: theme.textSecondary,
-      fontWeight: '600'
+      fontWeight: '700'
     }
   }, "標記為「不再上課 / 已停課」"), /*#__PURE__*/React.createElement(IOSToggle, {
     checked: !studentForm.isActive,
@@ -3956,7 +3963,7 @@ function BadmintonCoachApp() {
       backgroundColor: '#34c759',
       color: '#fff',
       border: 'none',
-      borderRadius: '14px',
+      borderRadius: '16px',
       fontWeight: '700',
       fontSize: '14px',
       cursor: 'pointer'
@@ -3969,8 +3976,8 @@ function BadmintonCoachApp() {
       backgroundColor: '#86868b',
       color: '#fff',
       border: 'none',
-      borderRadius: '14px',
-      fontWeight: '600',
+      borderRadius: '16px',
+      fontWeight: '700',
       fontSize: '14px',
       cursor: 'pointer'
     }
@@ -3990,7 +3997,7 @@ function BadmintonCoachApp() {
     }
   }, "歷史上堂紀錄"), /*#__PURE__*/React.createElement("span", {
     style: {
-      fontSize: '11px',
+      fontSize: '12px',
       color: theme.textMuted
     }
   }, icons.lightbulb, " 點擊課堂即可修改")), /*#__PURE__*/React.createElement("div", {
@@ -4007,7 +4014,7 @@ function BadmintonCoachApp() {
           textAlign: 'center',
           color: theme.textMuted,
           padding: '24px',
-          fontSize: '13px'
+          fontSize: '14px'
         }
       }, "尚無上課紀錄");
     }
@@ -4028,7 +4035,7 @@ function BadmintonCoachApp() {
         backgroundColor: theme.tableHeader,
         borderBottom: `1px solid ${theme.border}`,
         color: theme.textSecondary,
-        fontSize: '11px'
+        fontSize: '12px'
       }
     }, /*#__PURE__*/React.createElement("th", {
       style: {
@@ -4064,7 +4071,7 @@ function BadmintonCoachApp() {
         }
       }, (lesson.date || '').substring(5)), /*#__PURE__*/React.createElement("div", {
         style: {
-          fontSize: '11px',
+          fontSize: '12px',
           color: theme.textMuted
         }
       }, lesson.startTime || lesson.time || '')), /*#__PURE__*/React.createElement("td", {
@@ -4074,12 +4081,12 @@ function BadmintonCoachApp() {
         }
       }, /*#__PURE__*/React.createElement("div", {
         style: {
-          fontWeight: '600',
+          fontWeight: '700',
           color: '#0071e3'
         }
       }, lesson.courseName), /*#__PURE__*/React.createElement("div", {
         style: {
-          fontSize: '10px',
+          fontSize: '12px',
           color: theme.textMuted
         }
       }, lesson.court)), /*#__PURE__*/React.createElement("td", {
@@ -4090,10 +4097,10 @@ function BadmintonCoachApp() {
         }
       }, /*#__PURE__*/React.createElement("span", {
         style: {
-          fontSize: '10px',
+          fontSize: '12px',
           fontWeight: '700',
           padding: '3px 8px',
-          borderRadius: '6px',
+          borderRadius: '8px',
           display: 'inline-block',
           backgroundColor: isPaid ? isDarkMode ? '#1b3320' : '#eaf8ec' : isDarkMode ? '#3b2511' : '#fef3e5',
           color: isPaid ? '#34c759' : '#ff9500'
@@ -4121,7 +4128,7 @@ function BadmintonCoachApp() {
       color: '#fff',
       border: 'none',
       borderRadius: '16px',
-      fontSize: '15px',
+      fontSize: '14px',
       fontWeight: '700',
       cursor: 'pointer',
       marginBottom: '14px',
@@ -4185,7 +4192,7 @@ function BadmintonCoachApp() {
     style: {
       border: 'none',
       padding: '6px 10px',
-      borderRadius: '10px',
+      borderRadius: '12px',
       fontSize: '12px',
       fontWeight: '700',
       cursor: 'pointer',
@@ -4197,12 +4204,12 @@ function BadmintonCoachApp() {
     onChange: e => setStudentSort(e.target.value),
     style: {
       padding: '6px 12px',
-      fontSize: '13px',
-      borderRadius: '10px',
+      fontSize: '14px',
+      borderRadius: '12px',
       border: `1px solid ${theme.inputBorder}`,
       backgroundColor: theme.inputBg,
       color: theme.inputText,
-      fontWeight: '600',
+      fontWeight: '700',
       outline: 'none'
     }
   }, /*#__PURE__*/React.createElement("option", {
@@ -4231,7 +4238,7 @@ function BadmintonCoachApp() {
     }
   }, "總堂數最多優先"))), /*#__PURE__*/React.createElement("div", {
     style: {
-      fontSize: '13px',
+      fontSize: '14px',
       color: theme.textMuted,
       marginBottom: '10px',
       paddingLeft: '4px',
@@ -4342,7 +4349,7 @@ function BadmintonCoachApp() {
         }
       }, /*#__PURE__*/React.createElement("span", {
         style: {
-          fontSize: '11px',
+          fontSize: '12px',
           color: theme.textSecondary,
           backgroundColor: theme.inputBg,
           padding: '3px 8px',
@@ -4350,7 +4357,7 @@ function BadmintonCoachApp() {
         }
       }, s.level || '新手'), /*#__PURE__*/React.createElement("span", {
         style: {
-          fontSize: '11px',
+          fontSize: '12px',
           color: '#34c759',
           backgroundColor: isDarkMode ? '#1b3320' : '#eaf8ec',
           padding: '3px 8px',
@@ -4359,7 +4366,7 @@ function BadmintonCoachApp() {
         }
       }, "已上: ", s.count, " 堂"), /*#__PURE__*/React.createElement("span", {
         style: {
-          fontSize: '11px',
+          fontSize: '12px',
           color: theme.textSecondary,
           backgroundColor: theme.inputBg,
           padding: '3px 8px',
@@ -4367,7 +4374,7 @@ function BadmintonCoachApp() {
         }
       }, daysLabel), !s.isActive && /*#__PURE__*/React.createElement("span", {
         style: {
-          fontSize: '11px',
+          fontSize: '12px',
           color: isDarkMode ? '#aeaeb2' : '#86868b',
           backgroundColor: isDarkMode ? '#2c2c2e' : '#f2f2f7',
           padding: '3px 8px',
@@ -4376,7 +4383,7 @@ function BadmintonCoachApp() {
         }
       }, "已停課"), s.isUnscheduled && /*#__PURE__*/React.createElement("span", {
         style: {
-          fontSize: '11px',
+          fontSize: '12px',
           color: '#ff3b30',
           backgroundColor: isDarkMode ? '#3a1c1c' : '#fff0f0',
           padding: '3px 8px',
@@ -4385,7 +4392,7 @@ function BadmintonCoachApp() {
         }
       }, "沒排課"), s.hasUnpaid && /*#__PURE__*/React.createElement("span", {
         style: {
-          fontSize: '11px',
+          fontSize: '12px',
           color: '#ff9500',
           backgroundColor: isDarkMode ? '#3b2511' : '#fef3e5',
           padding: '3px 8px',
@@ -4437,8 +4444,8 @@ function BadmintonCoachApp() {
       color: payer === '待定' ? '#ff9500' : theme.textPrimary,
       padding: '6px 12px',
       borderRadius: '16px',
-      fontSize: '13px',
-      fontWeight: '600'
+      fontSize: '14px',
+      fontWeight: '700'
     }
   }, /*#__PURE__*/React.createElement("span", {
     style: {
@@ -4476,8 +4483,8 @@ function BadmintonCoachApp() {
       backgroundColor: '#0071e3',
       color: '#fff',
       border: 'none',
-      borderRadius: '10px',
-      fontWeight: '600',
+      borderRadius: '12px',
+      fontWeight: '700',
       fontSize: '14px',
       cursor: 'pointer'
     }
@@ -4503,7 +4510,7 @@ function BadmintonCoachApp() {
     style: {
       padding: '12px 0',
       borderBottom: `1px solid ${theme.border}`,
-      fontSize: '13px',
+      fontSize: '14px',
       display: 'flex',
       justifyContent: 'space-between',
       alignItems: 'center',
@@ -4549,7 +4556,7 @@ function BadmintonCoachApp() {
       border: 'none',
       borderRadius: '8px',
       fontSize: '12px',
-      fontWeight: '600',
+      fontWeight: '700',
       cursor: 'pointer'
     }
   }, "編輯"), /*#__PURE__*/React.createElement("button", {
@@ -4561,7 +4568,7 @@ function BadmintonCoachApp() {
       border: 'none',
       borderRadius: '8px',
       fontSize: '12px',
-      fontWeight: '600',
+      fontWeight: '700',
       cursor: 'pointer'
     }
   }, "刪除")))), /*#__PURE__*/React.createElement("form", {
@@ -4600,7 +4607,7 @@ function BadmintonCoachApp() {
     }
   }, /*#__PURE__*/React.createElement("label", {
     style: {
-      fontSize: '11px',
+      fontSize: '12px',
       color: theme.textSecondary
     }
   }, "計費模式"), /*#__PURE__*/React.createElement("select", {
@@ -4629,7 +4636,7 @@ function BadmintonCoachApp() {
     }
   }, /*#__PURE__*/React.createElement("label", {
     style: {
-      fontSize: '11px',
+      fontSize: '12px',
       color: theme.textSecondary
     }
   }, "人數上限"), /*#__PURE__*/React.createElement("input", {
@@ -4655,7 +4662,7 @@ function BadmintonCoachApp() {
     }
   }, /*#__PURE__*/React.createElement("label", {
     style: {
-      fontSize: '11px',
+      fontSize: '12px',
       color: theme.textSecondary
     }
   }, "預設課堂費(HK$)"), /*#__PURE__*/React.createElement("input", {
@@ -4675,7 +4682,7 @@ function BadmintonCoachApp() {
     }
   }, /*#__PURE__*/React.createElement("label", {
     style: {
-      fontSize: '11px',
+      fontSize: '12px',
       color: theme.textSecondary
     }
   }, "預設場地費(HK$)"), /*#__PURE__*/React.createElement("input", {
@@ -4736,8 +4743,8 @@ function BadmintonCoachApp() {
     }
   }, /*#__PURE__*/React.createElement("span", {
     style: {
-      fontSize: '13px',
-      fontWeight: '600',
+      fontSize: '14px',
+      fontWeight: '700',
       color: theme.textPrimary
     }
   }, "新增 / 修改 / 刪除時自動同步日曆"), /*#__PURE__*/React.createElement(IOSToggle, {
@@ -4752,7 +4759,7 @@ function BadmintonCoachApp() {
     style: {
       fontSize: '12px',
       color: theme.textSecondary,
-      fontWeight: '600'
+      fontWeight: '700'
     }
   }, "iOS 捷徑名稱"), /*#__PURE__*/React.createElement("input", {
     value: iosShortcutName,
@@ -4798,7 +4805,7 @@ function BadmintonCoachApp() {
       border: 'none',
       borderRadius: '12px',
       fontWeight: '700',
-      fontSize: '13px',
+      fontSize: '14px',
       cursor: 'pointer'
     }
   }, icons.calendarPlus, " 測試新增/更新"), /*#__PURE__*/React.createElement("button", {
@@ -4823,7 +4830,7 @@ function BadmintonCoachApp() {
       border: 'none',
       borderRadius: '12px',
       fontWeight: '700',
-      fontSize: '13px',
+      fontSize: '14px',
       cursor: 'pointer'
     }
   }, icons.trash, " 測試刪除"))), /*#__PURE__*/React.createElement("div", {
@@ -4937,7 +4944,7 @@ function BadmintonCoachApp() {
   }, /*#__PURE__*/React.createElement("h3", {
     style: {
       margin: 0,
-      fontSize: '18px',
+      fontSize: '20px',
       fontWeight: '700'
     }
   }, "新增學員"), /*#__PURE__*/React.createElement("button", {
@@ -4955,7 +4962,7 @@ function BadmintonCoachApp() {
     style: {
       fontSize: '12px',
       color: theme.textSecondary,
-      fontWeight: '600'
+      fontWeight: '700'
     }
   }, "姓名"), /*#__PURE__*/React.createElement("input", {
     placeholder: "輸入學員姓名",
@@ -4983,7 +4990,7 @@ function BadmintonCoachApp() {
     style: {
       fontSize: '12px',
       color: theme.textSecondary,
-      fontWeight: '600'
+      fontWeight: '700'
     }
   }, "電話"), /*#__PURE__*/React.createElement("input", {
     placeholder: "例: 91234567",
@@ -5005,7 +5012,7 @@ function BadmintonCoachApp() {
     style: {
       fontSize: '12px',
       color: theme.textSecondary,
-      fontWeight: '600'
+      fontWeight: '700'
     }
   }, "程度"), /*#__PURE__*/React.createElement("select", {
     value: studentForm.level,
@@ -5051,7 +5058,7 @@ function BadmintonCoachApp() {
     style: {
       fontSize: '12px',
       color: theme.textSecondary,
-      fontWeight: '600'
+      fontWeight: '700'
     }
   }, "備註"), /*#__PURE__*/React.createElement("textarea", {
     placeholder: "備註...",
@@ -5083,9 +5090,9 @@ function BadmintonCoachApp() {
     }
   }, /*#__PURE__*/React.createElement("span", {
     style: {
-      fontSize: '13px',
+      fontSize: '14px',
       color: theme.textSecondary,
-      fontWeight: '600'
+      fontWeight: '700'
     }
   }, "標記為「不再上課 / 已停課」"), /*#__PURE__*/React.createElement(IOSToggle, {
     checked: !studentForm.isActive,
@@ -5108,7 +5115,7 @@ function BadmintonCoachApp() {
       backgroundColor: '#0071e3',
       color: '#fff',
       border: 'none',
-      borderRadius: '14px',
+      borderRadius: '16px',
       fontWeight: '700',
       fontSize: '14px',
       cursor: 'pointer'
@@ -5121,8 +5128,8 @@ function BadmintonCoachApp() {
       backgroundColor: '#86868b',
       color: '#fff',
       border: 'none',
-      borderRadius: '14px',
-      fontWeight: '600',
+      borderRadius: '16px',
+      fontWeight: '700',
       fontSize: '14px',
       cursor: 'pointer'
     }
@@ -5168,7 +5175,7 @@ function BadmintonCoachApp() {
   }, /*#__PURE__*/React.createElement("h3", {
     style: {
       margin: 0,
-      fontSize: '18px',
+      fontSize: '20px',
       fontWeight: '700'
     }
   }, "新增課堂"), /*#__PURE__*/React.createElement("button", {
@@ -5186,7 +5193,7 @@ function BadmintonCoachApp() {
     style: {
       fontSize: '12px',
       color: theme.textSecondary,
-      fontWeight: '600'
+      fontWeight: '700'
     }
   }, "選擇預設課程"), /*#__PURE__*/React.createElement("select", {
     value: lessonForm.courseTypeId,
@@ -5229,7 +5236,7 @@ function BadmintonCoachApp() {
     style: {
       fontSize: '12px',
       color: theme.textSecondary,
-      fontWeight: '600'
+      fontWeight: '700'
     }
   }, "課程名稱"), /*#__PURE__*/React.createElement("input", {
     type: "text",
@@ -5252,7 +5259,7 @@ function BadmintonCoachApp() {
     style: {
       fontSize: '12px',
       color: theme.textSecondary,
-      fontWeight: '600'
+      fontWeight: '700'
     }
   }, "人數上限"), /*#__PURE__*/React.createElement("input", {
     type: "number",
@@ -5281,7 +5288,7 @@ function BadmintonCoachApp() {
     style: {
       fontSize: '12px',
       color: theme.textSecondary,
-      fontWeight: '600'
+      fontWeight: '700'
     }
   }, "計費模式"), /*#__PURE__*/React.createElement("select", {
     value: lessonForm.feeMode,
@@ -5314,7 +5321,7 @@ function BadmintonCoachApp() {
     style: {
       fontSize: '12px',
       color: theme.textSecondary,
-      fontWeight: '600'
+      fontWeight: '700'
     }
   }, "課堂費 (HK$)"), /*#__PURE__*/React.createElement("input", {
     type: "number",
@@ -5342,7 +5349,7 @@ function BadmintonCoachApp() {
     style: {
       fontSize: '12px',
       color: theme.textSecondary,
-      fontWeight: '600'
+      fontWeight: '700'
     }
   }, "場地費墊支人"), /*#__PURE__*/React.createElement("select", {
     value: lessonForm.courtPayer,
@@ -5377,7 +5384,7 @@ function BadmintonCoachApp() {
     style: {
       fontSize: '12px',
       color: theme.textSecondary,
-      fontWeight: '600'
+      fontWeight: '700'
     }
   }, "場地費 (HK$)"), /*#__PURE__*/React.createElement("input", {
     type: "number",
@@ -5408,7 +5415,7 @@ function BadmintonCoachApp() {
     style: {
       fontSize: '12px',
       color: theme.textSecondary,
-      fontWeight: '600'
+      fontWeight: '700'
     }
   }, "日期"), /*#__PURE__*/React.createElement("input", {
     type: "date",
@@ -5441,7 +5448,7 @@ function BadmintonCoachApp() {
     style: {
       fontSize: '12px',
       color: theme.textSecondary,
-      fontWeight: '600'
+      fontWeight: '700'
     }
   }, "開始時間"), /*#__PURE__*/React.createElement("input", {
     type: "time",
@@ -5463,7 +5470,7 @@ function BadmintonCoachApp() {
     style: {
       fontSize: '12px',
       color: theme.textSecondary,
-      fontWeight: '600'
+      fontWeight: '700'
     }
   }, "結束時間"), /*#__PURE__*/React.createElement("input", {
     type: "time",
@@ -5483,7 +5490,7 @@ function BadmintonCoachApp() {
     style: {
       fontSize: '12px',
       color: theme.textSecondary,
-      fontWeight: '600'
+      fontWeight: '700'
     }
   }, "球場地點"), /*#__PURE__*/React.createElement("input", {
     placeholder: "球場地點",
@@ -5512,9 +5519,9 @@ function BadmintonCoachApp() {
     }
   }, /*#__PURE__*/React.createElement("span", {
     style: {
-      fontSize: '13px',
+      fontSize: '14px',
       color: theme.textPrimary,
-      fontWeight: '600'
+      fontWeight: '700'
     }
   }, "同時同步至 iOS 日曆 (透過捷徑)"), /*#__PURE__*/React.createElement(IOSToggle, {
     checked: syncNewLessonToIOS,
@@ -5534,7 +5541,7 @@ function BadmintonCoachApp() {
       backgroundColor: '#34c759',
       color: '#fff',
       border: 'none',
-      borderRadius: '14px',
+      borderRadius: '16px',
       fontWeight: '700',
       fontSize: '14px',
       cursor: 'pointer'
@@ -5547,8 +5554,8 @@ function BadmintonCoachApp() {
       backgroundColor: '#86868b',
       color: '#fff',
       border: 'none',
-      borderRadius: '14px',
-      fontWeight: '600',
+      borderRadius: '16px',
+      fontWeight: '700',
       fontSize: '14px',
       cursor: 'pointer'
     }
@@ -5594,7 +5601,7 @@ function BadmintonCoachApp() {
   }, /*#__PURE__*/React.createElement("h3", {
     style: {
       margin: 0,
-      fontSize: '18px',
+      fontSize: '20px',
       fontWeight: '700'
     }
   }, "修改課堂"), /*#__PURE__*/React.createElement("button", {
@@ -5622,7 +5629,7 @@ function BadmintonCoachApp() {
     style: {
       fontSize: '12px',
       color: theme.textSecondary,
-      fontWeight: '600'
+      fontWeight: '700'
     }
   }, "課程名稱"), /*#__PURE__*/React.createElement("input", {
     type: "text",
@@ -5645,7 +5652,7 @@ function BadmintonCoachApp() {
     style: {
       fontSize: '12px',
       color: theme.textSecondary,
-      fontWeight: '600'
+      fontWeight: '700'
     }
   }, "人數上限"), /*#__PURE__*/React.createElement("input", {
     type: "number",
@@ -5674,7 +5681,7 @@ function BadmintonCoachApp() {
     style: {
       fontSize: '12px',
       color: theme.textSecondary,
-      fontWeight: '600'
+      fontWeight: '700'
     }
   }, "計費模式"), /*#__PURE__*/React.createElement("select", {
     value: lessonForm.feeMode,
@@ -5707,7 +5714,7 @@ function BadmintonCoachApp() {
     style: {
       fontSize: '12px',
       color: theme.textSecondary,
-      fontWeight: '600'
+      fontWeight: '700'
     }
   }, "課堂費 (HK$)"), /*#__PURE__*/React.createElement("input", {
     type: "number",
@@ -5735,7 +5742,7 @@ function BadmintonCoachApp() {
     style: {
       fontSize: '12px',
       color: theme.textSecondary,
-      fontWeight: '600'
+      fontWeight: '700'
     }
   }, "場地費墊支人"), /*#__PURE__*/React.createElement("select", {
     value: courtPayers.includes(lessonForm.courtPayer) ? lessonForm.courtPayer : '__CUSTOM__',
@@ -5773,7 +5780,7 @@ function BadmintonCoachApp() {
     style: {
       fontSize: '12px',
       color: theme.textSecondary,
-      fontWeight: '600'
+      fontWeight: '700'
     }
   }, "場地費 (HK$)"), /*#__PURE__*/React.createElement("input", {
     type: "number",
@@ -5805,7 +5812,7 @@ function BadmintonCoachApp() {
     style: {
       fontSize: '12px',
       color: theme.textSecondary,
-      fontWeight: '600'
+      fontWeight: '700'
     }
   }, "日期"), /*#__PURE__*/React.createElement("input", {
     type: "date",
@@ -5835,7 +5842,7 @@ function BadmintonCoachApp() {
     style: {
       fontSize: '12px',
       color: theme.textSecondary,
-      fontWeight: '600'
+      fontWeight: '700'
     }
   }, "開始時間"), /*#__PURE__*/React.createElement("input", {
     type: "time",
@@ -5857,7 +5864,7 @@ function BadmintonCoachApp() {
     style: {
       fontSize: '12px',
       color: theme.textSecondary,
-      fontWeight: '600'
+      fontWeight: '700'
     }
   }, "結束時間"), /*#__PURE__*/React.createElement("input", {
     type: "time",
@@ -5877,7 +5884,7 @@ function BadmintonCoachApp() {
     style: {
       fontSize: '12px',
       color: theme.textSecondary,
-      fontWeight: '600'
+      fontWeight: '700'
     }
   }, "球場地點"), /*#__PURE__*/React.createElement("input", {
     placeholder: "球場地點",
@@ -5906,9 +5913,9 @@ function BadmintonCoachApp() {
     }
   }, /*#__PURE__*/React.createElement("span", {
     style: {
-      fontSize: '13px',
+      fontSize: '14px',
       color: theme.textPrimary,
-      fontWeight: '600'
+      fontWeight: '700'
     }
   }, "同時更新 iOS 日曆 (透過捷徑)"), /*#__PURE__*/React.createElement(IOSToggle, {
     checked: syncEditLessonToIOS,
@@ -5928,7 +5935,7 @@ function BadmintonCoachApp() {
       backgroundColor: '#ff9500',
       color: '#fff',
       border: 'none',
-      borderRadius: '14px',
+      borderRadius: '16px',
       fontWeight: '700',
       fontSize: '14px',
       cursor: 'pointer'
@@ -5941,8 +5948,8 @@ function BadmintonCoachApp() {
       backgroundColor: '#86868b',
       color: '#fff',
       border: 'none',
-      borderRadius: '14px',
-      fontWeight: '600',
+      borderRadius: '16px',
+      fontWeight: '700',
       fontSize: '14px',
       cursor: 'pointer'
     }
@@ -5988,7 +5995,7 @@ function BadmintonCoachApp() {
   }, /*#__PURE__*/React.createElement("h3", {
     style: {
       margin: 0,
-      fontSize: '18px',
+      fontSize: '20px',
       fontWeight: '700',
       display: 'flex',
       alignItems: 'center',
@@ -6000,14 +6007,14 @@ function BadmintonCoachApp() {
     "aria-label": "關閉"
   }, icons.close)), /*#__PURE__*/React.createElement("div", {
     style: {
-      fontSize: '13px',
+      fontSize: '14px',
       color: theme.textSecondary,
       lineHeight: '1.6',
       marginBottom: '14px'
     }
   }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("strong", null, "時間："), selectedLessonModal.date, " ", selectedLessonModal.startTime || selectedLessonModal.time, selectedLessonModal.endTime ? ` - ${selectedLessonModal.endTime}` : ''), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("strong", null, "地點："), selectedLessonModal.court), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("strong", null, "計費模式："), selectedLessonModal.feeMode === 'per_person' ? '按每人收費' : '按整堂收費'), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("strong", null, "課堂費："), "HK$", selectedLessonModal.coachFee, " /", selectedLessonModal.feeMode === 'per_person' ? '人' : '堂'), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("strong", null, "場地費："), "HK$", selectedLessonModal.courtFee, " (", selectedLessonModal.courtPayer || '待定', ")"), /*#__PURE__*/React.createElement("div", {
     style: {
-      fontSize: '15px',
+      fontSize: '14px',
       fontWeight: '700',
       color: '#34c759',
       marginTop: '6px'
@@ -6016,7 +6023,7 @@ function BadmintonCoachApp() {
     style: {
       backgroundColor: theme.inputBg,
       padding: '14px',
-      borderRadius: '18px',
+      borderRadius: '16px',
       marginBottom: '14px'
     }
   }, /*#__PURE__*/React.createElement("div", {
@@ -6035,7 +6042,7 @@ function BadmintonCoachApp() {
     }
   }, "學員名單 (", (selectedLessonModal.enrolledStudents || []).length, " / ", selectedLessonModal.maxCapacity, "人)"), /*#__PURE__*/React.createElement("span", {
     style: {
-      fontSize: '11px',
+      fontSize: '12px',
       color: theme.textMuted,
       display: 'flex',
       alignItems: 'center',
@@ -6043,7 +6050,7 @@ function BadmintonCoachApp() {
     }
   }, icons.lightbulb, " 點擊學員列直接查看檔案")), (selectedLessonModal.enrolledStudents || []).length === 0 ? /*#__PURE__*/React.createElement("div", {
     style: {
-      fontSize: '13px',
+      fontSize: '14px',
       color: theme.textMuted,
       marginBottom: '8px'
     }
@@ -6066,7 +6073,7 @@ function BadmintonCoachApp() {
       padding: '10px 12px',
       borderRadius: '12px',
       marginBottom: '8px',
-      fontSize: '13px',
+      fontSize: '14px',
       border: `1px solid ${theme.border}`,
       cursor: 'pointer',
       userSelect: 'none',
@@ -6111,7 +6118,7 @@ function BadmintonCoachApp() {
     },
     style: {
       padding: '4px 8px',
-      fontSize: '11px',
+      fontSize: '12px',
       borderRadius: '8px',
       border: 'none',
       backgroundColor: st.isPaid ? '#ff9500' : '#34c759',
@@ -6126,7 +6133,7 @@ function BadmintonCoachApp() {
     },
     style: {
       padding: '4px 8px',
-      fontSize: '11px',
+      fontSize: '12px',
       borderRadius: '8px',
       border: 'none',
       backgroundColor: '#ff3b30',
@@ -6149,7 +6156,7 @@ function BadmintonCoachApp() {
     style: {
       padding: '3px 6px',
       fontSize: '12px',
-      borderRadius: '6px',
+      borderRadius: '8px',
       border: `1px solid ${theme.inputBorder}`,
       backgroundColor: theme.inputBg,
       color: theme.inputText
@@ -6186,7 +6193,7 @@ function BadmintonCoachApp() {
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontSize: '13px',
+      fontSize: '14px',
       fontWeight: '700',
       marginBottom: '6px',
       color: theme.textPrimary
@@ -6199,7 +6206,7 @@ function BadmintonCoachApp() {
     },
     style: {
       ...inputStyle,
-      fontSize: '13px',
+      fontSize: '14px',
       marginBottom: addStudentSelect === '__CUSTOM__' ? '8px' : '0'
     }
   }, /*#__PURE__*/React.createElement("option", {
@@ -6227,7 +6234,7 @@ function BadmintonCoachApp() {
     onChange: e => setAddStudentCustom(e.target.value),
     style: {
       ...inputStyle,
-      fontSize: '13px',
+      fontSize: '14px',
       marginBottom: '8px'
     },
     required: true
@@ -6241,13 +6248,13 @@ function BadmintonCoachApp() {
       color: '#fff',
       border: 'none',
       borderRadius: '12px',
-      fontSize: '13px',
+      fontSize: '14px',
       fontWeight: '700',
       cursor: 'pointer'
     }
   }, "加入此課堂")) : /*#__PURE__*/React.createElement("div", {
     style: {
-      fontSize: '13px',
+      fontSize: '14px',
       color: '#ff3b30',
       marginTop: '8px',
       textAlign: 'center',
@@ -6270,7 +6277,7 @@ function BadmintonCoachApp() {
       backgroundColor: '#0071e3',
       color: '#fff',
       border: 'none',
-      borderRadius: '14px',
+      borderRadius: '16px',
       fontSize: '14px',
       fontWeight: '700',
       cursor: 'pointer'
@@ -6286,7 +6293,7 @@ function BadmintonCoachApp() {
       backgroundColor: '#ff9500',
       color: '#fff',
       border: 'none',
-      borderRadius: '14px',
+      borderRadius: '16px',
       fontSize: '14px',
       fontWeight: '700',
       cursor: 'pointer'
@@ -6320,7 +6327,7 @@ function BadmintonCoachApp() {
       backgroundColor: theme.inputBg,
       color: theme.textPrimary,
       border: 'none',
-      borderRadius: '14px',
+      borderRadius: '16px',
       fontSize: '14px',
       fontWeight: '700',
       cursor: 'pointer'
@@ -6367,7 +6374,7 @@ function BadmintonCoachApp() {
   }, /*#__PURE__*/React.createElement("h3", {
     style: {
       margin: 0,
-      fontSize: '18px',
+      fontSize: '20px',
       fontWeight: '700',
       display: 'flex',
       alignItems: 'center',
@@ -6517,9 +6524,9 @@ function BadmintonCoachApp() {
     }
   }, /*#__PURE__*/React.createElement("span", {
     style: {
-      fontSize: '13px',
+      fontSize: '14px',
       color: theme.textPrimary,
-      fontWeight: '600'
+      fontWeight: '700'
     }
   }, "帶入原學員名單 (付款狀態重置)"), /*#__PURE__*/React.createElement(IOSToggle, {
     checked: renewForm.keepStudents,
@@ -6546,9 +6553,9 @@ function BadmintonCoachApp() {
     }
   }, /*#__PURE__*/React.createElement("span", {
     style: {
-      fontSize: '13px',
+      fontSize: '14px',
       color: theme.textPrimary,
-      fontWeight: '600'
+      fontWeight: '700'
     }
   }, "同時同步至 iOS 日曆 (透過捷徑)"), /*#__PURE__*/React.createElement(IOSToggle, {
     checked: renewForm.syncToIOS,
@@ -6571,7 +6578,7 @@ function BadmintonCoachApp() {
       backgroundColor: '#ff9500',
       color: '#fff',
       border: 'none',
-      borderRadius: '14px',
+      borderRadius: '16px',
       fontWeight: '700',
       fontSize: '14px',
       cursor: 'pointer'
@@ -6584,8 +6591,8 @@ function BadmintonCoachApp() {
       backgroundColor: '#86868b',
       color: '#fff',
       border: 'none',
-      borderRadius: '14px',
-      fontWeight: '600',
+      borderRadius: '16px',
+      fontWeight: '700',
       fontSize: '14px',
       cursor: 'pointer'
     }
@@ -6635,7 +6642,7 @@ function BadmintonCoachApp() {
         border: 'none',
         backgroundColor: 'transparent',
         color: isActive ? '#0071e3' : theme.textMuted,
-        fontSize: '11px',
+        fontSize: '12px',
         fontWeight: isActive ? '700' : '500',
         cursor: 'pointer',
         display: 'flex',

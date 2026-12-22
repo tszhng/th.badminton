@@ -1,7 +1,7 @@
 /* TH.badminton Service Worker
    策略：導航請求 network-first；其他資源 cache-first + 背景更新
 */
-const CACHE = 'th-badminton-v5.1.0';
+const CACHE = 'th-badminton-v5.2.0';
 
 const CORE_ASSETS = [
   './',
