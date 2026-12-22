@@ -1,13 +1,15 @@
 /* TH.badminton Service Worker
    策略：導航請求 network-first；其他資源 cache-first + 背景更新
 */
-const CACHE = 'th-badminton-v4.9.0';
+const CACHE = 'th-badminton-v5.1.0';
 
 const CORE_ASSETS = [
   './',
   './index.html',
   './manifest.json',
   './icon_1.png',
+  './vendor/react.production.min.js',
+  './vendor/react-dom.production.min.js',
 ];
 
 self.addEventListener('install', (event) => {

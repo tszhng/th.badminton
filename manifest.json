@@ -8,11 +8,25 @@
   "orientation": "portrait",
   "background_color": "#f5f5f7",
   "theme_color": "#0071e3",
-  "lang": "zh-TW",
+  "lang": "zh-HK",
   "icons": [
-    { "src": "icon_1.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icon_1.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icon_1.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
-    { "src": "icon_1.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "icon_1.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon_1.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon_1.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }
