@@ -168,7 +168,7 @@ const { useState, useEffect, useRef, useLayoutEffect, useMemo } = React;
     );
 
     function BadmintonCoachApp() {
-      const APP_VERSION = "v5.2.0";
+      const APP_VERSION = "v5.2.1";
       const LAST_UPDATED = "2026-12-23";
 
       const getRealTodayString = () => {
@@ -1103,7 +1103,8 @@ const { useState, useEffect, useRef, useLayoutEffect, useMemo } = React;
 
         const shortcutName = encodeURIComponent((iosShortcutName || 'TH排課').trim());
         const textData = encodeURIComponent(JSON.stringify(payload));
-        window.location.href = `shortcuts://run-shortcut?name=${shortcutName}&input=text&text=${textData}`;
+        const returnUrl = encodeURIComponent(window.location.href.split('#')[0]);
+        window.location.href = `shortcuts://x-callback-url/run-shortcut?name=${shortcutName}&input=text&text=${textData}&x-success=${returnUrl}&x-cancel=${returnUrl}&x-error=${returnUrl}`;
       };
 
       const addToAppleCalendar = (item) => {
