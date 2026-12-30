@@ -168,7 +168,7 @@ const { useState, useEffect, useRef, useLayoutEffect, useMemo } = React;
     );
 
     function BadmintonCoachApp() {
-      const APP_VERSION = "v5.3.4";
+      const APP_VERSION = "v5.3.5";
       const LAST_UPDATED = "2026-12-30";
 
       const getRealTodayString = () => {
