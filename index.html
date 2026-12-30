@@ -20,6 +20,9 @@
 
   <script src="vendor/react.production.min.js"></script>
   <script src="vendor/react-dom.production.min.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 
   <style>
     @keyframes fadeInUp {
@@ -298,8 +301,8 @@ const IOSToggle = ({
   }
 }));
 function BadmintonCoachApp() {
-  const APP_VERSION = "v5.2.2";
-  const LAST_UPDATED = "2026-12-23";
+  const APP_VERSION = "v5.3.0";
+  const LAST_UPDATED = "2026-12-30";
   const getRealTodayString = () => {
     const now = new Date();
     const year = now.getFullYear();
@@ -639,6 +642,200 @@ function BadmintonCoachApp() {
   useEffect(() => {
     saveLS('th_badminton_iosShortcutName', iosShortcutName);
   }, [iosShortcutName]);
+
+  /* ---------- Firebase 雲端同步 ---------- */
+  const [cloudUser, setCloudUser] = useState(null);
+  const [cloudStatus, setCloudStatus] = useState('未登入');
+  const cloudUserRef = useRef(null);
+  const cloudReadyRef = useRef(false);
+  const applyingRemoteRef = useRef(false);
+  const cloudMetaRef = useRef(loadLS('th_badminton_cloudMeta', {
+    updatedAt: 0,
+    hash: '',
+    hasSynced: false
+  }));
+  const cloudPayloadRef = useRef(null);
+  cloudPayloadRef.current = {
+    schedule,
+    students,
+    courseTypes,
+    courtPayers
+  };
+  const cloudHash = d => JSON.stringify(d);
+  const saveCloudMeta = m => {
+    cloudMetaRef.current = m;
+    saveLS('th_badminton_cloudMeta', m);
+  };
+  const cloudDocRef = () => window.firebase.firestore().collection('users').doc(cloudUserRef.current.uid).collection('data').doc('main');
+  const uploadToCloud = async () => {
+    if (!cloudUserRef.current) return;
+    const data = cloudPayloadRef.current;
+    const updatedAt = Date.now();
+    setCloudStatus('同步中…');
+    try {
+      await cloudDocRef().set({
+        ...data,
+        updatedAt
+      });
+      saveCloudMeta({
+        updatedAt,
+        hash: cloudHash(data),
+        hasSynced: true
+      });
+      setCloudStatus('已同步 ' + new Date(updatedAt).toLocaleTimeString('zh-HK', {
+        hour: '2-digit',
+        minute: '2-digit'
+      }));
+    } catch (e) {
+      console.warn('雲端上傳失敗', e);
+      setCloudStatus(navigator.onLine ? '同步失敗，稍後自動再試' : '離線，待有網絡自動同步');
+    }
+  };
+  const applyCloudData = (data, updatedAt) => {
+    applyingRemoteRef.current = true;
+    if (Array.isArray(data.schedule)) setSchedule(data.schedule);
+    if (Array.isArray(data.students)) setStudents(data.students.map(st => ({
+      isActive: true,
+      ...st
+    })));
+    if (Array.isArray(data.courseTypes)) setCourseTypes(data.courseTypes);
+    if (Array.isArray(data.courtPayers)) setCourtPayers(data.courtPayers);
+    saveCloudMeta({
+      updatedAt: updatedAt || Date.now(),
+      hash: cloudHash({
+        schedule: data.schedule,
+        students: data.students,
+        courseTypes: data.courseTypes,
+        courtPayers: data.courtPayers
+      }),
+      hasSynced: true
+    });
+    setCloudStatus('已同步 ' + new Date().toLocaleTimeString('zh-HK', {
+      hour: '2-digit',
+      minute: '2-digit'
+    }));
+    setTimeout(() => {
+      applyingRemoteRef.current = false;
+    }, 800);
+  };
+  useEffect(() => {
+    if (!window.firebase) {
+      setCloudStatus('雲端模組未載入（離線首次開啟）');
+      return;
+    }
+    if (!window.firebase.apps.length) {
+      window.firebase.initializeApp({
+        apiKey: "AIzaSyDxPBW8h6TTeCCov9pj4qldvI7ONFzXKJY",
+        authDomain: "th-badminton.firebaseapp.com",
+        projectId: "th-badminton",
+        storageBucket: "th-badminton.firebasestorage.app",
+        messagingSenderId: "241635108983",
+        appId: "1:241635108983:web:fc65bfafcc5e914ed23e72"
+      });
+    }
+    const auth = window.firebase.auth();
+    auth.getRedirectResult().catch(e => console.warn('登入轉跳結果', e));
+    let unsubDoc = null;
+    const unsubAuth = auth.onAuthStateChanged(user => {
+      cloudUserRef.current = user;
+      setCloudUser(user ? {
+        email: user.email,
+        uid: user.uid
+      } : null);
+      cloudReadyRef.current = false;
+      if (unsubDoc) {
+        unsubDoc();
+        unsubDoc = null;
+      }
+      if (!user) {
+        setCloudStatus('未登入');
+        return;
+      }
+      setCloudStatus('連接雲端中…');
+      let first = true;
+      unsubDoc = cloudDocRef().onSnapshot(snap => {
+        const local = cloudPayloadRef.current;
+        const localHash = cloudHash(local);
+        if (!snap.exists) {
+          cloudReadyRef.current = true;
+          if (first) uploadToCloud();
+          first = false;
+          return;
+        }
+        const data = snap.data();
+        const remote = {
+          schedule: data.schedule,
+          students: data.students,
+          courseTypes: data.courseTypes,
+          courtPayers: data.courtPayers
+        };
+        const remoteHash = cloudHash(remote);
+        const meta = cloudMetaRef.current;
+        if (first) {
+          first = false;
+          cloudReadyRef.current = true;
+          if (remoteHash === localHash) {
+            saveCloudMeta({
+              updatedAt: data.updatedAt || Date.now(),
+              hash: remoteHash,
+              hasSynced: true
+            });
+            setCloudStatus('已同步');
+          } else if (!meta.hasSynced) {
+            if (window.confirm('雲端已經有資料。\n\n撳「確定」：用雲端資料覆蓋呢部機（換新手機用呢個）\n撳「取消」：用呢部機資料覆蓋雲端')) {
+              applyCloudData(remote, data.updatedAt);
+            } else {
+              uploadToCloud();
+            }
+          } else if ((data.updatedAt || 0) > meta.updatedAt) {
+            applyCloudData(remote, data.updatedAt);
+          } else if (localHash !== meta.hash) {
+            uploadToCloud();
+          } else {
+            setCloudStatus('已同步');
+          }
+          return;
+        }
+        if (snap.metadata.hasPendingWrites) return;
+        if (remoteHash !== localHash && (data.updatedAt || 0) > cloudMetaRef.current.updatedAt) {
+          applyCloudData(remote, data.updatedAt);
+        }
+      }, e => {
+        console.warn('雲端監聽失敗', e);
+        setCloudStatus('連接雲端失敗');
+      });
+    });
+    return () => {
+      unsubAuth();
+      if (unsubDoc) unsubDoc();
+    };
+  }, []);
+  useEffect(() => {
+    if (!cloudUserRef.current || !cloudReadyRef.current || applyingRemoteRef.current) return;
+    if (cloudHash(cloudPayloadRef.current) === cloudMetaRef.current.hash) return;
+    const t = setTimeout(uploadToCloud, 1200);
+    return () => clearTimeout(t);
+  }, [schedule, students, courseTypes, courtPayers]);
+  const handleCloudLogin = async () => {
+    if (!window.firebase) {
+      alert('雲端模組未載入，請連接網絡後重新開啟 app 再試。');
+      return;
+    }
+    const provider = new window.firebase.auth.GoogleAuthProvider();
+    try {
+      await window.firebase.auth().signInWithPopup(provider);
+    } catch (e) {
+      try {
+        await window.firebase.auth().signInWithRedirect(provider);
+      } catch (e2) {
+        alert('登入失敗：' + (e2.message || e2));
+      }
+    }
+  };
+  const handleCloudLogout = async () => {
+    if (!window.confirm('登出雲端？本機資料會保留，之後改嘅嘢唔會同步上雲。')) return;
+    await window.firebase.auth().signOut();
+  };
   const [syncNewLessonToIOS, setSyncNewLessonToIOS] = useState(true);
   const [syncEditLessonToIOS, setSyncEditLessonToIOS] = useState(true);
   const [showAddModal, setShowAddModal] = useState(false);
@@ -4834,6 +5031,71 @@ function BadmintonCoachApp() {
       cursor: 'pointer'
     }
   }, icons.trash, " 測試刪除"))), /*#__PURE__*/React.createElement("div", {
+    style: cardStyle
+  }, /*#__PURE__*/React.createElement("h3", {
+    style: {
+      margin: '0 0 12px 0',
+      fontSize: '16px',
+      fontWeight: '700'
+    }
+  }, "☁️ 雲端同步 (Firebase)"), /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: '12px',
+      color: theme.textSecondary,
+      marginBottom: '10px'
+    }
+  }, cloudUser ? '已登入：' + cloudUser.email : '登入後，課表、學員、課程種類會自動同步上雲，換手機登入返就拎得返。'), /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: '14px',
+      fontWeight: '700',
+      color: theme.textPrimary,
+      marginBottom: '12px'
+    }
+  }, "狀態：", cloudStatus), cloudUser ? /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      gap: '8px'
+    }
+  }, /*#__PURE__*/React.createElement("button", {
+    onClick: uploadToCloud,
+    style: {
+      flex: 1,
+      padding: '12px',
+      backgroundColor: '#0071e3',
+      color: '#fff',
+      border: 'none',
+      borderRadius: '12px',
+      fontWeight: '700',
+      fontSize: '14px',
+      cursor: 'pointer'
+    }
+  }, "立即同步"), /*#__PURE__*/React.createElement("button", {
+    onClick: handleCloudLogout,
+    style: {
+      flex: 1,
+      padding: '12px',
+      backgroundColor: '#86868b',
+      color: '#fff',
+      border: 'none',
+      borderRadius: '12px',
+      fontWeight: '700',
+      fontSize: '14px',
+      cursor: 'pointer'
+    }
+  }, "登出")) : /*#__PURE__*/React.createElement("button", {
+    onClick: handleCloudLogin,
+    style: {
+      width: '100%',
+      padding: '12px',
+      backgroundColor: '#0071e3',
+      color: '#fff',
+      border: 'none',
+      borderRadius: '12px',
+      fontWeight: '700',
+      fontSize: '14px',
+      cursor: 'pointer'
+    }
+  }, "用 Google 登入開啟雲端同步")), /*#__PURE__*/React.createElement("div", {
     style: cardStyle
   }, /*#__PURE__*/React.createElement("h3", {
     style: {
