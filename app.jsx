@@ -168,7 +168,7 @@ const { useState, useEffect, useRef, useLayoutEffect, useMemo } = React;
     );
 
     function BadmintonCoachApp() {
-      const APP_VERSION = "v5.3.2";
+      const APP_VERSION = "v5.3.3";
       const LAST_UPDATED = "2026-12-30";
 
       const getRealTodayString = () => {
@@ -1607,8 +1607,7 @@ const { useState, useEffect, useRef, useLayoutEffect, useMemo } = React;
             position: 'fixed', top: 0, left: 0, right: 0,
             height: 'calc(44px + env(safe-area-inset-top, 0px))',
             paddingTop: 'env(safe-area-inset-top, 0px)',
-            backgroundColor: isDarkMode ? 'rgba(18, 18, 18, 0.8)' : 'rgba(245, 245, 247, 0.8)',
-            backdropFilter: 'blur(20px)', WebkitBackdropFilter: 'blur(20px)',
+            backgroundColor: isDarkMode ? '#121212' : '#f5f5f7',
             borderBottom: `1px solid ${theme.border}`,
             display: 'flex', alignItems: 'center', justifyContent: 'center',
             zIndex: 1500,
@@ -1624,8 +1623,6 @@ const { useState, useEffect, useRef, useLayoutEffect, useMemo } = React;
             <h1 style={{
               margin: 0, fontSize: '28px', fontWeight: '700', color: theme.textPrimary, letterSpacing: '-0.8px',
               opacity: scrolled ? 0 : 1,
-              transform: scrolled ? 'translateY(-6px)' : 'translateY(0)',
-              transition: 'opacity 0.2s ease-out, transform 0.2s ease-out',
               pointerEvents: scrolled ? 'none' : 'auto'
             }}>
               {currentTabObj.title}
@@ -3331,8 +3328,7 @@ const { useState, useEffect, useRef, useLayoutEffect, useMemo } = React;
             ref={navContainerRef}
             style={{
               position: 'fixed', bottom: 0, left: 0, right: 0,
-              backgroundColor: isDarkMode ? 'rgba(30, 30, 30, 0.85)' : 'rgba(255, 255, 255, 0.88)',
-              backdropFilter: 'blur(20px)', WebkitBackdropFilter: 'blur(20px)',
+              backgroundColor: isDarkMode ? '#1e1e1e' : '#ffffff',
               borderTop: `1px solid ${isDarkMode ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.08)'}`,
               display: 'flex', justifyContent: 'space-around', alignItems: 'center',
               paddingTop: '8px', paddingBottom: 'calc(8px + env(safe-area-inset-bottom, 12px))',
@@ -3370,8 +3366,6 @@ const { useState, useEffect, useRef, useLayoutEffect, useMemo } = React;
                     transition: 'color 0.3s'
                   }}>
                   <div style={{
-                    transform: isActive ? 'scale(1.15)' : 'scale(1)',
-                    transition: 'transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275)',
                     display: 'flex', alignItems: 'center', justifyContent: 'center'
                   }}>
                     {icons[tab.icon]}
