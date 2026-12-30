@@ -168,7 +168,7 @@ const { useState, useEffect, useRef, useLayoutEffect, useMemo } = React;
     );
 
     function BadmintonCoachApp() {
-      const APP_VERSION = "v5.3.3";
+      const APP_VERSION = "v5.3.4";
       const LAST_UPDATED = "2026-12-30";
 
       const getRealTodayString = () => {
@@ -1595,34 +1595,40 @@ const { useState, useEffect, useRef, useLayoutEffect, useMemo } = React;
       return (
         <div style={{
           maxWidth: '480px', margin: '0 auto',
-          paddingTop: 'calc(2px + env(safe-area-inset-top, 0px))',
+          paddingTop: 'calc(5px + env(safe-area-inset-top, 0px))',
           paddingLeft: '16px', paddingRight: '16px',
           paddingBottom: 'calc(100px + env(safe-area-inset-bottom, 20px))',
           fontFamily: '-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", sans-serif',
           backgroundColor: theme.bg, color: theme.textPrimary, minHeight: '100vh', boxSizing: 'border-box',
           transition: 'background-color 0.2s, color 0.2s'
         }}>
-          {scrolled && (
           <div style={{
             position: 'fixed', top: 0, left: 0, right: 0,
             height: 'calc(44px + env(safe-area-inset-top, 0px))',
             paddingTop: 'env(safe-area-inset-top, 0px)',
-            backgroundColor: isDarkMode ? '#121212' : '#f5f5f7',
+            backgroundColor: isDarkMode ? 'rgba(18, 18, 18, 0.8)' : 'rgba(245, 245, 247, 0.8)',
+            backdropFilter: scrolled ? 'blur(8px)' : 'none', WebkitBackdropFilter: scrolled ? 'blur(8px)' : 'none',
+            visibility: scrolled ? 'visible' : 'hidden',
             borderBottom: `1px solid ${theme.border}`,
             display: 'flex', alignItems: 'center', justifyContent: 'center',
             zIndex: 1500,
+            opacity: scrolled ? 1 : 0,
+            pointerEvents: scrolled ? 'auto' : 'none',
+            transform: scrolled ? 'translateY(0)' : 'translateY(-10px)',
+            transition: 'opacity 0.25s ease-out, transform 0.25s ease-out, visibility 0.25s',
             maxWidth: '480px', margin: '0 auto', boxSizing: 'border-box'
           }}>
             <span style={{ fontSize: '16px', fontWeight: '700', color: theme.textPrimary, letterSpacing: '-0.3px' }}>
               {currentTabObj.title}
             </span>
           </div>
-          )}
 
           <header style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: '12px', position: 'relative', zIndex: 1100, minHeight: '38px' }}>
             <h1 style={{
               margin: 0, fontSize: '28px', fontWeight: '700', color: theme.textPrimary, letterSpacing: '-0.8px',
               opacity: scrolled ? 0 : 1,
+              transform: scrolled ? 'translateY(-6px)' : 'translateY(0)',
+              transition: 'opacity 0.2s ease-out, transform 0.2s ease-out',
               pointerEvents: scrolled ? 'none' : 'auto'
             }}>
               {currentTabObj.title}
@@ -3328,7 +3334,8 @@ const { useState, useEffect, useRef, useLayoutEffect, useMemo } = React;
             ref={navContainerRef}
             style={{
               position: 'fixed', bottom: 0, left: 0, right: 0,
-              backgroundColor: isDarkMode ? '#1e1e1e' : '#ffffff',
+              backgroundColor: isDarkMode ? 'rgba(30, 30, 30, 0.85)' : 'rgba(255, 255, 255, 0.88)',
+              backdropFilter: 'blur(8px)', WebkitBackdropFilter: 'blur(8px)',
               borderTop: `1px solid ${isDarkMode ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.08)'}`,
               display: 'flex', justifyContent: 'space-around', alignItems: 'center',
               paddingTop: '8px', paddingBottom: 'calc(8px + env(safe-area-inset-bottom, 12px))',
@@ -3366,6 +3373,8 @@ const { useState, useEffect, useRef, useLayoutEffect, useMemo } = React;
                     transition: 'color 0.3s'
                   }}>
                   <div style={{
+                    transform: isActive ? 'scale(1.15)' : 'scale(1)',
+                    transition: 'transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275)',
                     display: 'flex', alignItems: 'center', justifyContent: 'center'
                   }}>
                     {icons[tab.icon]}
