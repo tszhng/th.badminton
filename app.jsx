@@ -168,7 +168,7 @@ const { useState, useEffect, useRef, useLayoutEffect, useMemo } = React;
     );
 
     function BadmintonCoachApp() {
-      const APP_VERSION = "v5.3.1";
+      const APP_VERSION = "v5.3.2";
       const LAST_UPDATED = "2026-12-30";
 
       const getRealTodayString = () => {
@@ -1602,26 +1602,23 @@ const { useState, useEffect, useRef, useLayoutEffect, useMemo } = React;
           backgroundColor: theme.bg, color: theme.textPrimary, minHeight: '100vh', boxSizing: 'border-box',
           transition: 'background-color 0.2s, color 0.2s'
         }}>
+          {scrolled && (
           <div style={{
             position: 'fixed', top: 0, left: 0, right: 0,
             height: 'calc(44px + env(safe-area-inset-top, 0px))',
             paddingTop: 'env(safe-area-inset-top, 0px)',
             backgroundColor: isDarkMode ? 'rgba(18, 18, 18, 0.8)' : 'rgba(245, 245, 247, 0.8)',
-            backdropFilter: scrolled ? 'blur(20px)' : 'none', WebkitBackdropFilter: scrolled ? 'blur(20px)' : 'none',
-            visibility: scrolled ? 'visible' : 'hidden',
+            backdropFilter: 'blur(20px)', WebkitBackdropFilter: 'blur(20px)',
             borderBottom: `1px solid ${theme.border}`,
             display: 'flex', alignItems: 'center', justifyContent: 'center',
             zIndex: 1500,
-            opacity: scrolled ? 1 : 0,
-            pointerEvents: scrolled ? 'auto' : 'none',
-            transform: scrolled ? 'translateY(0)' : 'translateY(-10px)',
-            transition: 'opacity 0.25s ease-out, transform 0.25s ease-out, visibility 0.25s',
             maxWidth: '480px', margin: '0 auto', boxSizing: 'border-box'
           }}>
             <span style={{ fontSize: '16px', fontWeight: '700', color: theme.textPrimary, letterSpacing: '-0.3px' }}>
               {currentTabObj.title}
             </span>
           </div>
+          )}
 
           <header style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: '12px', position: 'relative', zIndex: 1100, minHeight: '38px' }}>
             <h1 style={{
