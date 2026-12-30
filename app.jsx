@@ -168,7 +168,7 @@ const { useState, useEffect, useRef, useLayoutEffect, useMemo } = React;
     );
 
     function BadmintonCoachApp() {
-      const APP_VERSION = "v5.3.0";
+      const APP_VERSION = "v5.3.1";
       const LAST_UPDATED = "2026-12-30";
 
       const getRealTodayString = () => {
@@ -217,7 +217,6 @@ const { useState, useEffect, useRef, useLayoutEffect, useMemo } = React;
       const [scheduleMonth, setScheduleMonth] = useState(getMonthString(todayStr));
       const [revenueMonth, setRevenueMonth] = useState(getMonthString(todayStr));
 
-      const [calendarViewMode, setCalendarViewMode] = useState('month');
       
       const [showScheduleAmount, setShowScheduleAmount] = useState(false);
       
@@ -255,8 +254,7 @@ const { useState, useEffect, useRef, useLayoutEffect, useMemo } = React;
           setTodayStr(realToday);
           setSelectedDate(realToday);
           setScheduleMonth(getMonthString(realToday));
-          setCalendarViewMode('month');
-        }
+          }
         if (activeTab !== 'students') {
           setActiveStudentDetail(null);
           setIsEditingDetail(false);
@@ -297,22 +295,9 @@ const { useState, useEffect, useRef, useLayoutEffect, useMemo } = React;
         return () => window.removeEventListener('resize', updateCapsulePosition);
       }, [activeTab]);
 
-      const weekDateRefs = useRef({});
-
-      const scrollToDateInWeek = (dateStr) => {
-        if (weekDateRefs.current[dateStr]) {
-          weekDateRefs.current[dateStr].scrollIntoView({
-            behavior: 'smooth',
-            inline: 'center',
-            block: 'nearest'
-          });
-        }
-      };
-
       const selectDate = (dateStr) => {
         setSelectedDate(dateStr);
         setScheduleMonth(getMonthString(dateStr));
-        scrollToDateInWeek(dateStr);
       };
 
       const handleGoToday = () => {
@@ -320,24 +305,7 @@ const { useState, useEffect, useRef, useLayoutEffect, useMemo } = React;
         setTodayStr(realToday);
         setSelectedDate(realToday);
         setScheduleMonth(getMonthString(realToday));
-        scrollToDateInWeek(realToday);
       };
-
-      const switchView = (mode) => {
-        setCalendarViewMode(mode);
-        const realToday = getRealTodayString();
-        setTodayStr(realToday);
-        selectDate(realToday);
-      };
-
-      useEffect(() => {
-        if (calendarViewMode === 'week') {
-          const timer = setTimeout(() => {
-            scrollToDateInWeek(selectedDate);
-          }, 60);
-          return () => clearTimeout(timer);
-        }
-      }, [calendarViewMode, selectedDate]);
 
       const changeMonthByOffset = (offset) => {
         const [y, m] = scheduleMonth.split('-').map(Number);
@@ -736,21 +704,6 @@ const { useState, useEffect, useRef, useLayoutEffect, useMemo } = React;
         window.open(`https://wa.me/${cleanPhone}`, '_blank');
       };
 
-      const extendedDays = useMemo(() => {
-        const days = [];
-        const [y, m, d] = todayStr.split('-').map(Number);
-        for (let i = 0; i < 75; i++) {
-          const cur = new Date(y, m - 1, (d - 30) + i);
-          const cy = cur.getFullYear();
-          const cm = String(cur.getMonth() + 1).padStart(2, '0');
-          const dayNum = String(cur.getDate()).padStart(2, '0');
-          const formatted = `${cy}-${cm}-${dayNum}`;
-          const weekNames = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
-          days.push({ dateStr: formatted, dayNum: Number(dayNum), weekName: weekNames[cur.getDay()] });
-        }
-        return days;
-      }, [todayStr]);
-
       const getFull6WeeksGrid = (yearMonth) => {
         const [year, month] = yearMonth.split('-').map(Number);
         const firstDayIndex = new Date(year, month - 1, 1).getDay();
@@ -939,7 +892,6 @@ const { useState, useEffect, useRef, useLayoutEffect, useMemo } = React;
           `------------------------------`,
           `💳 *收款方式小計*：`,
           `FPS: HK$${paymentMethodStats.FPS.toFixed(0)} | PayMe: HK$${paymentMethodStats.PayMe.toFixed(0)}`,
-          `現金: HK$${paymentMethodStats.現金.toFixed(0)} | 轉帳: HK$${paymentMethodStats.銀行轉帳.toFixed(0)}`,
           `------------------------------`,
           `⚠️ *未收學費名單 (${unpaidDetails.length} 筆)*：`,
           unpaidDetails.length > 0 ? unpaidDetails.join('\n') : '全月學費已收齊！🎉'
@@ -1222,7 +1174,7 @@ const { useState, useEffect, useRef, useLayoutEffect, useMemo } = React;
         const payload = {
           action,
           id: lessonTag,
-          title: `🏸 ${item.courseName} (${studentsList.length}/${item.maxCapacity}人)`,
+          title: `🏸 ${item.courseName} · ${studentListStr}`,
           start: `${item.date} ${item.startTime || item.time || '00:00'}`,
           end: `${item.date} ${item.endTime || item.startTime || '00:00'}`,
           location: item.court || '體育館',
@@ -1258,7 +1210,7 @@ const { useState, useEffect, useRef, useLayoutEffect, useMemo } = React;
           'PRODID:-//TH.badminton App//EN',
           'CALSCALE:GREGORIAN',
           'BEGIN:VEVENT',
-          `SUMMARY:${escapeICS('🏸 ' + item.courseName + ' (' + studentsList.length + '/' + item.maxCapacity + '人)')}`,
+          `SUMMARY:${escapeICS('🏸 ' + item.courseName + ' · ' + studentListStr)}`,
           `DESCRIPTION:${escapeICS('學員：' + studentListStr + '\n計費模式：' + (item.feeMode === 'per_person' ? '每人學費' : '整堂學費') + '\n課堂費：HK$' + item.coachFee + '\n場地費：HK$' + item.courtFee + '\n預計總學費：HK$' + totalFee)}`,
           `LOCATION:${escapeICS(item.court || '體育館')}`,
           `DTSTART;TZID=Asia/Hong_Kong:${startDT}`,
@@ -1457,67 +1409,6 @@ const { useState, useEffect, useRef, useLayoutEffect, useMemo } = React;
 
       const formatAmount = (num) => showAmount ? `$${Number(num).toFixed(0)}` : '****';
 
-      const renderWeek = () => {
-        return (
-          <div className="no-scrollbar" style={{ display: 'flex', overflowX: 'auto', gap: '8px', paddingBottom: '4px', scrollBehavior: 'smooth' }}>
-            {extendedDays.map(({ dateStr, dayNum, weekName }) => {
-              const isSelected = dateStr === selectedDate;
-              const isToday = dateStr === realTodayStr;
-              const isWithin7Days = next7DaysSet.has(dateStr);
-              const isSeventhDay = dateStr === seventhDayStr;
-              const hasLesson = schedule.some(s => s.date === dateStr);
-
-              let bgColor = isDarkMode ? '#1e1e1e' : '#ffffff';
-              let textColor = theme.textPrimary;
-              let subColor = theme.textSecondary;
-
-              if (isSelected) {
-                bgColor = '#0071e3'; textColor = '#ffffff'; subColor = 'rgba(255,255,255,0.85)';
-              } else if (isToday) {
-                textColor = '#ff3b30'; subColor = '#ff3b30';
-              } else if (isSeventhDay) {
-                bgColor = isDarkMode ? '#3d2612' : '#fff3e0'; textColor = '#d97706'; subColor = '#d97706';
-              } else if (isWithin7Days) {
-                bgColor = isDarkMode ? '#241b12' : '#fdf8f2'; textColor = isDarkMode ? '#f6ad55' : '#b45309'; subColor = '#d97706';
-              }
-
-              let borderStyle = `1px solid ${theme.border}`;
-              if (isSelected) borderStyle = '1px solid #0071e3';
-              else if (isToday) borderStyle = '1.5px solid #ff3b30';
-              else if (isSeventhDay) borderStyle = '1.5px solid #d97706';
-              else if (isWithin7Days) borderStyle = '1px solid #f6ad55';
-
-              return (
-                <div
-                  key={dateStr}
-                  ref={el => weekDateRefs.current[dateStr] = el}
-                  onClick={() => selectDate(dateStr)}
-                  style={{
-                    flexShrink: 0, width: '52px', height: '72px', borderRadius: '16px',
-                    backgroundColor: bgColor, color: textColor,
-                    display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
-                    cursor: 'pointer',
-                    boxShadow: isSelected ? '0 4px 12px rgba(0, 113, 227, 0.25)' : theme.shadow,
-                    border: borderStyle,
-                    transition: 'all 0.25s cubic-bezier(0.25, 1, 0.5, 1)',
-                    position: 'relative', userSelect: 'none'
-                  }}>
-                  <span style={{ fontSize: '12px', fontWeight: '700', color: subColor, textTransform: 'uppercase' }}>{weekName}</span>
-                  <span style={{ fontSize: '20px', fontWeight: '700', marginTop: '2px' }}>{dayNum}</span>
-                  {hasLesson && (
-                    <div style={{
-                      width: '5px', height: '5px', borderRadius: '50%',
-                      backgroundColor: isSelected ? '#ffffff' : '#0071e3',
-                      position: 'absolute', bottom: '6px'
-                    }} />
-                  )}
-                </div>
-              );
-            })}
-          </div>
-        );
-      };
-
       const renderMonth = () => {
         return (
           <div
@@ -1641,52 +1532,57 @@ const { useState, useEffect, useRef, useLayoutEffect, useMemo } = React;
                     onClick={() => setSelectedLessonModal(item)}
                     style={{
                       ...cardStyle,
+                      padding: '12px', borderRadius: '16px', marginBottom: '8px',
                       borderLeft: overlapped ? '5px solid #ff3b30' : '5px solid #0071e3',
                       border: overlapped ? '1.5px solid #ff3b30' : `1px solid ${theme.border}`,
                       backgroundColor: overlapped ? (isDarkMode ? '#3a1c1c' : '#fff2f2') : theme.cardBg,
                       cursor: 'pointer', userSelect: 'none', position: 'relative'
                     }}>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                      <strong style={{ fontSize: '16px', fontWeight: '700', color: overlapped ? '#ff3b30' : theme.textPrimary, display: 'flex', alignItems: 'center', gap: '6px' }}>
-                        {icons.shuttlecock} {item.courseName}
-                      </strong>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
+                      <div style={{ fontSize: '16px', color: overlapped ? '#ff3b30' : theme.textPrimary, display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap', minWidth: 0 }}>
+                        {icons.shuttlecock}
+                        <strong style={{ fontWeight: '700' }}>{item.courseName}</strong>
+                        {studentsList.length > 0 ? (
+                          <span style={{ fontSize: '14px', color: theme.textPrimary }}>
+                            <span style={{ color: theme.textMuted }}>· </span>
+                            {studentsList.map(st => (
+                              <span key={st.name} style={{ marginRight: '8px', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                                <span style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: st.isPaid ? '#34c759' : '#ff3b30', display: 'inline-block' }}></span>
+                                {st.name}
+                              </span>
+                            ))}
+                          </span>
+                        ) : (
+                          <span style={{ fontSize: '14px', color: theme.textMuted }}>· 尚無學員</span>
+                        )}
                         {overlapped && (
-                          <span style={{ fontSize: '12px', backgroundColor: '#ff3b30', color: '#fff', padding: '2px 6px', borderRadius: '8px', fontWeight: 'bold', display: 'flex', alignItems: 'center', gap: '3px' }}>
+                          <span style={{ fontSize: '12px', backgroundColor: '#ff3b30', color: '#fff', padding: '2px 6px', borderRadius: '8px', fontWeight: 'bold', display: 'inline-flex', alignItems: 'center', gap: '3px' }}>
                             {icons.warning} 時間重疊
                           </span>
                         )}
-                        <span style={{ fontSize: '14px', fontWeight: '700', color: isDarkMode ? '#30d158' : '#34c759' }}>
-                          {showScheduleAmount ? `HK$ ${totalFee}` : 'HK$ ****'}
-                        </span>
                       </div>
+                      <span style={{ fontSize: '14px', fontWeight: '700', color: isDarkMode ? '#30d158' : '#34c759', whiteSpace: 'nowrap' }}>
+                        {showScheduleAmount ? `HK$ ${totalFee}` : 'HK$ ****'}
+                      </span>
                     </div>
 
-                    <div style={{ fontSize: '14px', color: theme.textSecondary, margin: '8px 0', lineHeight: '1.5' }}>
-                      <div>{icons.calendar} <strong>{item.startTime || item.time}{item.endTime ? ` - ${item.endTime}` : ''}</strong></div>
-                      <div>{icons.location} {item.court || '體育館'}</div>
-                    </div>
-
-                    <div style={{ fontSize: '14px', color: theme.textPrimary, marginTop: '10px', paddingTop: '8px', borderTop: `1px solid ${theme.border}` }}>
-                      <strong>學員：</strong> {studentsList.length > 0 ? studentsList.map(s => (
-                        <span key={s.name} style={{ marginRight: '10px', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
-                          <span style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: s.isPaid ? '#34c759' : '#ff3b30', display: 'inline-block' }}></span>
-                          {s.name}
-                        </span>
-                      )) : '尚無學員報名'}
-                    </div>
-
-                    <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '8px', marginTop: '12px' }}>
-                      <button
-                        onClick={(e) => { e.stopPropagation(); syncToIOSShortcut(item, true); }}
-                        style={{ display: 'flex', alignItems: 'center', gap: '4px', padding: '6px 12px', backgroundColor: '#e0f2fe', color: '#0284c7', border: 'none', borderRadius: '12px', fontSize: '12px', fontWeight: '700', cursor: 'pointer' }}>
-                        {icons.calendarPlus} 同步日曆
-                      </button>
-                      <button
-                        onClick={(e) => { e.stopPropagation(); handleCancelLesson(item.id); }}
-                        style={{ display: 'flex', alignItems: 'center', gap: '4px', padding: '6px 12px', backgroundColor: '#fee2e2', color: '#dc2626', border: 'none', borderRadius: '12px', fontSize: '12px', fontWeight: '700', cursor: 'pointer' }}>
-                        {icons.xCircle} 取消
-                      </button>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px', marginTop: '6px' }}>
+                      <div style={{ fontSize: '14px', color: theme.textSecondary, minWidth: 0 }}>
+                        <strong style={{ color: theme.textPrimary }}>{item.startTime || item.time}{item.endTime ? `–${item.endTime}` : ''}</strong>
+                        <span> · {item.court || '體育館'}</span>
+                      </div>
+                      <div style={{ display: 'flex', gap: '6px', flexShrink: 0 }}>
+                        <button
+                          onClick={(e) => { e.stopPropagation(); syncToIOSShortcut(item, true); }}
+                          style={{ display: 'flex', alignItems: 'center', gap: '4px', padding: '5px 10px', backgroundColor: '#e0f2fe', color: '#0284c7', border: 'none', borderRadius: '8px', fontSize: '12px', fontWeight: '700', cursor: 'pointer' }}>
+                          {icons.calendarPlus} 同步
+                        </button>
+                        <button
+                          onClick={(e) => { e.stopPropagation(); handleCancelLesson(item.id); }}
+                          style={{ display: 'flex', alignItems: 'center', gap: '4px', padding: '5px 10px', backgroundColor: '#fee2e2', color: '#dc2626', border: 'none', borderRadius: '8px', fontSize: '12px', fontWeight: '700', cursor: 'pointer' }}>
+                          {icons.xCircle} 取消
+                        </button>
+                      </div>
                     </div>
                   </div>
                 );
@@ -1699,7 +1595,7 @@ const { useState, useEffect, useRef, useLayoutEffect, useMemo } = React;
       return (
         <div style={{
           maxWidth: '480px', margin: '0 auto',
-          paddingTop: 'calc(10px + env(safe-area-inset-top, 10px))',
+          paddingTop: 'calc(2px + env(safe-area-inset-top, 0px))',
           paddingLeft: '16px', paddingRight: '16px',
           paddingBottom: 'calc(100px + env(safe-area-inset-bottom, 20px))',
           fontFamily: '-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", sans-serif',
@@ -1711,14 +1607,15 @@ const { useState, useEffect, useRef, useLayoutEffect, useMemo } = React;
             height: 'calc(44px + env(safe-area-inset-top, 0px))',
             paddingTop: 'env(safe-area-inset-top, 0px)',
             backgroundColor: isDarkMode ? 'rgba(18, 18, 18, 0.8)' : 'rgba(245, 245, 247, 0.8)',
-            backdropFilter: 'blur(20px)', WebkitBackdropFilter: 'blur(20px)',
+            backdropFilter: scrolled ? 'blur(20px)' : 'none', WebkitBackdropFilter: scrolled ? 'blur(20px)' : 'none',
+            visibility: scrolled ? 'visible' : 'hidden',
             borderBottom: `1px solid ${theme.border}`,
             display: 'flex', alignItems: 'center', justifyContent: 'center',
             zIndex: 1500,
             opacity: scrolled ? 1 : 0,
             pointerEvents: scrolled ? 'auto' : 'none',
             transform: scrolled ? 'translateY(0)' : 'translateY(-10px)',
-            transition: 'opacity 0.25s ease-out, transform 0.25s ease-out',
+            transition: 'opacity 0.25s ease-out, transform 0.25s ease-out, visibility 0.25s',
             maxWidth: '480px', margin: '0 auto', boxSizing: 'border-box'
           }}>
             <span style={{ fontSize: '16px', fontWeight: '700', color: theme.textPrimary, letterSpacing: '-0.3px' }}>
@@ -1726,7 +1623,7 @@ const { useState, useEffect, useRef, useLayoutEffect, useMemo } = React;
             </span>
           </div>
 
-          <header style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: '16px', position: 'relative', zIndex: 1100, minHeight: '38px' }}>
+          <header style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: '12px', position: 'relative', zIndex: 1100, minHeight: '38px' }}>
             <h1 style={{
               margin: 0, fontSize: '28px', fontWeight: '700', color: theme.textPrimary, letterSpacing: '-0.8px',
               opacity: scrolled ? 0 : 1,
@@ -1869,34 +1766,11 @@ const { useState, useEffect, useRef, useLayoutEffect, useMemo } = React;
                       今
                     </button>
 
-                    <div style={{
-                      backgroundColor: isDarkMode ? '#2c2c2e' : '#e3e3e8',
-                      borderRadius: '12px', padding: '2px', display: 'flex', position: 'relative', width: '110px', height: '28px', boxSizing: 'border-box'
-                    }}>
-                      <div style={{
-                        position: 'absolute', top: '2px', bottom: '2px',
-                        left: calendarViewMode === 'week' ? '2px' : 'calc(50% + 1px)',
-                        width: 'calc(50% - 3px)',
-                        backgroundColor: theme.cardBg, borderRadius: '12px',
-                        boxShadow: '0 2px 6px rgba(0,0,0,0.1)',
-                        transition: 'left 0.25s cubic-bezier(0.25, 1, 0.5, 1)'
-                      }} />
-                      <button
-                        onClick={() => switchView('week')}
-                        style={{ flex: 1, border: 'none', background: 'transparent', color: calendarViewMode === 'week' ? theme.textPrimary : theme.textSecondary, fontSize: '12px', fontWeight: '700', padding: '0', cursor: 'pointer', zIndex: 1, textAlign: 'center' }}>
-                        周
-                      </button>
-                      <button
-                        onClick={() => switchView('month')}
-                        style={{ flex: 1, border: 'none', background: 'transparent', color: calendarViewMode === 'month' ? theme.textPrimary : theme.textSecondary, fontSize: '12px', fontWeight: '700', padding: '0', cursor: 'pointer', zIndex: 1, textAlign: 'center' }}>
-                        月
-                      </button>
-                    </div>
                   </div>
                 </div>
 
                 <div style={{ marginBottom: '18px' }}>
-                  {calendarViewMode === 'week' ? renderWeek() : renderMonth()}
+                  {renderMonth()}
                 </div>
 
                 {renderTodo()}
@@ -1986,8 +1860,8 @@ const { useState, useEffect, useRef, useLayoutEffect, useMemo } = React;
                       <div style={{ fontSize: '12px', fontWeight: '700', color: theme.textSecondary, marginBottom: '8px', display: 'flex', alignItems: 'center', gap: '4px' }}>
                         {icons.money} 本月收款途徑對帳小計：
                       </div>
-                      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '6px', textAlign: 'center' }}>
-                        {['FPS', 'PayMe', '現金', '銀行轉帳'].map(m => (
+                      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '6px', textAlign: 'center' }}>
+                        {['FPS', 'PayMe'].map(m => (
                           <div key={m} style={{ backgroundColor: theme.inputBg, padding: '6px 4px', borderRadius: '12px' }}>
                             <div style={{ fontSize: '12px', color: theme.textMuted }}>{m}</div>
                             <div style={{ fontSize: '12px', fontWeight: '700', color: theme.textPrimary, marginTop: '2px' }}>

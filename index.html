@@ -301,7 +301,7 @@ const IOSToggle = ({
   }
 }));
 function BadmintonCoachApp() {
-  const APP_VERSION = "v5.3.0";
+  const APP_VERSION = "v5.3.1";
   const LAST_UPDATED = "2026-12-30";
   const getRealTodayString = () => {
     const now = new Date();
@@ -342,7 +342,6 @@ function BadmintonCoachApp() {
   const [selectedDate, setSelectedDate] = useState(todayStr);
   const [scheduleMonth, setScheduleMonth] = useState(getMonthString(todayStr));
   const [revenueMonth, setRevenueMonth] = useState(getMonthString(todayStr));
-  const [calendarViewMode, setCalendarViewMode] = useState('month');
   const [showScheduleAmount, setShowScheduleAmount] = useState(false);
   const [showAmount, setShowAmount] = useState(false);
   const [activeTab, setActiveTab] = useState('schedule');
@@ -377,7 +376,6 @@ function BadmintonCoachApp() {
       setTodayStr(realToday);
       setSelectedDate(realToday);
       setScheduleMonth(getMonthString(realToday));
-      setCalendarViewMode('month');
     }
     if (activeTab !== 'students') {
       setActiveStudentDetail(null);
@@ -435,42 +433,16 @@ function BadmintonCoachApp() {
     window.addEventListener('resize', updateCapsulePosition);
     return () => window.removeEventListener('resize', updateCapsulePosition);
   }, [activeTab]);
-  const weekDateRefs = useRef({});
-  const scrollToDateInWeek = dateStr => {
-    if (weekDateRefs.current[dateStr]) {
-      weekDateRefs.current[dateStr].scrollIntoView({
-        behavior: 'smooth',
-        inline: 'center',
-        block: 'nearest'
-      });
-    }
-  };
   const selectDate = dateStr => {
     setSelectedDate(dateStr);
     setScheduleMonth(getMonthString(dateStr));
-    scrollToDateInWeek(dateStr);
   };
   const handleGoToday = () => {
     const realToday = getRealTodayString();
     setTodayStr(realToday);
     setSelectedDate(realToday);
     setScheduleMonth(getMonthString(realToday));
-    scrollToDateInWeek(realToday);
   };
-  const switchView = mode => {
-    setCalendarViewMode(mode);
-    const realToday = getRealTodayString();
-    setTodayStr(realToday);
-    selectDate(realToday);
-  };
-  useEffect(() => {
-    if (calendarViewMode === 'week') {
-      const timer = setTimeout(() => {
-        scrollToDateInWeek(selectedDate);
-      }, 60);
-      return () => clearTimeout(timer);
-    }
-  }, [calendarViewMode, selectedDate]);
   const changeMonthByOffset = offset => {
     const [y, m] = scheduleMonth.split('-').map(Number);
     const nextD = new Date(y, m - 1 + offset, 1);
@@ -961,24 +933,6 @@ function BadmintonCoachApp() {
     if (cleanPhone.length === 8) cleanPhone = '852' + cleanPhone;
     window.open(`https://wa.me/${cleanPhone}`, '_blank');
   };
-  const extendedDays = useMemo(() => {
-    const days = [];
-    const [y, m, d] = todayStr.split('-').map(Number);
-    for (let i = 0; i < 75; i++) {
-      const cur = new Date(y, m - 1, d - 30 + i);
-      const cy = cur.getFullYear();
-      const cm = String(cur.getMonth() + 1).padStart(2, '0');
-      const dayNum = String(cur.getDate()).padStart(2, '0');
-      const formatted = `${cy}-${cm}-${dayNum}`;
-      const weekNames = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
-      days.push({
-        dateStr: formatted,
-        dayNum: Number(dayNum),
-        weekName: weekNames[cur.getDay()]
-      });
-    }
-    return days;
-  }, [todayStr]);
   const getFull6WeeksGrid = yearMonth => {
     const [year, month] = yearMonth.split('-').map(Number);
     const firstDayIndex = new Date(year, month - 1, 1).getDay();
@@ -1158,7 +1112,7 @@ function BadmintonCoachApp() {
         }
       });
     });
-    const lines = [`🏸 *TH BADMINTON 月度財務摘要 (${revenueMonth})*`, `------------------------------`, `📅 總堂數：${monthlySchedule.length} 堂`, `💰 預計收入：HK$${estimatedIncome.toFixed(0)}`, `💵 實收收入：HK$${totalIncome.toFixed(0)}`, `🏟️ 場地支出：HK$${totalExpense.toFixed(0)}`, `✨ 純利潤：HK$${netProfit.toFixed(0)}`, `------------------------------`, `💳 *收款方式小計*：`, `FPS: HK$${paymentMethodStats.FPS.toFixed(0)} | PayMe: HK$${paymentMethodStats.PayMe.toFixed(0)}`, `現金: HK$${paymentMethodStats.現金.toFixed(0)} | 轉帳: HK$${paymentMethodStats.銀行轉帳.toFixed(0)}`, `------------------------------`, `⚠️ *未收學費名單 (${unpaidDetails.length} 筆)*：`, unpaidDetails.length > 0 ? unpaidDetails.join('\n') : '全月學費已收齊！🎉'];
+    const lines = [`🏸 *TH BADMINTON 月度財務摘要 (${revenueMonth})*`, `------------------------------`, `📅 總堂數：${monthlySchedule.length} 堂`, `💰 預計收入：HK$${estimatedIncome.toFixed(0)}`, `💵 實收收入：HK$${totalIncome.toFixed(0)}`, `🏟️ 場地支出：HK$${totalExpense.toFixed(0)}`, `✨ 純利潤：HK$${netProfit.toFixed(0)}`, `------------------------------`, `💳 *收款方式小計*：`, `FPS: HK$${paymentMethodStats.FPS.toFixed(0)} | PayMe: HK$${paymentMethodStats.PayMe.toFixed(0)}`, `------------------------------`, `⚠️ *未收學費名單 (${unpaidDetails.length} 筆)*：`, unpaidDetails.length > 0 ? unpaidDetails.join('\n') : '全月學費已收齊！🎉'];
     const text = lines.join('\n');
     navigator.clipboard.writeText(text).then(() => {
       alert('已成功複製 WhatsApp 摘要！可直接貼上發送或備忘。');
@@ -1430,7 +1384,7 @@ function BadmintonCoachApp() {
     const payload = {
       action,
       id: lessonTag,
-      title: `🏸 ${item.courseName} (${studentsList.length}/${item.maxCapacity}人)`,
+      title: `🏸 ${item.courseName} · ${studentListStr}`,
       start: `${item.date} ${item.startTime || item.time || '00:00'}`,
       end: `${item.date} ${item.endTime || item.startTime || '00:00'}`,
       location: item.court || '體育館',
@@ -1450,7 +1404,7 @@ function BadmintonCoachApp() {
     const studentListStr = studentsList.map(s => s.name).join('、') || '尚無學員';
     const totalFee = calculateTotalFee(item);
     const escapeICS = s => String(s || '').replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
-    const icsContent = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//TH.badminton App//EN', 'CALSCALE:GREGORIAN', 'BEGIN:VEVENT', `SUMMARY:${escapeICS('🏸 ' + item.courseName + ' (' + studentsList.length + '/' + item.maxCapacity + '人)')}`, `DESCRIPTION:${escapeICS('學員：' + studentListStr + '\n計費模式：' + (item.feeMode === 'per_person' ? '每人學費' : '整堂學費') + '\n課堂費：HK$' + item.coachFee + '\n場地費：HK$' + item.courtFee + '\n預計總學費：HK$' + totalFee)}`, `LOCATION:${escapeICS(item.court || '體育館')}`, `DTSTART;TZID=Asia/Hong_Kong:${startDT}`, `DTEND;TZID=Asia/Hong_Kong:${endDT}`, 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+    const icsContent = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//TH.badminton App//EN', 'CALSCALE:GREGORIAN', 'BEGIN:VEVENT', `SUMMARY:${escapeICS('🏸 ' + item.courseName + ' · ' + studentListStr)}`, `DESCRIPTION:${escapeICS('學員：' + studentListStr + '\n計費模式：' + (item.feeMode === 'per_person' ? '每人學費' : '整堂學費') + '\n課堂費：HK$' + item.coachFee + '\n場地費：HK$' + item.courtFee + '\n預計總學費：HK$' + totalFee)}`, `LOCATION:${escapeICS(item.court || '體育館')}`, `DTSTART;TZID=Asia/Hong_Kong:${startDT}`, `DTEND;TZID=Asia/Hong_Kong:${endDT}`, 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
     const blob = new Blob([icsContent], {
       type: 'text/calendar;charset=utf-8'
     });
@@ -2172,94 +2126,6 @@ function BadmintonCoachApp() {
     cursor: 'pointer'
   };
   const formatAmount = num => showAmount ? `$${Number(num).toFixed(0)}` : '****';
-  const renderWeek = () => {
-    return /*#__PURE__*/React.createElement("div", {
-      className: "no-scrollbar",
-      style: {
-        display: 'flex',
-        overflowX: 'auto',
-        gap: '8px',
-        paddingBottom: '4px',
-        scrollBehavior: 'smooth'
-      }
-    }, extendedDays.map(({
-      dateStr,
-      dayNum,
-      weekName
-    }) => {
-      const isSelected = dateStr === selectedDate;
-      const isToday = dateStr === realTodayStr;
-      const isWithin7Days = next7DaysSet.has(dateStr);
-      const isSeventhDay = dateStr === seventhDayStr;
-      const hasLesson = schedule.some(s => s.date === dateStr);
-      let bgColor = isDarkMode ? '#1e1e1e' : '#ffffff';
-      let textColor = theme.textPrimary;
-      let subColor = theme.textSecondary;
-      if (isSelected) {
-        bgColor = '#0071e3';
-        textColor = '#ffffff';
-        subColor = 'rgba(255,255,255,0.85)';
-      } else if (isToday) {
-        textColor = '#ff3b30';
-        subColor = '#ff3b30';
-      } else if (isSeventhDay) {
-        bgColor = isDarkMode ? '#3d2612' : '#fff3e0';
-        textColor = '#d97706';
-        subColor = '#d97706';
-      } else if (isWithin7Days) {
-        bgColor = isDarkMode ? '#241b12' : '#fdf8f2';
-        textColor = isDarkMode ? '#f6ad55' : '#b45309';
-        subColor = '#d97706';
-      }
-      let borderStyle = `1px solid ${theme.border}`;
-      if (isSelected) borderStyle = '1px solid #0071e3';else if (isToday) borderStyle = '1.5px solid #ff3b30';else if (isSeventhDay) borderStyle = '1.5px solid #d97706';else if (isWithin7Days) borderStyle = '1px solid #f6ad55';
-      return /*#__PURE__*/React.createElement("div", {
-        key: dateStr,
-        ref: el => weekDateRefs.current[dateStr] = el,
-        onClick: () => selectDate(dateStr),
-        style: {
-          flexShrink: 0,
-          width: '52px',
-          height: '72px',
-          borderRadius: '16px',
-          backgroundColor: bgColor,
-          color: textColor,
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'center',
-          justifyContent: 'center',
-          cursor: 'pointer',
-          boxShadow: isSelected ? '0 4px 12px rgba(0, 113, 227, 0.25)' : theme.shadow,
-          border: borderStyle,
-          transition: 'all 0.25s cubic-bezier(0.25, 1, 0.5, 1)',
-          position: 'relative',
-          userSelect: 'none'
-        }
-      }, /*#__PURE__*/React.createElement("span", {
-        style: {
-          fontSize: '12px',
-          fontWeight: '700',
-          color: subColor,
-          textTransform: 'uppercase'
-        }
-      }, weekName), /*#__PURE__*/React.createElement("span", {
-        style: {
-          fontSize: '20px',
-          fontWeight: '700',
-          marginTop: '2px'
-        }
-      }, dayNum), hasLesson && /*#__PURE__*/React.createElement("div", {
-        style: {
-          width: '5px',
-          height: '5px',
-          borderRadius: '50%',
-          backgroundColor: isSelected ? '#ffffff' : '#0071e3',
-          position: 'absolute',
-          bottom: '6px'
-        }
-      }));
-    }));
-  };
   const renderMonth = () => {
     return /*#__PURE__*/React.createElement("div", {
       onTouchStart: handleMonthTouchStart,
@@ -2445,6 +2311,9 @@ function BadmintonCoachApp() {
         onClick: () => setSelectedLessonModal(item),
         style: {
           ...cardStyle,
+          padding: '12px',
+          borderRadius: '16px',
+          marginBottom: '8px',
           borderLeft: overlapped ? '5px solid #ff3b30' : '5px solid #0071e3',
           border: overlapped ? '1.5px solid #ff3b30' : `1px solid ${theme.border}`,
           backgroundColor: overlapped ? isDarkMode ? '#3a1c1c' : '#fff2f2' : theme.cardBg,
@@ -2456,60 +2325,36 @@ function BadmintonCoachApp() {
         style: {
           display: 'flex',
           justifyContent: 'space-between',
-          alignItems: 'center'
+          alignItems: 'center',
+          gap: '8px'
         }
-      }, /*#__PURE__*/React.createElement("strong", {
+      }, /*#__PURE__*/React.createElement("div", {
         style: {
           fontSize: '16px',
-          fontWeight: '700',
           color: overlapped ? '#ff3b30' : theme.textPrimary,
           display: 'flex',
           alignItems: 'center',
-          gap: '6px'
+          gap: '6px',
+          flexWrap: 'wrap',
+          minWidth: 0
         }
-      }, icons.shuttlecock, " ", item.courseName), /*#__PURE__*/React.createElement("div", {
+      }, icons.shuttlecock, /*#__PURE__*/React.createElement("strong", {
         style: {
-          display: 'flex',
-          alignItems: 'center',
-          gap: '6px'
+          fontWeight: '700'
         }
-      }, overlapped && /*#__PURE__*/React.createElement("span", {
-        style: {
-          fontSize: '12px',
-          backgroundColor: '#ff3b30',
-          color: '#fff',
-          padding: '2px 6px',
-          borderRadius: '8px',
-          fontWeight: 'bold',
-          display: 'flex',
-          alignItems: 'center',
-          gap: '3px'
-        }
-      }, icons.warning, " 時間重疊"), /*#__PURE__*/React.createElement("span", {
+      }, item.courseName), studentsList.length > 0 ? /*#__PURE__*/React.createElement("span", {
         style: {
           fontSize: '14px',
-          fontWeight: '700',
-          color: isDarkMode ? '#30d158' : '#34c759'
+          color: theme.textPrimary
         }
-      }, showScheduleAmount ? `HK$ ${totalFee}` : 'HK$ ****'))), /*#__PURE__*/React.createElement("div", {
+      }, /*#__PURE__*/React.createElement("span", {
         style: {
-          fontSize: '14px',
-          color: theme.textSecondary,
-          margin: '8px 0',
-          lineHeight: '1.5'
+          color: theme.textMuted
         }
-      }, /*#__PURE__*/React.createElement("div", null, icons.calendar, " ", /*#__PURE__*/React.createElement("strong", null, item.startTime || item.time, item.endTime ? ` - ${item.endTime}` : '')), /*#__PURE__*/React.createElement("div", null, icons.location, " ", item.court || '體育館')), /*#__PURE__*/React.createElement("div", {
+      }, "· "), studentsList.map(st => /*#__PURE__*/React.createElement("span", {
+        key: st.name,
         style: {
-          fontSize: '14px',
-          color: theme.textPrimary,
-          marginTop: '10px',
-          paddingTop: '8px',
-          borderTop: `1px solid ${theme.border}`
-        }
-      }, /*#__PURE__*/React.createElement("strong", null, "學員："), " ", studentsList.length > 0 ? studentsList.map(s => /*#__PURE__*/React.createElement("span", {
-        key: s.name,
-        style: {
-          marginRight: '10px',
+          marginRight: '8px',
           display: 'inline-flex',
           alignItems: 'center',
           gap: '4px'
@@ -2519,15 +2364,56 @@ function BadmintonCoachApp() {
           width: '8px',
           height: '8px',
           borderRadius: '50%',
-          backgroundColor: s.isPaid ? '#34c759' : '#ff3b30',
+          backgroundColor: st.isPaid ? '#34c759' : '#ff3b30',
           display: 'inline-block'
         }
-      }), s.name)) : '尚無學員報名'), /*#__PURE__*/React.createElement("div", {
+      }), st.name))) : /*#__PURE__*/React.createElement("span", {
+        style: {
+          fontSize: '14px',
+          color: theme.textMuted
+        }
+      }, "· 尚無學員"), overlapped && /*#__PURE__*/React.createElement("span", {
+        style: {
+          fontSize: '12px',
+          backgroundColor: '#ff3b30',
+          color: '#fff',
+          padding: '2px 6px',
+          borderRadius: '8px',
+          fontWeight: 'bold',
+          display: 'inline-flex',
+          alignItems: 'center',
+          gap: '3px'
+        }
+      }, icons.warning, " 時間重疊")), /*#__PURE__*/React.createElement("span", {
+        style: {
+          fontSize: '14px',
+          fontWeight: '700',
+          color: isDarkMode ? '#30d158' : '#34c759',
+          whiteSpace: 'nowrap'
+        }
+      }, showScheduleAmount ? `HK$ ${totalFee}` : 'HK$ ****')), /*#__PURE__*/React.createElement("div", {
         style: {
           display: 'flex',
-          justifyContent: 'flex-end',
+          justifyContent: 'space-between',
+          alignItems: 'center',
           gap: '8px',
-          marginTop: '12px'
+          marginTop: '6px'
+        }
+      }, /*#__PURE__*/React.createElement("div", {
+        style: {
+          fontSize: '14px',
+          color: theme.textSecondary,
+          minWidth: 0
+        }
+      }, /*#__PURE__*/React.createElement("strong", {
+        style: {
+          color: theme.textPrimary
+        }
+      }, item.startTime || item.time, item.endTime ? `–${item.endTime}` : ''), /*#__PURE__*/React.createElement("span", null, " · ", item.court || '體育館')), /*#__PURE__*/React.createElement("div", {
+        style: {
+          display: 'flex',
+          gap: '6px',
+          flexShrink: 0
         }
       }, /*#__PURE__*/React.createElement("button", {
         onClick: e => {
@@ -2538,16 +2424,16 @@ function BadmintonCoachApp() {
           display: 'flex',
           alignItems: 'center',
           gap: '4px',
-          padding: '6px 12px',
+          padding: '5px 10px',
           backgroundColor: '#e0f2fe',
           color: '#0284c7',
           border: 'none',
-          borderRadius: '12px',
+          borderRadius: '8px',
           fontSize: '12px',
           fontWeight: '700',
           cursor: 'pointer'
         }
-      }, icons.calendarPlus, " 同步日曆"), /*#__PURE__*/React.createElement("button", {
+      }, icons.calendarPlus, " 同步"), /*#__PURE__*/React.createElement("button", {
         onClick: e => {
           e.stopPropagation();
           handleCancelLesson(item.id);
@@ -2556,23 +2442,23 @@ function BadmintonCoachApp() {
           display: 'flex',
           alignItems: 'center',
           gap: '4px',
-          padding: '6px 12px',
+          padding: '5px 10px',
           backgroundColor: '#fee2e2',
           color: '#dc2626',
           border: 'none',
-          borderRadius: '12px',
+          borderRadius: '8px',
           fontSize: '12px',
           fontWeight: '700',
           cursor: 'pointer'
         }
-      }, icons.xCircle, " 取消")));
+      }, icons.xCircle, " 取消"))));
     }));
   };
   return /*#__PURE__*/React.createElement("div", {
     style: {
       maxWidth: '480px',
       margin: '0 auto',
-      paddingTop: 'calc(10px + env(safe-area-inset-top, 10px))',
+      paddingTop: 'calc(2px + env(safe-area-inset-top, 0px))',
       paddingLeft: '16px',
       paddingRight: '16px',
       paddingBottom: 'calc(100px + env(safe-area-inset-bottom, 20px))',
@@ -2592,8 +2478,9 @@ function BadmintonCoachApp() {
       height: 'calc(44px + env(safe-area-inset-top, 0px))',
       paddingTop: 'env(safe-area-inset-top, 0px)',
       backgroundColor: isDarkMode ? 'rgba(18, 18, 18, 0.8)' : 'rgba(245, 245, 247, 0.8)',
-      backdropFilter: 'blur(20px)',
-      WebkitBackdropFilter: 'blur(20px)',
+      backdropFilter: scrolled ? 'blur(20px)' : 'none',
+      WebkitBackdropFilter: scrolled ? 'blur(20px)' : 'none',
+      visibility: scrolled ? 'visible' : 'hidden',
       borderBottom: `1px solid ${theme.border}`,
       display: 'flex',
       alignItems: 'center',
@@ -2602,7 +2489,7 @@ function BadmintonCoachApp() {
       opacity: scrolled ? 1 : 0,
       pointerEvents: scrolled ? 'auto' : 'none',
       transform: scrolled ? 'translateY(0)' : 'translateY(-10px)',
-      transition: 'opacity 0.25s ease-out, transform 0.25s ease-out',
+      transition: 'opacity 0.25s ease-out, transform 0.25s ease-out, visibility 0.25s',
       maxWidth: '480px',
       margin: '0 auto',
       boxSizing: 'border-box'
@@ -2619,7 +2506,7 @@ function BadmintonCoachApp() {
       display: 'flex',
       justifyContent: 'space-between',
       alignItems: 'flex-end',
-      marginBottom: '16px',
+      marginBottom: '12px',
       position: 'relative',
       zIndex: 1100,
       minHeight: '38px'
@@ -2904,62 +2791,11 @@ function BadmintonCoachApp() {
       justifyContent: 'center'
     },
     title: "回到今天"
-  }, "今"), /*#__PURE__*/React.createElement("div", {
-    style: {
-      backgroundColor: isDarkMode ? '#2c2c2e' : '#e3e3e8',
-      borderRadius: '12px',
-      padding: '2px',
-      display: 'flex',
-      position: 'relative',
-      width: '110px',
-      height: '28px',
-      boxSizing: 'border-box'
-    }
-  }, /*#__PURE__*/React.createElement("div", {
-    style: {
-      position: 'absolute',
-      top: '2px',
-      bottom: '2px',
-      left: calendarViewMode === 'week' ? '2px' : 'calc(50% + 1px)',
-      width: 'calc(50% - 3px)',
-      backgroundColor: theme.cardBg,
-      borderRadius: '12px',
-      boxShadow: '0 2px 6px rgba(0,0,0,0.1)',
-      transition: 'left 0.25s cubic-bezier(0.25, 1, 0.5, 1)'
-    }
-  }), /*#__PURE__*/React.createElement("button", {
-    onClick: () => switchView('week'),
-    style: {
-      flex: 1,
-      border: 'none',
-      background: 'transparent',
-      color: calendarViewMode === 'week' ? theme.textPrimary : theme.textSecondary,
-      fontSize: '12px',
-      fontWeight: '700',
-      padding: '0',
-      cursor: 'pointer',
-      zIndex: 1,
-      textAlign: 'center'
-    }
-  }, "周"), /*#__PURE__*/React.createElement("button", {
-    onClick: () => switchView('month'),
-    style: {
-      flex: 1,
-      border: 'none',
-      background: 'transparent',
-      color: calendarViewMode === 'month' ? theme.textPrimary : theme.textSecondary,
-      fontSize: '12px',
-      fontWeight: '700',
-      padding: '0',
-      cursor: 'pointer',
-      zIndex: 1,
-      textAlign: 'center'
-    }
-  }, "月")))), /*#__PURE__*/React.createElement("div", {
+  }, "今"))), /*#__PURE__*/React.createElement("div", {
     style: {
       marginBottom: '18px'
     }
-  }, calendarViewMode === 'week' ? renderWeek() : renderMonth()), renderTodo()), activeTab === 'revenue' && /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+  }, renderMonth()), renderTodo()), activeTab === 'revenue' && /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
     style: {
       ...cardStyle,
       padding: '12px 16px',
@@ -3189,11 +3025,11 @@ function BadmintonCoachApp() {
   }, icons.money, " 本月收款途徑對帳小計："), /*#__PURE__*/React.createElement("div", {
     style: {
       display: 'grid',
-      gridTemplateColumns: 'repeat(4, 1fr)',
+      gridTemplateColumns: 'repeat(2, 1fr)',
       gap: '6px',
       textAlign: 'center'
     }
-  }, ['FPS', 'PayMe', '現金', '銀行轉帳'].map(m => /*#__PURE__*/React.createElement("div", {
+  }, ['FPS', 'PayMe'].map(m => /*#__PURE__*/React.createElement("div", {
     key: m,
     style: {
       backgroundColor: theme.inputBg,
